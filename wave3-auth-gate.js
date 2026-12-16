@@ -3,8 +3,8 @@
   'use strict';
 
   const STORAGE_KEY = 'unilingo-auth-v1';
-  // SHA-256("UNIETHIOPIA")
-  const EXPECTED_HASH = '044869effba5dd37a3fc18915203630ccca08cb636050cfde172317cdbc638fa';
+  // SHA-256("UniEthiopia2026")
+  const EXPECTED_HASH = '27d3031358ae0d170e325e78f28de1c7cb7bf0e69b7c861db2bbf2eef1e44e8b';
 
   function isLocalHost() {
     if (typeof location === 'undefined') return true;
@@ -99,7 +99,7 @@
   }
 
   async function verifyPasscode(raw) {
-    const normalized = String(raw || '').trim().toUpperCase();
+    const normalized = String(raw || '').trim();
     if (!normalized) return false;
     const hash = await sha256Hex(normalized);
     return hash === EXPECTED_HASH;
