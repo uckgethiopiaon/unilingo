@@ -1,0 +1,141 @@
+/* UniLingo PWA Service Worker — offline-first caching for app shell, Wave 2–5 modules (33 lessons + 503-word vault), mascot & 1,006 neural audio MP3s */
+const CACHE_NAME = 'unilingo-v5';
+
+const CORE_ASSETS = [
+  './',
+  './index.html',
+  './manifest.json',
+  './mascot-anbessa.jpg',
+  './icon-192.png',
+  './icon-512.png',
+  './wave2-pulpit-8020.js',
+  './wave2-tradecraft.js',
+  './wave2-fidel-draw.js',
+  './wave2-team-league.js',
+  './wave2-install-qr.js',
+  './wave2_modules.json',
+  './wave3-nlp-gamma.js',
+  './wave3-commute-stories.js',
+  './wave3-visuals-mnemonics.js',
+  './wave3-auth-gate.js',
+  './wave4-course33.js',
+  './wave4-who-is-this.js',
+  './wave5-vocab500.js'
+];
+
+self.addEventListener('install', (event) => {
+  event.waitUntil(
+    caches.open(CACHE_NAME).then(async (cache) => {
+      // Precache every available core asset without failing the install if an optional asset is absent
+      await Promise.allSettled(
+        CORE_ASSETS.map(async (asset) => {
+          try {
+            const res = await fetch(asset, { cache: 'no-cache' });
+            if (res && res.ok) {
+              await cache.put(asset, res);
+            }
+          } catch (_) {
+            // Ignore individual fetch errors during install
+          }
+        })
+      );
+    }).then(() => self.skipWaiting())
+  );
+});
+
+self.addEventListener('activate', (event) => {
+  event.waitUntil(
+    caches.keys()
+      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))))
+      .then(() => self.clients.claim())
+  );
+});
+
+self.addEventListener('fetch', (event) => {
+  const req = event.request;
+  if (req.method !== 'GET') return;
+
+  const url = new URL(req.url);
+  if (url.origin !== self.location.origin) return;
+
+  // Audio & images: cache-first, lazily populate cache on first play/load
+  if (url.pathname.includes('/audio/') || /\.(mp3|jpg|jpeg|png|svg|ico|webp)$/i.test(url.pathname)) {
+    event.respondWith(
+      caches.match(req).then((cached) => {
+        if (cached) return cached;
+        return fetch(req).then((res) => {
+          if (res && res.ok && res.status === 200) {
+            const copy = res.clone();
+            caches.open(CACHE_NAME).then((c) => c.put(req, copy));
+          }
+          return res;
+        });
+      })
+    );
+    return;
+  }
+
+  // HTML / JS / JSON / manifest / app shell: network-first with cache fallback for offline use
+  event.respondWith(
+    fetch(req)
+      .then((res) => {
+        if (res && res.ok && res.status === 200) {
+          const copy = res.clone();
+          caches.open(CACHE_NAME).then((c) => c.put(req, copy));
+        }
+        return res;
+      })
+      .catch(() => caches.match(req).then((c) => c || caches.match('./index.html')))
+  );
+});
+
+self.addEventListener('message', (event) => {
+  const data = event.data;
+  if (!data || typeof data !== 'object') return;
+
+  if (data.type === 'SKIP_WAITING') {
+    self.skipWaiting();
+    return;
+  }
+
+  if (data.type === 'CACHE_ALL_AUDIO' && Array.isArray(data.urls)) {
+    const urls = data.urls;
+    const total = urls.length;
+    event.waitUntil((async () => {
+      const cache = await caches.open(CACHE_NAME);
+      let done = 0;
+      const concurrency = 6;
+      let idx = 0;
+
+      const notify = async () => {
+        const clients = await self.clients.matchAll({ includeUncontrolled: true });
+        for (const client of clients) {
+          client.postMessage({ type: 'AUDIO_CACHE_PROGRESS', done, total });
+        }
+      };
+
+      const worker = async () => {
+        while (idx < total) {
+          const current = urls[idx++];
+          try {
+            const existing = await cache.match(current);
+            if (!existing) {
+              const res = await fetch(current);
+              if (res && res.ok) {
+                await cache.put(current, res);
+              }
+            }
+          } catch (_) {
+            // Continue caching remaining audio files
+          }
+          done++;
+          if (done % 10 === 0 || done === total) {
+            await notify();
+          }
+        }
+      };
+
+      await Promise.all(Array.from({ length: concurrency }, worker));
+    })());
+  }
+});
