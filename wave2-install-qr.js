@@ -498,12 +498,30 @@
       window.navigator.standalone === true;
   }
 
-  function getShareUrl() {
-    if (typeof location === 'undefined') return 'http://localhost:8777/';
-    const cleanPath = location.pathname.replace(/\/index\.html$/, '/');
-    return location.protocol === 'file:'
-      ? 'http://localhost:8777/'
-      : location.origin + cleanPath;
+  const LIVE_INVITE_URL = 'https://uckgethiopiaon.github.io/unilingo/?team=UniEthiopia2026';
+
+  function getAudioFiles() {
+    if (typeof window !== 'undefined' && window.UniLingo && window.UniLingo.BY) {
+      const ids = Object.keys(window.UniLingo.BY);
+      if (ids.length > 0) {
+        const set = new Set();
+        for (let i = 0; i < ids.length; i++) {
+          const id = ids[i];
+          set.add(`${id}.mp3`);
+          set.add(`${id}_s.mp3`);
+        }
+        return Array.from(set);
+      }
+    }
+    return AUDIO_FILES;
+  }
+
+  function formatCount(n, lang) {
+    try {
+      return Number(n).toLocaleString(lang === 'pt' ? 'pt-BR' : 'en-US');
+    } catch (_) {
+      return String(n);
+    }
   }
 
   function isLoopbackOrFile() {
@@ -512,15 +530,24 @@
     return location.protocol === 'file:' || h === '127.0.0.1' || h === 'localhost' || h === '::1';
   }
 
+  function getShareUrl() {
+    if (isLoopbackOrFile()) return LIVE_INVITE_URL;
+    const cleanPath = location.pathname.replace(/\/index\.html$/, '/');
+    if (location.hostname === 'uckgethiopiaon.github.io') return LIVE_INVITE_URL;
+    return location.origin + cleanPath;
+  }
+
   async function cacheAllAudio(onProgress) {
-    const total = AUDIO_FILES.length;
-    const urls = AUDIO_FILES.map((f) => `./audio/${f}`);
+    const files = getAudioFiles();
+    const total = files.length;
+    const urls = files.map((f) => `./audio/${f}`);
     const lang = getLang();
+    const fmtTotal = formatCount(total, lang);
 
     if (typeof caches === 'undefined' || (typeof location !== 'undefined' && location.protocol === 'file:')) {
       const msg = lang === 'pt'
-        ? 'Abra via http:// (serve-phone.command) para salvar os 338 áudios offline.'
-        : 'Open via http:// (serve-phone.command) to cache all 338 audios offline.';
+        ? `Abra via https:// ou http:// para salvar os ${fmtTotal} áudios offline.`
+        : `Open via https:// or http:// to cache all ${fmtTotal} audios offline.`;
       if (window.UniLingo && window.UniLingo.toast) window.UniLingo.toast(msg);
       return { total, cached: 0, newlyCached: 0, unsupported: true };
     }
@@ -561,8 +588,8 @@
     }
 
     const doneMsg = lang === 'pt'
-      ? `Todos os ${total} áudios prontos para uso offline!`
-      : `All ${total} audios cached for offline use!`;
+      ? `Todos os ${fmtTotal} áudios prontos para uso offline!`
+      : `All ${fmtTotal} audios cached for offline use!`;
     if (window.UniLingo && window.UniLingo.toast) window.UniLingo.toast(doneMsg);
     return { total, cached: done, newlyCached };
   }
@@ -590,8 +617,8 @@
       title: 'Instalar UniLingo — Celular & Notebook',
       sub: 'Aponte a câmera do celular para o QR Code ou instale direto no seu aparelho.',
       qrTitle: 'QR Code para Celular',
-      readyLan: 'Pronto! Aponte a câmera do iPhone ou Android na mesma rede Wi-Fi:',
-      localWarn: 'Você abriu em modo local (127.0.0.1 / localhost). Para escanear com o celular, execute serve-phone.command na pasta unilingo/ e abra o link http://<IP-WI-FI>:8777/.',
+      readyLan: 'Pronto! Aponte a câmera do iPhone ou Android para abrir no celular:',
+      localWarn: 'Aberto localmente — o QR Code aponta automaticamente para o link oficial da equipe (já desbloqueado com ?team=UniEthiopia2026) para qualquer celular escanear!',
       copyBtn: 'Copiar Link',
       copied: 'Link copiado!',
       pwaBtn: 'Instalar App Agora (PWA)',
@@ -599,11 +626,11 @@
       pwaInstalled: 'App já instalado em modo standalone!',
       pwaFallback: 'No iPhone use Safari → Compartilhar. No Chrome/Edge clique no ícone de instalar na barra de endereço.',
       tabsLabel: 'Como instalar em cada aparelho',
-      audioTitle: 'Pacote Offline (338 Áudios Neurais)',
-      audioDesc: 'Salve todos os 338 áudios em amárico no aparelho para estudar sem internet.',
-      audioBtn: 'Baixar Todos os 338 Áudios Offline',
+      audioTitle: 'Pacote Offline ({N} Áudios Neurais)',
+      audioDesc: 'Salve todos os {N} áudios em amárico no aparelho para estudar sem internet.',
+      audioBtn: 'Baixar Todos os {N} Áudios Offline',
       audioWorking: 'Salvando áudios...',
-      audioDone: '338 áudios salvos offline!',
+      audioDone: '{N} áudios salvos offline!',
       close: 'Fechar',
       platforms: {
         iphone: {
@@ -643,8 +670,8 @@
       title: 'Install UniLingo — Phone & Laptop',
       sub: 'Point your phone camera at the QR code or install directly on your device.',
       qrTitle: 'Phone Camera QR Code',
-      readyLan: 'Ready! Point your iPhone or Android camera on the same Wi-Fi:',
-      localWarn: 'Opened locally (127.0.0.1 / localhost). To scan with your phone camera, run serve-phone.command in the unilingo/ folder and open http://<LAN-IP>:8777/.',
+      readyLan: 'Ready! Point your iPhone or Android camera to open on your phone:',
+      localWarn: 'Opened locally — QR code automatically points to the live team invite URL (auto-unlocked with ?team=UniEthiopia2026) so any phone can scan it!',
       copyBtn: 'Copy URL',
       copied: 'URL copied!',
       pwaBtn: 'Install App Now (PWA)',
@@ -652,11 +679,11 @@
       pwaInstalled: 'Already running as an installed standalone app!',
       pwaFallback: 'On iPhone use Safari → Share. On Chrome/Edge click the install icon in the address bar.',
       tabsLabel: 'Quick install guide by platform',
-      audioTitle: 'Offline Audio Pack (338 Neural MP3s)',
-      audioDesc: 'Cache all 338 Amharic audio files on your device for 100% offline study.',
-      audioBtn: 'Offline Cache All 338 Audios',
+      audioTitle: 'Offline Audio Pack ({N} Neural MP3s)',
+      audioDesc: 'Cache all {N} Amharic audio files on your device for 100% offline study.',
+      audioBtn: 'Offline Cache All {N} Audios',
       audioWorking: 'Caching audios...',
-      audioDone: 'All 338 audios cached offline!',
+      audioDone: 'All {N} audios cached offline!',
       close: 'Close',
       platforms: {
         iphone: {
@@ -779,6 +806,11 @@
     const shareUrl = getShareUrl();
     const localMode = isLoopbackOrFile();
     const qrSvg = makeQRSvg(shareUrl);
+    const audioCountFmt = formatCount(getAudioFiles().length, lang);
+    const audioTitle = c.audioTitle.replace('{N}', audioCountFmt);
+    const audioDesc = c.audioDesc.replace('{N}', audioCountFmt);
+    const audioBtnTxt = c.audioBtn.replace('{N}', audioCountFmt);
+    const audioDoneTxt = c.audioDone.replace('{N}', audioCountFmt);
 
     const wrap = document.createElement('div');
     wrap.id = 'ul-install-modal';
@@ -802,7 +834,7 @@
           <div class="ul-inst-qrbox">
             <div class="ul-inst-qrsvg">${qrSvg}</div>
             <div>
-              <span class="ul-inst-badge ${localMode ? 'warn' : 'ok'}">${localMode ? '⚠ Localhost' : '✓ Wi-Fi LAN'}</span>
+              <span class="ul-inst-badge ok">✓ ${localMode ? (lang === 'pt' ? 'Link Oficial da Equipe' : 'Live Team Invite') : 'HTTPS / Wi-Fi'}</span>
               <p class="small" style="margin:8px 0 0">${escHtml(localMode ? c.localWarn : c.readyLan)}</p>
               <div class="ul-inst-url">${escHtml(shareUrl)}</div>
               <button type="button" class="btn o" id="ul-inst-copy" style="min-height:38px;padding:6px 14px;font-size:13px">${escHtml(c.copyBtn)}</button>
@@ -821,10 +853,10 @@
 
           <div class="ul-inst-audio">
             <div>
-              <b>🔊 ${escHtml(c.audioTitle)}</b>
-              <p class="small mut" style="margin:2px 0 0">${escHtml(c.audioDesc)}</p>
+              <b>🔊 ${escHtml(audioTitle)}</b>
+              <p class="small mut" style="margin:2px 0 0">${escHtml(audioDesc)}</p>
             </div>
-            <button type="button" class="btn" id="ul-inst-audio-btn" style="min-height:42px">${escHtml(c.audioBtn)}</button>
+            <button type="button" class="btn" id="ul-inst-audio-btn" style="min-height:42px">${escHtml(audioBtnTxt)}</button>
             <div class="ul-inst-prog" id="ul-inst-prog"><i id="ul-inst-prog-bar"></i></div>
             <div class="small mut" id="ul-inst-audio-status"></div>
           </div>
@@ -884,7 +916,7 @@
       });
 
       audioBtn.disabled = false;
-      audioBtn.textContent = res && res.unsupported ? c.audioBtn : c.audioDone;
+      audioBtn.textContent = res && res.unsupported ? audioBtnTxt : audioDoneTxt;
     };
   }
 
@@ -895,16 +927,17 @@
     const app = document.getElementById('app');
     if (!app || document.getElementById('ul-settings-install-box')) return;
     const lang = getLang();
+    const audioCountFmt = formatCount(getAudioFiles().length, lang);
     const box = document.createElement('div');
     box.id = 'ul-settings-install-box';
     box.className = 'box';
     box.style.marginTop = '14px';
     box.innerHTML = `
       <b>📱 ${lang === 'pt' ? 'Instalar no Celular & Áudios Offline' : 'Install on Phone & Offline Audios'}</b>
-      <p class="small mut" style="margin:6px 0 10px">${lang === 'pt' ? 'Gere o QR Code para iPhone/Android ou baixe todos os 338 áudios para estudar sem internet.' : 'Show the QR code for iPhone/Android or cache all 338 audios for offline study.'}</p>
+      <p class="small mut" style="margin:6px 0 10px">${lang === 'pt' ? `Gere o QR Code para iPhone/Android ou baixe todos os ${audioCountFmt} áudios para estudar sem internet.` : `Show the QR code for iPhone/Android or cache all ${audioCountFmt} audios for offline study.`}</p>
       <div style="display:flex;gap:8px;flex-wrap:wrap">
         <button type="button" class="btn" id="ul-settings-open-qr">${lang === 'pt' ? 'Abrir QR & Instalar' : 'Open QR & Install'}</button>
-        <button type="button" class="btn o" id="ul-settings-cache-audio">${lang === 'pt' ? 'Baixar 338 Áudios Offline' : 'Cache 338 Audios Offline'}</button>
+        <button type="button" class="btn o" id="ul-settings-cache-audio">${lang === 'pt' ? `Baixar ${audioCountFmt} Áudios Offline` : `Cache ${audioCountFmt} Audios Offline`}</button>
       </div>
     `;
     app.appendChild(box);
