@@ -191,6 +191,93 @@
   let activeRecorder = null;
   let activeStream = null;
 
+
+  let micAttempt = null;
+  let recordingGeneration = 0;
+  let shadowRoute = "";
+  const bestPhrase = new Map();
+
+  function cityShadowId() {
+    if (typeof location === "undefined") return 0;
+    const match = location.hash.match(/^#fala-([1-9])$/);
+    return match ? Number(match[1]) : 0;
+  }
+
+  function shadowDeck(U) {
+    const city = window.UniLingoMap?.CITIES.find(c => c.id === cityShadowId());
+    const preferred = (city?.lessonNums || []).flatMap(n => [1,2,3,4,5,6].map(i => "l"+n+"_"+i));
+    const short = id => {
+      const a=U?.BY?.[id];
+      return a && typeof a.am==="string" && a.am.length<=105 && !/[·\/]|\.\.\.|…/.test(a.am)
+        && !String(a.tag||"").includes("/") && (a.am.match(/[\p{L}\p{M}\p{N}]+/gu)||[]).length<=10;
+    };
+    return [...new Set([...preferred.filter(short).slice(0,9),...SHADOW_DECK.filter(short)])].slice(0,12);
+  }
+
+  function cancelMicScore() {
+    micAttempt?.cancel();
+    micAttempt=null;
+  }
+
+  function bindMicScore(container, U, id, pt) {
+    const button=container.querySelector("#mn-score-btn");
+    const status=container.querySelector("#mn-score-status");
+    const result=container.querySelector("#mn-score-result");
+    if (!button || !status || !result || !U) return;
+    const input=U.BY?.[id]?.am;
+    const scoreEngine=window.UniLingoMic;
+    const messages={
+      unsupported:pt?"Este navegador não confirma reconhecimento de amárico no aparelho. Você pode gravar e comparar sem nota.":"This browser can’t confirm on-device Amharic recognition. You can still record and compare without a score.",
+      "missing-pack":pt?"O reconhecimento de amárico ainda não está disponível neste aparelho. Use gravar e comparar.":"The local Amharic language pack isn’t ready. Use Record and Compare for now.",
+      permission:pt?"O acesso ao microfone não foi liberado. Nenhuma nota foi dada.":"Microphone access wasn’t granted. No score was given.",
+      "no-speech":pt?"Não foi possível ouvir uma fala clara. Nenhuma nota foi dada.":"No clear speech was detected. No score was given.",
+      unclear:pt?"A fala não ficou clara. Tente outra vez em um lugar silencioso.":"The speech wasn’t clear enough to score. Try again somewhere quiet.",
+      timeout:pt?"O tempo acabou sem uma fala reconhecida. Tente outra vez.":"Time ran out without recognized speech. Try again.",
+      "mic-unavailable":pt?"O microfone não está disponível.":"The microphone isn’t available."
+    };
+    const show=(label,value,am=false)=>{
+      if(!value)return;
+      const line=document.createElement("p"), strong=document.createElement("strong");
+      strong.textContent=label+" ";
+      const span=document.createElement("span");span.textContent=value;
+      if(am){span.lang="am";span.className="am";}
+      line.append(strong,span);result.append(line);
+    };
+    button.onclick=async()=>{
+      if(micAttempt){cancelMicScore(); status.textContent=pt?"Tentativa cancelada.":"Attempt cancelled.";button.textContent=pt?"🎙 Avaliar frase":"🎙 Score my phrase"; for(const el of container.querySelectorAll("[data-mn-audio]"))el.disabled=false; return;}
+      if(state.recording) {status.textContent=pt?"Pare a gravação antes de avaliar.":"Stop the recording before scoring.";return;}
+      result.replaceChildren();
+      if(!scoreEngine || !input){status.textContent=messages.unsupported;return;}
+      const run=scoreEngine.start(input);micAttempt=run;
+      button.textContent=pt?"Cancelar":"Cancel";
+      for(const el of container.querySelectorAll("[data-mn-audio]"))el.disabled=true;
+      status.textContent=pt?"Verificando o aparelho. Leia a frase quando o microfone abrir.":"Checking this device. Read the phrase when the microphone opens.";
+      const a=await run.result;
+      if(micAttempt!==run || !button.isConnected) return;
+      micAttempt=null;
+      button.textContent=pt?"🎙 Tentar outra vez":"🎙 Try again";
+      for(const el of container.querySelectorAll("[data-mn-audio]"))el.disabled=false;
+      if(a.status!=="scored") {
+        status.textContent=messages[a.status]||(pt?"Não foi possível avaliar. A opção de gravar continua disponível.":"Couldn’t score this attempt. Recording and playback are still available.");
+        return;
+      }
+      const prev=bestPhrase.get(id), best=Math.max(prev ?? 0,a.score);
+      bestPhrase.set(id,best);
+      status.textContent=pt?"Resultado da leitura.":"Read-aloud result.";
+      show(pt?"Correspondência de palavras:":"Word match:",a.score+"/100");
+      if(prev!==undefined)show(pt?"Melhor nesta sessão:":"Best this session:",best+"/100");
+      show(pt?"O aparelho ouviu:":"The device heard:",a.transcript,true);
+      const details=scoreEngine.compare?.(input,a.transcript);
+      const missed=details?.missing || [];
+      const extra=details?.extra || [];
+      show(pt?"Não reconhecido:":"Not recognized:",missed.join(" · "),true);
+      show(pt?"Palavras a mais:":"Extra words:",extra.join(" · "),true);
+      if(missed.length)show(pt?"Próximo passo:":"Try next:",pt?"Ouça devagar. Repita primeiro as palavras acima e depois a frase inteira.":"Play the slow model. Practice the words above, then repeat the full phrase.");
+      else if(extra.length)show(pt?"Próximo passo:":"Try next:",pt?"Faça uma pausa, depois diga só as palavras do enunciado.":"Pause, then say just the words in the prompt.");
+      else show(pt?"Próximo passo:":"Try next:",pt?"Repita no ritmo do áudio e compare com sua gravação.":"Repeat at the model’s pace, then compare with your recording.");
+    };
+  }
+
   function injectStyles() {
     if (document.getElementById("wave3-vis-mnem-css")) return;
     const style = document.createElement("style");
@@ -254,6 +341,11 @@
     const U = getU();
     const lang = U ? U.lang() : "pt";
     const pt = lang === "pt";
+    const city = window.UniLingoMap?.CITIES.find(c=>c.id===cityShadowId());
+    if(city && U?.isUnlocked && !U.isUnlocked(city.lessonNums[0]))return U.lockedView(city.lessonNums[0]);
+    const route = typeof location === "undefined" ? "" : location.hash;
+    if(route !== shadowRoute){shadowRoute=route;state.shadowIdx=0;}
+    const tab = city ? "shadow" : state.tab;
 
     const list = state.filter === "pair"
       ? LOOKALIKES.filter(x => x.type === "pair")
@@ -261,7 +353,7 @@
         ? LOOKALIKES.filter(x => x.type === "trio")
         : LOOKALIKES;
 
-    const shadowIds = SHADOW_DECK.filter(id => U && U.BY && U.BY[id]);
+    const shadowIds = shadowDeck(U);
     if (state.shadowIdx >= shadowIds.length) state.shadowIdx = 0;
     const curId = shadowIds[state.shadowIdx] || "g01";
     const curItem = (U && U.BY && U.BY[curId]) || { id: curId, am: "ሰላም", tr: "selam", ppt: "sâ-lam", pen: "suh-lahm", pt: "Olá / Paz", en: "Hello / Peace" };
@@ -269,16 +361,16 @@
     return `
       <div class="mn-wrap">
         <div class="mn-head">
-          <h2>${pt ? "Mnemônicos Visuais & Shadowing Cronometrado" : "Visual Fidel Mnemonics & Timed Voice Shadowing"}</h2>
-          <p>${pt ? "Domine os 10 grupos de letras parecidas do Fidel com dicas visuais + treine sua pronúncia gravando 5s lado a lado com o áudio nativo." : "Master the 10 trickiest look-alike Fidel groups with visual shape cues + shadow native Amharic audio with a 5s voice recorder."}</p>
+          <h2>${city ? (pt ? "Fala em " : "Speaking in ") + U.esc(pt ? city.name_pt : city.name_en) : (pt ? "Mnemônicos Visuais & Shadowing Cronometrado" : "Visual Fidel Mnemonics & Timed Voice Shadowing")}</h2>
+          <p>${city ? (pt ? "Ouça, grave para comparar e teste as palavras da frase quando o aparelho permitir." : "Listen, record to compare, and check the words in your phrase where supported.") : (pt ? "Domine os 10 grupos de letras parecidas do Fidel e pratique a fala." : "Master 10 look-alike Fidel groups and practice speaking.")}</p>
         </div>
 
-        <div class="ltabs">
+        ${city ? `<a class="ib" href="#inicio">${pt ? "Voltar ao mapa" : "Back to map"}</a>` : `<div class="ltabs">
           <button type="button" class="ltab" data-mntab="mnemonics" aria-pressed="${state.tab === "mnemonics"}">👁 ${pt ? "Mnemônicos Fidel (10)" : "Look-Alike Mnemonics (10)"}</button>
           <button type="button" class="ltab" data-mntab="shadow" aria-pressed="${state.tab === "shadow"}">🎙 ${pt ? "Shadowing de Voz (5s)" : "Timed Voice Shadowing (5s)"}</button>
-        </div>
+        </div>`}
 
-        ${state.tab === "mnemonics" ? `
+        ${tab === "mnemonics" ? `
           <div class="ftags">
             <button type="button" class="ftag" data-mnf="all" aria-pressed="${state.filter === "all"}">${pt ? "Todos (10)" : "All (10)"}</button>
             <button type="button" class="ftag" data-mnf="pair" aria-pressed="${state.filter === "pair"}">${pt ? "Pares (8)" : "Pairs (8)"}</button>
@@ -318,8 +410,8 @@
               <div class="tr" style="font-size:17px">${U ? U.esc(curItem.tr) : curItem.tr}</div>
               <div class="small mut">${pt ? curItem.ppt : curItem.pen} · <b>${U ? U.esc(curItem[lang] || curItem.pt) : curItem.pt}</b></div>
               <div class="ctl" style="justify-content:center;margin-top:10px">
-                <button type="button" class="ib p" id="mn-sh-play">▶ ${pt ? "1. Ouvir Nativo" : "1. Hear Native"}</button>
-                <button type="button" class="ib" id="mn-sh-slow">🐢 ${pt ? "Devagar" : "Slow"}</button>
+                <button type="button" class="ib p" id="mn-sh-play" data-mn-audio>▶ ${pt ? "1. Ouvir modelo" : "1. Hear model"}</button>
+                <button type="button" class="ib" id="mn-sh-slow" data-mn-audio>🐢 ${pt ? "Devagar" : "Slow"}</button>
               </div>
             </div>
 
@@ -330,14 +422,22 @@
                 <div class="small mut" id="mn-rec-status">${state.recording
                   ? (pt ? "Falando agora... imite o ritmo e os ejetivos!" : "Speaking now... match the rhythm & ejectives!")
                   : (state.recUrl
-                    ? (pt ? "Gravação pronta! Compare sua voz com o áudio nativo." : "Recording ready! Compare your voice side-by-side with native audio.")
+                    ? (pt ? "Gravação pronta! Compare sua voz com o áudio de referência." : "Recording ready! Compare your voice with the reference audio.")
                     : (pt ? "Toque em Gravar para comparar sua voz (ou praticar no timer)." : "Tap Record to compare your voice (or practice with timer fallback)."))}</div>
               </div>
               <div style="display:flex;gap:8px;flex-wrap:wrap">
-                <button type="button" class="btn ${state.recording ? "o" : "y"}" id="mn-rec-btn">${state.recording ? (pt ? "Parar" : "Stop") : (pt ? "🎙 Gravar / Shadow (5s)" : "🎙 Record / Shadow (5s)")}</button>
-                ${state.recUrl ? `<button type="button" class="btn" id="mn-rec-playback">▶ ${pt ? "Minha Voz" : "My Voice"}</button>` : ""}
+                <button type="button" class="btn ${state.recording ? "o" : "y"}" id="mn-rec-btn" data-mn-audio>${state.recording ? (pt ? "Parar" : "Stop") : (pt ? "🎙 Gravar / Shadow (5s)" : "🎙 Record / Shadow (5s)")}</button>
+                ${state.recUrl ? `<button type="button" class="btn" id="mn-rec-playback" data-mn-audio>▶ ${pt ? "Minha voz" : "My voice"}</button><button type="button" class="btn" id="mn-rhythm-btn" data-mn-audio>${pt ? "Avaliar ritmo" : "Check my rhythm"}</button>` : ""}
               </div>
             </div>
+            <p class="small mut" id="mn-rhythm-result" role="status"></p>
+            <section class="tip" style="margin-top:14px" aria-label="${pt ? "Avaliar frase" : "Score the phrase"}">
+              <b>${pt ? "3. Avalie as palavras" : "3. Score the words"}</b>
+              <p class="small mut">${pt ? "A nota mostra as palavras que o aparelho reconheceu, não o sotaque. O áudio desta prática não é enviado pelo app." : "This score checks the words your device recognized, not your accent. The app does not upload your practice audio."}</p>
+              <button type="button" class="btn p" id="mn-score-btn">${pt ? "🎙 Avaliar frase" : "🎙 Score my phrase"}</button>
+              <p class="small mut" id="mn-score-status" role="status"></p>
+              <div id="mn-score-result" aria-live="polite"></div>
+            </section>
           </div>
         `}
       </div>
@@ -379,7 +479,8 @@
     }
   }
 
-  function stopShadowing() {
+  function stopShadowing(invalidate = false) {
+    if(invalidate)recordingGeneration++;
     clearInterval(shadowTimer);
     shadowTimer = null;
     state.recording = false;
@@ -390,6 +491,11 @@
       try { activeStream.getTracks().forEach(tr => tr.stop()); } catch (e) {}
       activeStream = null;
     }
+    activeRecorder=null;
+  }
+
+  function leaveSpeaking() {
+    cancelMicScore();stopShadowing(true);revokeRecUrl();
   }
 
   function init(root) {
@@ -397,6 +503,8 @@
     const container = root || document.getElementById("app") || document;
     const lang = U ? U.lang() : "pt";
     const pt = lang === "pt";
+    const city = window.UniLingoMap?.CITIES.find(c=>c.id===cityShadowId());
+    if(city && U?.isUnlocked && !U.isUnlocked(city.lessonNums[0])){U.initLockedView?.(container);return;}
 
     const rerender = () => {
       if (U && typeof U.route === "function") U.route();
@@ -408,7 +516,7 @@
 
     container.querySelectorAll("[data-mntab]").forEach(b => {
       b.onclick = () => {
-        stopShadowing();
+        leaveSpeaking();
         state.tab = b.dataset.mntab;
         rerender();
       };
@@ -433,14 +541,13 @@
 
     container.querySelectorAll("[data-sh-idx]").forEach(b => {
       b.onclick = () => {
-        stopShadowing();
+        leaveSpeaking();
         state.shadowIdx = Number(b.dataset.shIdx) || 0;
-        revokeRecUrl();
         rerender();
       };
     });
 
-    const shadowIds = SHADOW_DECK.filter(id => U && U.BY && U.BY[id]);
+    const shadowIds = shadowDeck(U);
     const curId = shadowIds[state.shadowIdx] || "g01";
 
     const shPlay = container.querySelector("#mn-sh-play");
@@ -449,36 +556,45 @@
     const shSlow = container.querySelector("#mn-sh-slow");
     if (shSlow && U) shSlow.onclick = () => U.play(curId, true, 1, shSlow);
 
+    bindMicScore(container,U,curId,pt);
     const recBtn = container.querySelector("#mn-rec-btn");
     if (recBtn) {
       recBtn.onclick = async () => {
         if (state.recording) {
+          const wasMic = state.mediaMode === "mic" && activeRecorder?.state === "recording";
           stopShadowing();
           U && U.gain(5);
-          rerender();
+          if (!wasMic) rerender(); // The recorder's asynchronous stop event handles playback UI.
           return;
         }
+        cancelMicScore();
         revokeRecUrl();
+        const generation=++recordingGeneration;
         state.recording = true;
         state.countdown = 5;
 
         if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia && typeof MediaRecorder !== "undefined") {
           try {
-            activeStream = await navigator.mediaDevices.getUserMedia({ audio: true });
-            const chunks = [];
-            activeRecorder = new MediaRecorder(activeStream);
-            activeRecorder.ondataavailable = e => { if (e.data && e.data.size > 0) chunks.push(e.data); };
-            activeRecorder.onstop = () => {
+            const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+            if(generation!==recordingGeneration||!recBtn.isConnected||!state.recording){stream.getTracks().forEach(tr=>tr.stop());return;}
+            activeStream=stream;
+            const chunks = [], recorder = new MediaRecorder(stream);
+            activeRecorder=recorder;
+            recorder.ondataavailable = e => { if (e.data && e.data.size > 0) chunks.push(e.data); };
+            recorder.onstop = () => {
+              if(generation!==recordingGeneration||!recBtn.isConnected)return;
               if (chunks.length) {
                 revokeRecUrl();
-                const blob = new Blob(chunks, { type: activeRecorder.mimeType || "audio/webm" });
+                const blob = new Blob(chunks, { type: recorder.mimeType || "audio/webm" });
                 state.recUrl = URL.createObjectURL(blob);
               }
               if (document.getElementById("mn-rec-timer")) rerender();
             };
-            activeRecorder.start();
+            recorder.start();
             state.mediaMode = "mic";
           } catch (e) {
+            if(generation!==recordingGeneration||!recBtn.isConnected||!state.recording)return;
+            activeStream?.getTracks().forEach(tr=>tr.stop());activeStream=null;activeRecorder=null;
             state.mediaMode = "timer";
             U && U.toast(pt ? "Microfone não liberado — usando timer de 5s!" : "Mic unavailable — using 5s timer fallback!");
           }
@@ -494,7 +610,7 @@
 
         shadowTimer = setInterval(() => {
           if (!document.getElementById("mn-rec-timer")) {
-            stopShadowing();
+            leaveSpeaking();
             return;
           }
           state.countdown--;
@@ -511,6 +627,20 @@
       };
     }
 
+    const rhythm = container.querySelector("#mn-rhythm-btn");
+    if(rhythm)rhythm.onclick=async()=>{
+      const target=container.querySelector("#mn-rhythm-result");
+      const clip=state.recUrl;
+      if(!target || !clip || micAttempt || state.recording)return;
+      rhythm.disabled=true;
+      target.textContent=pt?"Comparando seu ritmo com o áudio de referência…":"Comparing your timing with the model…";
+      const timing=await window.UniLingoMic?.checkRhythm(curId,clip);
+      if(!rhythm.isConnected||clip!==state.recUrl)return;
+      rhythm.disabled=Boolean(micAttempt);
+      if(!timing){target.textContent=pt?"Ritmo sem nota. Tente falar com clareza em um local silencioso.":"No timing score. Try a clear recording in a quiet room.";return;}
+      const advice=timing.change==="slower"?(pt?"Tente aproximar o ritmo, sem correr.":"Try a little closer to the model’s pace without rushing."):timing.change==="faster"?(pt?"Desacelere e ouça as pausas.":"Slow down and listen for the pauses."):(pt?"O tempo ficou próximo. Compare as pausas ao ouvir.":"Your timing was close. Listen back to compare the pauses.");
+      target.textContent=(pt?"Ritmo e pausas, não pronúncia: ":"Pace and pauses, not pronunciation: ")+timing.score+"/100. "+advice;
+    };
     const playMyVoice = container.querySelector("#mn-rec-playback");
     if (playMyVoice && state.recUrl) {
       playMyVoice.onclick = () => {
@@ -525,7 +655,9 @@
     injectStyles();
     injectCardEmblems();
     window.addEventListener("unilingo:render", injectCardEmblems);
-    window.addEventListener("hashchange", stopShadowing);
+    window.addEventListener("hashchange",leaveSpeaking);
+    window.addEventListener("pagehide",leaveSpeaking);
+    window.addEventListener("unilingo:account-changed",()=>{bestPhrase.clear();leaveSpeaking();});
   }
 
   if (document.readyState === "loading") {

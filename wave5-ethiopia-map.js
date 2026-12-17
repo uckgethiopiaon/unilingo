@@ -962,6 +962,7 @@ a.emap-serp-node:hover,button.emap-serp-node:not(.locked):hover{transform:transl
       const selRing = isSel
         ? `<circle cx="${c.x}" cy="${c.y}" r="17" fill="none" stroke="#f2b705" stroke-width="2.6"/>`
         : "";
+      const marker = window.UniLingoArrivals?.marker(c.id,c.x,c.y,st.completed?"done":st.unlocked?"open":"locked");
       const iconInside = st.completed
         ? `<path d="M ${c.x - 4.5} ${c.y + 0.5} l 3 3 l 6 -6.5" fill="none" stroke="#1d1600" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>`
         : st.unlocked
@@ -972,8 +973,7 @@ a.emap-serp-node:hover,button.emap-serp-node:not(.locked):hover{transform:transl
         ${pulse}
         ${selRing}
         <circle class="emap-hit-ring" cx="${c.x}" cy="${c.y}" r="19" fill="transparent" opacity="0"/>
-        <circle cx="${c.x}" cy="${c.y}" r="12" fill="${fill}" stroke="${stroke}" stroke-width="2.4"/>
-        ${iconInside}
+        ${marker || `<circle cx="${c.x}" cy="${c.y}" r="12" fill="${fill}" stroke="${stroke}" stroke-width="2.4"/>${iconInside}`}
         <g pointer-events="none">
           <rect class="emap-lbl-bg" x="${geom.bx}" y="${geom.by}" width="${geom.w}" height="${geom.h}" rx="7"/>
           <text class="emap-lbl-name" x="${geom.tx}" y="${geom.by + 12.5}" text-anchor="middle">${esc(geom.title)}</text>
@@ -1090,10 +1090,10 @@ a.emap-serp-node:hover,button.emap-serp-node:not(.locked):hover{transform:transl
       kind: "speak",
       icon: "🎙️",
       cls: st.unlocked ? "open" : "locked",
-      href: "#mnemonicos",
-      sub: pt ? "Prática de Fala · Eco & Sombra" : "Mic Speaking Practice",
-      title: pt ? "Treinar Pronúncia e Sombreamento" : "Voice Shadowing & Pronunciation",
-      meta: pt ? "Ouça o áudio neural e grave sua voz" : "Listen to native audio & practice aloud"
+      href: `#fala-${city.id}`,
+      sub: pt ? "Prática de fala" : "Mic speaking practice",
+      title: pt ? "Ouvir, repetir e avaliar a frase" : "Listen, repeat, and score the phrase",
+      meta: pt ? "Gravação em todos os aparelhos compatíveis · nota onde disponível" : "Record and compare · word score on supported devices"
     });
 
     // Checkpoint 3: City/Unit Quiz
@@ -1149,6 +1149,7 @@ a.emap-serp-node:hover,button.emap-serp-node:not(.locked):hover{transform:transl
 
       <p class="small mut" style="margin:-4px 2px 0;line-height:1.45">${esc(pt ? city.desc_pt : city.desc_en)}</p>
 
+      ${window.UniLingoArrivals?.render(city.id,U.lang()) || ""}
       <div class="emap-serp-path">
         <svg class="emap-serp-trail ${st.completed ? "done" : ""}" data-loop="${[2,4,6,8].includes(city.id) ? "yes" : "no"}" aria-hidden="true" focusable="false"><path/></svg>
         ${nodesHtml}
@@ -1162,7 +1163,7 @@ a.emap-serp-node:hover,button.emap-serp-node:not(.locked):hover{transform:transl
             ${vehicleMode === "bajaaj" ? "🛺" : "🚐"} ${pt ? "Embarcar · Ir lá!" : "Hop In · Ride There"}
           </button>
         </div>
-        <a class="ib" href="#curso">${pt ? "Ver 33 lições" : "All 33"}</a>
+        <div style="display:flex;gap:6px;flex-wrap:wrap"><button class="ib" type="button" data-city-mission="${city.id}" ${st.unlocked ? "" : "disabled"}>${window.UniLingoMissions?.completed(city.id) ? "✓ " : ""}${pt ? "Missão da cidade" : "City mission"}</button><a class="ib" href="#curso">${pt ? "Ver 33 lições" : "All 33"}</a></div>
       </div>
     </aside>`;
   }
@@ -1460,6 +1461,7 @@ a.emap-serp-node:hover,button.emap-serp-node:not(.locked):hover{transform:transl
     if (!U) return;
     const scope = root || document;
     initLessonTrail(scope);
+    window.UniLingoArrivals?.init(scope,{arriving:Boolean(pendingRide)});
     const pt = U.lang() === "pt";
 
     const animateRide = (fromId, toId) => {
@@ -1555,7 +1557,10 @@ a.emap-serp-node:hover,button.emap-serp-node:not(.locked):hover{transform:transl
       el.addEventListener("keydown", (e) => {
         if (e.key === "Enter" || e.key === " ") {
           e.preventDefault();
-          selectCity(el.dataset.mapCity, true);
+          const id = Number(el.dataset.mapCity);
+          const selector = (el.namespaceURI === "http://www.w3.org/2000/svg" ? "g" : "button") + '[data-map-city="' + id + '"]';
+          selectCity(id, true);
+          scope.querySelector(selector)?.focus({preventScroll:true});
         }
       });
     });
@@ -1588,6 +1593,7 @@ a.emap-serp-node:hover,button.emap-serp-node:not(.locked):hover{transform:transl
     });
 
     bindCultureDeck(scope, U);
+    scope.querySelectorAll("[data-city-mission]").forEach(b=>{b.onclick=()=>window.UniLingoMissions?.openCity(Number(b.dataset.cityMission));});
 
     const fab = scope.querySelector("#emap-fab-top");
     if (fab) {

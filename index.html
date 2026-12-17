@@ -1078,6 +1078,9 @@ function toolsHub(){
   {badge:"TEAM",href:"#equipe",am:"አንበሳ",color:"#0b6b45",title:t("w2TeamT"),sub:t("w2TeamS"),meta:[t("teamMeta"),"WhatsApp Sync"]}
  ];
  const w3mods=[
+  {badge:"🎯",href:"#mistake-clinic",am:"",color:"#0e7e52",title:S.lang==="pt"?"Clínica de erros":"Mistake Clinic",sub:S.lang==="pt"?"Pratique os pontos que mais confundem você.":"Review what trips you up, then try it again.",meta:[S.lang==="pt"?"Revisão ativa":"Active recall"]},
+  {badge:"🏅",href:"#missoes",am:"",color:"#d99b00",title:S.lang==="pt"?"Missões das cidades":"City Missions",sub:S.lang==="pt"?"Ouça, fale e tome uma decisão do dia a dia.":"Listen, speak, and make an everyday decision.",meta:[S.lang==="pt"?"9 missões":"9 missions"]},
+  {badge:"▤",href:"#phrasebook",am:"",color:"#1b658a",title:S.lang==="pt"?"Guia de frases offline":"Offline Phrasebook",sub:S.lang==="pt"?"Salve suas frases e baixe o áudio que precisa.":"Pin useful phrases and download only the audio you need.",meta:[S.lang==="pt"?"Para levar":"Take it with you"]},
   {badge:"500+",href:"#vocab500",am:"፭፻",color:"#0b6b45",title:t("w5VocabT"),sub:t("w5VocabS"),meta:[t("vocabMeta"),"Search · Quiz"]},
   {badge:"QUIZ",href:"#quem",am:"ማን?",color:"#d7263d",title:t("w4QuemT"),sub:t("w4QuemS"),meta:[t("quemMeta"),"Portraits"]},
   {badge:"AUDIO",href:"#commute",am:"ድምፅ",color:"#0b6b45",title:t("w3CommT"),sub:t("w3CommS"),meta:[t("commMeta"),"Auto-Loop"]},
@@ -1088,7 +1091,7 @@ function toolsHub(){
   {badge:"DRILL",href:"#praticar",am:"ልምምድ",color:"#d99b00",title:t("nPractice"),sub:S.lang==="pt"?"Cartões, Montar Frase, Diálogo Guiado, Eco Lento e Consertar Erros":"Flashcards, Sentence Tiles, Role-Play, Slow Echo & Mistake Repair",meta:[S.lang==="pt"?"12+ Modos · Treino":"12+ Drills · Guided",S.lang==="pt"?"Som → Fidel":"Sound → Fidel"]}
  ];
  const renderGrid=arr=>`<div class="lvl-grid">${arr.map(M=>`<a class="lvl-card" href="${M.href}" style="--lvl-c:${M.color}"><div class="lvl-top"><span class="lvl-num">${esc(M.badge||`${t("lesson")} ${M.num}`)}</span><span class="lvl-am">${M.am}</span></div><h3>${esc(M.title)}</h3><p>${esc(M.sub)}</p><div class="lvl-meta">${M.meta.map(m=>`<span class="pill">${esc(m)}</span>`).join("")}</div><span class="lvl-cta">${t("openL")}</span></a>`).join("")}</div>`;
- return levelBanner("ferramentas","11 Labs",t("toolsTitle"),t("toolsSub"))+
+ return levelBanner("ferramentas",S.lang==="pt"?"Ferramentas de estudo":"Study tools",t("toolsTitle"),t("toolsSub"))+
   `<h2>${t("wave2H")}</h2>`+renderGrid(w2mods)+
   `<h2>${t("wave3H")}</h2>`+renderGrid(w3mods)+
   `<h2>${t("playableH")}</h2>`+renderGrid(core);
@@ -1345,7 +1348,7 @@ function practiceInit(){
   el.querySelector("#fc").onclick=e=>{if(e.target.closest("[data-a],a"))return;f=!f;d();if(f)runPlay(x.id,false,1)};el.querySelector("#fn").onclick=()=>{miss(x.id);fb(false,{id:x.id,silentVisual:true});f=false;k++;d()};el.querySelector("#fy").onclick=()=>{hit(x.id);gain(1);fb(true,{id:x.id,xp:1,coins:1,silentVisual:true});f=false;k++;d()}};d()}
  else if(m==="match"){const r=()=>matchGame(el,sh(pl.quiz),()=>{gain(3);setTimeout(()=>{el.insertAdjacentHTML("beforeend",`<button class="btn" type="button" id="mr">${t("again")}</button>`);el.querySelector("#mr").onclick=r},300)});r()}
  else if(m==="listen"){const r=()=>quiz(el,sh(pl.quiz).slice(0,10).map((x,k)=>mk(x,k%2?"au2am":"au2mn",pl.quiz)),(s,n)=>{el.innerHTML=`<div class="tip"><b>${t("score")} ${s}/${n}</b> <button class="btn" type="button" id="lr">${t("again")}</button></div>`;el.querySelector("#lr").onclick=r});r()}
- else if(m==="speak"){el.innerHTML=`<p class="mut small">${t("noMic")}</p><div class="grid">${sh(pl.cards).slice(0,8).map(x=>card(x)).join("")}</div>`}
+ else if(m==="speak"){el.innerHTML=`<p class="mut small">${S.lang==="pt"?"Use o microfone para gravar e comparar sua fala.":"Use the mic to record and compare your speech."}</p><a class="ib p" href="#fala-1">${S.lang==="pt"?"Abrir prática de fala":"Open speaking practice"}</a><div class="grid">${sh(pl.cards).slice(0,8).map(x=>card(x)).join("")}</div>`}
  else if(m==="talk"){const steps=[["g01",["g01","g22","g19"]],["g03",["g07","g14","g11"]],["g15",["g14","g18","g10"]],["g18",["d8","g19","g11"]],["g20",["g20","g01","g06"]]];let k=0;const log=[];
   const d=()=>{if(k>=steps.length){el.innerHTML=`<div class="chat">${log.join("")}</div><div class="tip"><b>${t("talkDone")}</b> <button class="btn" type="button" id="tr">${t("restart")}</button></div>`;el.querySelector("#tr").onclick=()=>{k=0;log.length=0;d()};gain(5);if(window.UniLingoRewards&&window.UniLingoRewards.onComplete)window.UniLingoRewards.onComplete({score:steps.length,total:steps.length});return}
    const [p,o]=steps[k];const plLine=BY[p];let lock=false;const bub=(x,w)=>`<div class="msg ${w}"><div class="who">${w==="A"?t("partner"):t("you")}</div><div class="am">${x.am}</div><div class="small">${esc(x.tr)} · ${esc(x[S.lang])}</div>${ctl(x,1)}</div>`;
@@ -1400,14 +1403,15 @@ function reviewInit(){const s=$("#vsel");s.value=S.voice||"file";s.onchange=()=>
  $("#rs").onclick=()=>{$("#dlgt").textContent=t("resetQ");$("#dlgy").textContent=t("yes");$("#dlgn").textContent=t("no");$("#dlg").style.display="grid";$("#dlgy").onclick=()=>{const lang=S.lang,theme=S.theme,easyRead=!!S.easyRead,sfxMuted=!!(S.rewards&&S.rewards.sfxMuted);S={lang,theme,xp:0,streak:0,last:"",done:{},seen:{},fav:[],miss:{},voice:"file",sec:0,daily:{},l2tab:"study",l2cat:"all",l3tab:"cards",l4tab:"cards",pDeck:"all",act:{},unlockAll:false,easyRead,readingAid:"full",rewards:{_init:true,coins:0,combo:0,bestCombo:0,correctCount:0,wrongCount:0,sfxMuted}};try{localStorage.removeItem("unilingo-mechanics-v1")}catch(e){}if(window.UniLingoRewards&&window.UniLingoRewards.resetRewards)window.UniLingoRewards.resetRewards(true);if(window.UniLingoAvatars&&window.UniLingoAvatars.reset)window.UniLingoAvatars.reset();save();applyEasyRead();applyReadingAid();$("#dlg").style.display="none";chips();route();try{window.dispatchEvent(new CustomEvent("unilingo:account-changed"))}catch(e){}};$("#dlgn").onclick=()=>$("#dlg").style.display="none"}}
 
 /* ROUTER */
-const WAVE2_ROUTES=["curso","vocab500","biblia","8020","tradecraft","desenhar","equipe","commute","cloze","historias","mnemonicos","quem","avatar"];
-const TOOLS_ROUTES=["ferramentas","curso","biblia","8020","tradecraft","desenhar","commute","cloze","historias","mnemonicos","quem","avatar","praticar"];
+const WAVE2_ROUTES=["curso","vocab500","biblia","8020","tradecraft","desenhar","equipe","commute","cloze","historias","mnemonicos","quem","avatar","mistake-clinic","missoes","phrasebook"];
+const TOOLS_ROUTES=["ferramentas","curso","biblia","8020","tradecraft","desenhar","commute","cloze","historias","mnemonicos","quem","avatar","praticar","mistake-clinic","missoes","phrasebook"];
 function route(){
  const h=(location.hash||"#inicio").slice(1);const app=$("#app");
  const isLicao=/^licao-([2-9]|[12][0-9]|30)$/.test(h);
  const valid=["inicio","ferramentas","aula-1","nivel-2","nivel-3","nivel-4","praticar","revisar",...WAVE2_ROUTES];
- const cur=isLicao?"licao":(valid.includes(h)?h:"inicio");
- const navCur=(isLicao||cur==="aula-1"||cur==="nivel-2"||cur==="nivel-3"||cur==="nivel-4")?"inicio":(TOOLS_ROUTES.includes(cur)?"ferramentas":cur);
+ const isSpeaking=/^fala-[1-9]$/.test(h);
+ const cur=isLicao?"licao":isSpeaking?"mnemonicos":(valid.includes(h)?h:"inicio");
+ const navCur=(isLicao||isSpeaking||cur==="aula-1"||cur==="nivel-2"||cur==="nivel-3"||cur==="nivel-4")?"inicio":(TOOLS_ROUTES.includes(cur)?"ferramentas":cur);
  document.querySelectorAll("#nav a").forEach(a=>{a.textContent=t(a.dataset.k);const isCur=a.getAttribute("href")==="#"+navCur;a.toggleAttribute("aria-current",isCur);if(isCur)a.setAttribute("aria-current","page")});
  $("#inst-lbl").textContent=t("installBtn");
  $("#lpt").setAttribute("aria-pressed",S.lang==="pt");$("#len").setAttribute("aria-pressed",S.lang==="en");document.documentElement.lang=S.lang==="pt"?"pt-BR":"en";
@@ -1502,14 +1506,19 @@ if("serviceWorker" in navigator&&(location.protocol==="http:"||location.protocol
 <script src="wave2-install-qr.js"></script>
 <script src="wave3-nlp-gamma.js"></script>
 <script src="wave3-commute-stories.js"></script>
+<script src="wave9-local-mic.js"></script>
 <script src="wave3-visuals-mnemonics.js"></script>
 <script src="wave8-curriculum-context.js"></script>
 <script src="wave4-course33.js"></script>
 <script src="wave4-who-is-this.js"></script>
 <script src="wave5-vocab500.js"></script>
 <script src="wave8-culture-cards.js"></script>
+<script src="wave10-city-arrivals.js"></script>
 <script src="wave5-ethiopia-map.js"></script>
 <script src="wave7-mechanics.js"></script>
+<script src="wave9-mistake-clinic.js"></script>
+<script src="wave9-city-missions.js"></script>
+<script src="wave9-phrasebook.js"></script>
 <script>if(window.UniLingo&&window.UniLingo.route)window.UniLingo.route();</script>
 </body>
 </html>
