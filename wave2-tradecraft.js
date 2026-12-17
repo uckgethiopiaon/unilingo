@@ -275,7 +275,7 @@
             opts: [
               { am: "ደስ ብሎኛል ዳዊት! እንዴት ነህ?", tr: "des bilognal Dawit! indet neh?", pt: "Prazer, Dawit! Como você está?", en: "Nice to meet you, Dawit! How are you?", ok: true },
               { am: "ቀስ ብለው ይናገሩ።", tr: "q'es bilew yinageru.", pt: "Fale devagar.", en: "Speak slowly.", ok: false },
-              { am: "ደረሰኝ እፈልጋለሁ።", tr: "dereseny ifeligalehu.", pt: "Preciso de recibo.", en: "I need a receipt.", ok: false }
+              { am: "ደረሰኝ እፈልጋለሁ።", tr: "dereseny ifelligallehu.", pt: "Preciso de recibo.", en: "I need a receipt.", ok: false }
             ]
           },
           {
@@ -357,7 +357,7 @@
             opts: [
               { am: "ከብራዚል ነው የመጣሁት። ኢትዮጵያን በጣም እወዳለሁ!", tr: "ke-Brazil new yemet'ahut. Ityop'iyan bet'am iwedalehu!", pt: "Vim do Brasil. Amo muito a Etiópia!", en: "I came from Brazil. I love Ethiopia very much!", ok: true },
               { am: "አይ፣ አላውቅም።", tr: "ay, alawq'im.", pt: "Não, não sei.", en: "No, I don't know.", ok: false },
-              { am: "ደረሰኝ እፈልጋለሁ።", tr: "dereseny ifeligalehu.", pt: "Preciso de recibo.", en: "I need a receipt.", ok: false }
+              { am: "ደረሰኝ እፈልጋለሁ።", tr: "dereseny ifelligallehu.", pt: "Preciso de recibo.", en: "I need a receipt.", ok: false }
             ]
           },
           {
@@ -417,7 +417,7 @@
             q_pt: "Identifique quem decide e peça recibo formal:",
             q_en: "Identify the decision-maker and ask for a receipt:",
             opts: [
-              { am: "ውሳኔውን የሚወስነው ማን ነው? ደረሰኝ እፈልጋለሁ።", tr: "wisanewin yemiwesinew man new? dereseny ifeligalehu.", pt: "Quem toma a decisão? Eu preciso de recibo.", en: "Who makes the decision? I need a receipt.", ok: true },
+              { am: "ውሳኔውን የሚወስነው ማን ነው? ደረሰኝ እፈልጋለሁ።", tr: "wisanewin yemiwesinew man new? dereseny ifelligallehu.", pt: "Quem toma a decisão? Eu preciso de recibo.", en: "Who makes the decision? I need a receipt.", ok: true },
               { am: "አብረን እንብላ!", tr: "abren inibla!", pt: "Vamos comer juntos!", en: "Let's eat together!", ok: false },
               { am: "አይዞሽ!", tr: "ayizosh!", pt: "Coragem (f)!", en: "Take heart (f)!", ok: false }
             ]
@@ -945,6 +945,7 @@ ${U.coach(
               locked = true;
               btn.classList.add("ok");
               if (firstTry) correctCount++;
+              if (U.feedback) U.feedback(true, { el: btn });
               fb.innerHTML = `<span style="color:var(--gd)">✓ ${pt ? "Perfeito! Resposta natural e respeitosa." : "Spot on! Natural and respectful response."}</span> <button class="btn" type="button" id="tc-turn-next">${pt ? "Próximo Turno →" : "Next Turn →"}</button>`;
               fb.querySelector("#tc-turn-next").onclick = () => {
                 turnIdx++;
@@ -953,6 +954,7 @@ ${U.coach(
             } else {
               firstTry = false;
               btn.classList.add("no");
+              if (U.feedback) U.feedback(false, { el: btn });
               fb.innerHTML = `<span style="color:var(--red)">${pt ? "Essa não encaixa na situação. Tente outra resposta!" : "That doesn't fit this moment. Try another reply!"}</span>`;
             }
           };
@@ -1188,6 +1190,9 @@ ${U.coach(
           st.earBest = earScore;
           saveTC(st);
         }
+        if (window.UniLingoRewards && window.UniLingoRewards.onComplete) {
+          window.UniLingoRewards.onComplete({ score: earScore, total: earDeck.length });
+        }
         earBox.innerHTML = `
         <div class="tip">
           <h3 style="margin:0 0 6px">🎯 ${pt ? `Treino Concluído: ${earScore} / ${earDeck.length}` : `Ear Training Complete: ${earScore} / ${earDeck.length}`}</h3>
@@ -1237,10 +1242,12 @@ ${U.coach(
           if (ok) {
             earScore++;
             U.gain(3);
+            if (U.feedback) U.feedback(true, { id: cur.id, xp: 3, el: btn });
           } else {
             const rightIdx = choices.findIndex((c) => c.id === cur.id);
             const rightBtn = earBox.querySelector(`[data-ec="${rightIdx}"]`);
             if (rightBtn) rightBtn.classList.add("ok");
+            if (U.feedback) U.feedback(false, { id: cur.id, el: btn });
           }
           const fb = earBox.querySelector("#tc-ear-fb");
           fb.innerHTML = `

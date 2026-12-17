@@ -768,8 +768,10 @@
           clozeState.score++;
           U.gain(5);
           if (U.hit) U.hit(item.id);
-        } else if (U.miss) {
-          U.miss(item.id);
+          if (U.feedback) U.feedback(true, { id: item.id, xp: 5 });
+        } else {
+          if (U.miss) U.miss(item.id);
+          if (U.feedback) U.feedback(false, { id: item.id });
         }
         drawClozeUI(U);
         if (U.play) U.play(item.id, false, 1);
@@ -1447,9 +1449,11 @@
           storyState.checkPassed[k] = true;
           storyState.wrongKey = null;
           U.gain(3);
+          if (U.feedback) U.feedback(true, { xp: 3 });
           drawStoriesUI(U);
         } else {
           storyState.wrongKey = `${k}_${oi}`;
+          if (U.feedback) U.feedback(false, {});
           drawStoriesUI(U);
         }
       };
@@ -1475,6 +1479,9 @@
       finishBtn.onclick = () => {
         markStoryDone(story.id);
         U.gain(15);
+        if (window.UniLingoRewards && window.UniLingoRewards.onComplete) {
+          window.UniLingoRewards.onComplete({ score: story.steps.length, total: story.steps.length });
+        }
         U.toast(pt ? "+15 XP · Mini-História concluída! አንበሳ!" : "+15 XP · Mini-Story completed! አንበሳ!");
         storyState.activeId = null;
         drawStoriesUI(U);

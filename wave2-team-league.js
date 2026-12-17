@@ -77,6 +77,7 @@
     cloze: ["Modo Cloze", "Cloze Trainer"],
     historias: ["Histórias em Amárico", "Amharic Stories"],
     mnemonicos: ["Âncoras de Memória", "Memory Anchors"],
+    avatar: ["Estúdio de Avatar", "Avatar Studio"],
     praticar: ["Central de Prática", "Practice Hub"],
     revisar: ["Revisão & Ajustes", "Review & Settings"],
   };
@@ -988,22 +989,26 @@
       ease = Math.max(1.3, ease - 0.2);
       due = Date.now() + 10 * 60 * 1000;
       if (U && U.miss) U.miss(id);
+      if (U && U.feedback) U.feedback(false, { id, silentVisual: true });
     } else if (rating === "hard") {
       reps = Math.max(1, reps + 1);
       ease = Math.max(1.3, ease - 0.15);
       due = Date.now() + next.days * DAY_MS;
       if (U && U.gain) U.gain(1);
+      if (U && U.feedback) U.feedback(true, { id, xp: 1, coins: 1, silentVisual: true });
     } else if (rating === "good") {
       reps += 1;
       due = Date.now() + next.days * DAY_MS;
       if (U && U.hit) U.hit(id);
       if (U && U.gain) U.gain(2);
+      if (U && U.feedback) U.feedback(true, { id, xp: 2, silentVisual: true });
     } else {
       reps += 1;
       ease = Math.min(3.0, ease + 0.15);
       due = Date.now() + next.days * DAY_MS;
       if (U && U.hit) U.hit(id);
       if (U && U.gain) U.gain(3);
+      if (U && U.feedback) U.feedback(true, { id, xp: 3, silentVisual: true });
     }
 
     srs.cards[id] = {

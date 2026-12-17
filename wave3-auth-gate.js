@@ -136,7 +136,7 @@
       return window.UniLingo.lang();
     }
     try {
-      const s = JSON.parse(localStorage.getItem('unilingo') || '{}');
+      const s = JSON.parse(localStorage.getItem('unilingo-v1') || localStorage.getItem('unilingo') || '{}');
       if (s.lang === 'en' || s.lang === 'pt') return s.lang;
     } catch (_) {}
     return 'pt';

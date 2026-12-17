@@ -232,6 +232,9 @@
           state.score++;
           U && U.gain(10);
           U && U.toast(pt ? "+10 XP! Acertou!" : "+10 XP! Correct!");
+          if (U && U.feedback) U.feedback(true, { id: cur.id, xp: 10 });
+        } else if (U && U.feedback) {
+          U.feedback(false, { id: cur.id });
         }
         rerender();
         if (cur.icebreaker && cur.icebreaker.id && U && U.play) {
@@ -246,6 +249,9 @@
         state.idx++;
         state.answered = false;
         state.pickedId = null;
+        if (state.idx >= state.deck.length && window.UniLingoRewards && window.UniLingoRewards.onComplete) {
+          window.UniLingoRewards.onComplete({ score: state.score, total: state.deck.length });
+        }
         rerender();
       };
     }

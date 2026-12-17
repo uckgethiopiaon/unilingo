@@ -1,5 +1,5 @@
-/* UniLingo PWA Service Worker — offline-first caching for app shell, Wave 2–5 modules (33 lessons + 503-word vault), mascot, 24 portraits & 1,006 neural audio MP3s */
-const CACHE_NAME = 'unilingo-v7';
+/* UniLingo PWA Service Worker — offline-first caching for app shell, Wave 2–6 modules (33 lessons + 503-word vault + rewards/avatars), mascot, 24 portraits & 1,006 neural audio MP3s */
+const CACHE_NAME = 'unilingo-v8';
 
 const CORE_ASSETS = [
   './',
@@ -8,6 +8,7 @@ const CORE_ASSETS = [
   './mascot-anbessa.jpg',
   './icon-192.png',
   './icon-512.png',
+  './wave6-rewards-avatars.js',
   './wave2-pulpit-8020.js',
   './wave2-tradecraft.js',
   './wave2-fidel-draw.js',

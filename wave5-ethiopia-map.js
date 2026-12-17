@@ -255,6 +255,12 @@ a.emap-stop:hover{transform:translateY(-1px);border-color:var(--gd);box-shadow:0
 
 .emap-panel-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding-top:10px;border-top:1.5px solid var(--line)}
 .emap-panel-foot .ib{min-height:36px;padding:5px 10px;font-size:12.5px}
+.emap-side{display:flex;flex-direction:column;gap:14px}
+.emap-av-card{display:flex;align-items:center;gap:12px;padding:13px 16px;border-radius:20px;border:2px solid var(--gold);background:linear-gradient(135deg,var(--warm),var(--soft));text-decoration:none;color:var(--ink);transition:transform .16s,box-shadow .16s}
+.emap-av-card:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,.08)}
+.emap-av-mini{width:50px;height:50px;border-radius:50%;overflow:hidden;border:2.5px solid var(--gold);background:var(--bg);flex:none;display:grid;place-items:center}
+.emap-av-mini svg{width:52px!important;height:52px!important;display:block}
+.emap-av-cta{margin-left:auto;font-size:13px;font-weight:800;color:var(--gd);white-space:nowrap}
 
 @media(max-width:520px){
   .emap-top{padding:12px 13px}
@@ -563,6 +569,25 @@ a.emap-stop:hover{transform:translateY(-1px);border-color:var(--gd);box-shadow:0
       </button>`;
     }).join("");
 
+    const av = window.UniLingoAvatars;
+    const rw = window.UniLingoRewards && window.UniLingoRewards.getState ? window.UniLingoRewards.getState() : { coins: 0 };
+    const avProf = av && av.getProfile ? av.getProfile() : null;
+    const avCatalog = av && Array.isArray(av.CATALOG) ? av.CATALOG : [];
+    const avTotal = avCatalog.length || 18;
+    const avUnlocked = avCatalog.length
+      ? avCatalog.filter((it) => it.cost === 0 || (avProf && Array.isArray(avProf.unlocked) && avProf.unlocked.includes(it.alias === "none" ? "none" : it.id))).length
+      : (avProf ? avProf.unlocked.length : 4);
+    const avCardHtml = av
+      ? `<a href="#avatar" class="emap-av-card">
+          <span class="emap-av-mini">${av.renderMini(50)}</span>
+          <div style="min-width:0;flex:1">
+            <div style="font-weight:800;font-size:14.5px;line-height:1.25">${pt ? "Estúdio de Avatar · Tibeb" : "Ethiopian Avatar Studio"}</div>
+            <div class="small mut" style="margin-top:2px">${rw.coins} ${pt ? "Moedas" : "Coins"} · ${avUnlocked}/${avTotal} ${pt ? "trajes" : "items"}</div>
+          </div>
+          <span class="emap-av-cta">${pt ? "Vestir →" : "Style →"}</span>
+        </a>`
+      : "";
+
     return `<section class="emap-top">
       <div class="emap-top-l">
         <div class="mascot-badge"><img id="mascot-img" src="${U.MASCOT_SRC}" alt="Anbessa — UniLingo" data-mascot-slot="mascot-anbessa.jpg"></div>
@@ -612,7 +637,10 @@ a.emap-stop:hover{transform:translateY(-1px);border-color:var(--gd);box-shadow:0
         <div class="emap-strip" role="tablist" aria-label="${pt ? "Cidades da Etiópia" : "Cities of Ethiopia"}">${stripHtml}</div>
       </div>
 
-      ${renderPanel(units33, curL, U)}
+      <div class="emap-side">
+        ${renderPanel(units33, curL, U)}
+        ${avCardHtml}
+      </div>
     </div>`;
   }
 

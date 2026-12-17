@@ -687,6 +687,7 @@
         practiced[char] = Date.now();
         saveJson(PRACTICED_KEY, practiced);
         U && U.gain(5);
+        if (U && U.feedback) U.feedback(true, { xp: 5, el: practiceBtn });
         U && U.toast(copy.xpEarned);
         state.confirmedBlank = false;
         rerender();

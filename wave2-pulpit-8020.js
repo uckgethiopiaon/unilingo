@@ -244,7 +244,7 @@
         { am: "ክፈቱ", pt: "ki-fe-tu", en: "ki-fe-tu", ok: false }
       ],
       exp_pt: "Excelente! ተነሱ (levantem-se), ተቀመጡ (sentem-se), ክፈቱ (abram).",
-      exp_en: "Excellent! Tenesu (stand up), teqemet'u (sit down), kifetu (open)."
+      exp_en: "Excellent! Tenesu (stand up), teq'emet'u (sit down), kifetu (open)."
     },
     k09: {
       q_pt: "Ao cumprimentar um ancião ou mãe da igreja, qual forma respeitosa usar?",
@@ -445,6 +445,9 @@
           U.gain(5);
           U.toast(pt ? "+5 XP · Bônus do Quiz Bíblico!" : "+5 XP · Bible Quiz Bonus!");
         }
+        if (window.UniLingoRewards && window.UniLingoRewards.onComplete) {
+          window.UniLingoRewards.onComplete({ score, total: qs.length });
+        }
         el.innerHTML = `${U.coach(
           `<b>${pt ? "Você acertou" : "You scored"} ${score}/${qs.length}</b> — ${
             passed
@@ -496,11 +499,13 @@
             score++;
             U.gain(5);
             if (U.hit) U.hit(q.id);
+            if (U.feedback) U.feedback(true, { id: q.id, xp: 5, el: btn });
           } else {
             const rightIdx = q.o.findIndex((o) => o.ok);
             const allOpts = el.querySelectorAll(".opt");
             if (allOpts[rightIdx]) allOpts[rightIdx].classList.add("ok");
             if (U.miss) U.miss(q.id);
+            if (U.feedback) U.feedback(false, { id: q.id, el: btn });
           }
           const fb = el.querySelector(".fb");
           fb.innerHTML = `<span style="color:${ok ? "var(--gd)" : "var(--red)"}">${
@@ -803,18 +808,23 @@
           btn.classList.add("ok");
           fb.style.color = "var(--gd)";
           fb.textContent = pt ? drill.exp_pt : drill.exp_en;
-          if (!state.solvedTry[id]) {
+          const firstSolve = !state.solvedTry[id];
+          if (firstSolve) {
             state.solvedTry[id] = true;
             U.gain(5);
             U.toast(pt ? "+5 XP · Padrão 80/20 praticado!" : "+5 XP · 80/20 pattern practiced!");
+            if (U.feedback) U.feedback(true, { id, xp: 5, el: btn });
           }
+          box.querySelectorAll("[data-mopt]").forEach((b) => { b.disabled = true; });
           if (U.play) U.play(id, false, 1);
         } else {
+          if (state.solvedTry[id]) return;
           btn.classList.add("no");
           fb.style.color = "var(--red)";
           fb.textContent = pt
             ? "Quase! Releia o padrão acima e tente outra opção."
             : "Almost! Check the rule above and try another option.";
+          if (U.feedback) U.feedback(false, { id, el: btn });
         }
       };
     });
