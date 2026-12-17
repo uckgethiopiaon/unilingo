@@ -1097,17 +1097,32 @@
     refresh: scanApp
   };
 
+  function reloadAccountPrefs() {
+    nlpEnabled = loadBool(NLP_KEY, true);
+    gammaPrefs = loadGammaPrefs();
+    if (isRunning && ctx) {
+      applyModeParams(MODE_META[gammaPrefs.mode] || MODE_META.deep);
+      if (volumeGain) {
+        const now = ctx.currentTime;
+        volumeGain.gain.cancelScheduledValues(now);
+        volumeGain.gain.setValueAtTime(Math.max(0.0001, volumeGain.gain.value), now);
+        volumeGain.gain.linearRampToValueAtTime(gammaPrefs.volume, now + 0.08);
+      }
+    }
+    const oldBox = document.getElementById("w3-settings-box");
+    if (oldBox) oldBox.remove();
+    updateGammaUI();
+    scheduleScan();
+  }
+
   function boot() {
     injectCSS();
     injectHeaderButton();
     installAudioDuckingHooks();
     scanApp();
 
-    const app = document.getElementById("app");
-    if (app && typeof MutationObserver !== "undefined") {
-      const obs = new MutationObserver(() => scheduleScan());
-      obs.observe(app, { childList: true, subtree: true });
-    }
+    window.addEventListener("unilingo:render", () => scheduleScan());
+    window.addEventListener("unilingo:account-changed", reloadAccountPrefs);
     window.addEventListener("hashchange", () => scheduleScan());
     const langBtns = document.querySelectorAll("#lpt, #len");
     langBtns.forEach((b) => b.addEventListener("click", () => setTimeout(() => { updateGammaUI(); scheduleScan(); }, 15)));

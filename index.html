@@ -145,8 +145,26 @@ h3{font-size:19px;margin:20px 0 8px}
 .it .am{font-size:clamp(26px,3.6vw,34px);color:var(--ink)}
 .it.big .am{font-size:64px;text-align:center}
 .it .tr{font-weight:700;color:var(--gd)}
-.it .pr,.it .sy{font-size:14px;color:var(--mut)}
-.it .sy span{font-family:var(--am)}
+.it .pr{font-size:14px;color:var(--mut)}
+.it .sy{font-size:15px;color:var(--ink);font-weight:600;margin-top:2px}
+.it .sy span{font-family:var(--am);font-size:16.5px;background:var(--soft);color:var(--gd);padding:2px 8px;border-radius:8px;display:inline-block}
+.am-w{cursor:pointer;border-radius:6px;padding:0 1px;transition:background-color .15s ease,color .15s ease}
+.am-w:hover{text-decoration:underline dotted var(--gd);text-underline-offset:4px}
+.am-w.am-tap{background:var(--warm);color:var(--gd)}
+.am[data-id]{cursor:pointer}
+html[data-easy="1"] body{font-size:18.5px;line-height:1.65}
+html[data-easy="1"] .am,html[data-easy="1"] .it .am{font-size:clamp(30px,4.8vw,44px)}
+html[data-easy="1"] .it .tr{font-size:18px}
+html[data-easy="1"] .it .pr,html[data-easy="1"] .it .sy{font-size:16.5px}
+html[data-easy="1"] .it .sy span{font-size:18px}
+html[data-easy="1"] .it .mn{font-size:19px}
+html[data-easy="1"] .opt{min-height:60px;font-size:17.5px}
+html[data-easy="1"] .btn{min-height:52px;font-size:17px}
+html[data-easy="1"] .ib{min-height:48px;min-width:48px;font-size:15px;padding:8px 12px}
+html[data-easy="1"] .it,html[data-easy="1"] .box,html[data-easy="1"] .grid,html[data-easy="1"] .lvl-card,html[data-easy="1"] .q{max-width:100%;overflow-wrap:anywhere}
+#easy-btn[aria-pressed="true"]{background:var(--g);color:#fff;border-color:var(--g)}
+html[data-reading-aid="syllables"] .tr:not(.ra-revealed),html[data-reading-aid="syllables"] .pr:not(.ra-revealed){filter:blur(6px);opacity:.38;cursor:pointer;user-select:none;transition:filter .18s,opacity .18s}
+html[data-reading-aid="pure"] .sy:not(.ra-revealed),html[data-reading-aid="pure"] .tr:not(.ra-revealed),html[data-reading-aid="pure"] .pr:not(.ra-revealed){filter:blur(6px);opacity:.35;cursor:pointer;user-select:none;transition:filter .18s,opacity .18s}
 .it .mn{font-weight:700;margin-top:4px;font-size:16px}
 .lit{font-size:13px;color:var(--mut);font-style:italic;margin-top:2px}
 .ice-tip{background:var(--warm);border-left:4px solid var(--gold);border-radius:10px;padding:9px 11px;font-size:13.5px;margin-top:8px;line-height:1.45}
@@ -239,14 +257,17 @@ footer{max-width:1240px;margin:auto;padding:24px max(14px,3.5vw);color:var(--mut
  .match .opt .am{font-size:20px}
  .grid.wide{grid-template-columns:minmax(0,1fr)}
 }
-@media(max-width:520px){
+ @media(max-width:520px){
  .bar{gap:5px;padding:7px 10px}
  .inst-btn span{display:none}
  .chip{padding:5px 8px;font-size:12.5px}
  .seg button{padding:6px 9px}
  .logo{font-size:18px}
+ html[data-easy="1"] .fidel{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+ html[data-easy="1"] .fidel .ib{min-width:36px;min-height:40px;padding:4px}
+ html[data-easy="1"] .fidel b{font-size:clamp(24px,6vw,34px)}
 }
-/* Ling-Style Winding Sequential Path Map */
+/* Winding Sequential Path Map */
 .path-hdr{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:22px 0 10px}
 .path-hdr h2{margin:0}
 .path-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
@@ -294,6 +315,7 @@ footer{max-width:1240px;margin:auto;padding:24px max(14px,3.5vw);color:var(--mut
   <a href="#avatar" class="chip ul-av-chip" id="ul-av-chip" title="Meu Avatar e Moedas" aria-label="Avatar"><span class="ul-av-mini"></span><span class="ul-coin-dot"><span data-w6-coins>0</span></span></a>
   <button class="inst-btn" id="install-btn" type="button" aria-label="Instalar App / Phone QR" title="Instalar no Celular ou PC (QR)"><svg viewBox="0 0 24 24"><path d="M3 3h7v7H3V3zm2 2v3h3V5H5zm9-2h7v7h-7V3zm2 2v3h3V5h-3zM3 14h7v7H3v-7zm2 2v3h3v-3H5zm11-2h2v2h-2v-2zm-2 2h2v2h-2v-2zm4 0h3v2h-3v-2zm-4 2h3v3h-3v-3zm5 1h2v2h-2v-2zm-3-5h2v2h-2v-2z"/></svg><span id="inst-lbl">Instalar</span></button>
   <div class="seg" role="group" aria-label="Idioma / Language"><button id="lpt" aria-pressed="true">PT</button><button id="len" aria-pressed="false">EN</button></div>
+  <button class="ib" id="easy-btn" type="button" aria-label="Texto Grande / Easy Read" title="Texto Grande (Aa)" aria-pressed="false" style="min-height:38px;min-width:38px;padding:6px 9px;font-weight:800">Aa</button>
   <button class="ib" id="thm" type="button" aria-label="Tema / Theme" title="Claro / Escuro" style="min-height:38px;min-width:38px;padding:6px">☀</button>
  </div>
  <nav id="nav">
@@ -320,7 +342,7 @@ const T={
 pt:{
  nHome:"Início",nPath:"Mapa",nTools:"Ferramentas",nCourse33:"Curso 33",nVocab500:"Palavras",nL1:"1 · Fidel",nL2:"31 · Ditados",nL3:"32 · História",nL4:"33 · Atualidade",nBiblia:"Bíblia",n8020:"Gramática",nTrade:"Tradecraft",nDraw:"Desenhar",nMnem:"Mnemônicos",nCommute:"Áudio Livre",nCloze:"Lacunas",nStories:"Histórias",nQuem:"Quem é?",nTeam:"Equipe",nAvatar:"Avatar",nLesson:"Aula",nPractice:"Praticar",nReview:"Revisar",
  installBtn:"Instalar",installPhone:"Instalar no Celular / PC (QR)",cacheAudio:"Baixar áudios offline",
- hi:"Olá, Samuel",anbessaSay:"Anbessa diz: ሰላም! Toque para ouvir",
+ hi:"Olá",anbessaSay:"Anbessa diz: ሰላም! Toque para ouvir",
  heroT:"Amárico do zero ao púlpito — trilha guiada de 33 lições",
  heroP:"Avance passo a passo pelo mapa da Etiópia: 33 lições, 503 palavras em amárico, 1.006 áudios neurais, âncoras PNL, Música de Estudo, Púlpito Bíblico e Liga da Equipe.",
  cont:"Continuar Lição",start:"Continuar Trilha",exploreBiblia:"Ferramentas de Treino",
@@ -374,12 +396,13 @@ pt:{
  coachL3:"Anbessa diz: conhecer os heróis que os etíopes amam abre conversas profundas. Vire cada cartão e pratique o quebra-gelo!",
  coachL4:"Anbessa diz: de Haile Gebrselassie a Teddy Afro e Tamirat Tola — use essas frases atuais para puxar assunto em Adis Abeba!",
  sfxSet:"Efeitos sonoros",
+ easySet:"Modo Texto Grande (Aa)",easyOn:"Texto Grande: ATIVO (Aa)",easyOff:"Texto Grande: Desligado",readingAidSet:"Apoio de Leitura",
  footer:"UniLingo · curso completo de amárico com Anbessa. 33 lições, 503 palavras em amárico, PNL + Música de Estudo, PWA offline e 1.006 áudios neurais."
 },
 en:{
  nHome:"Home",nPath:"Map",nTools:"Tools",nCourse33:"33 Lessons",nVocab500:"Amharic Words",nL1:"1 · Fidel",nL2:"31 · Sayings",nL3:"32 · History",nL4:"33 · Today",nBiblia:"Pulpit",n8020:"Grammar",nTrade:"Tradecraft",nDraw:"Draw",nMnem:"Mnemonics",nCommute:"Commute",nCloze:"Cloze",nStories:"Stories",nQuem:"Who Is It?",nTeam:"Team",nAvatar:"Avatar",nLesson:"Lesson",nPractice:"Practice",nReview:"Review",
  installBtn:"Install",installPhone:"Install on Phone / PC (QR)",cacheAudio:"Cache offline audios",
- hi:"Hello, Samuel",anbessaSay:"Anbessa says: ሰላም! Tap to hear",
+ hi:"Hello",anbessaSay:"Anbessa says: ሰላም! Tap to hear",
  heroT:"Amharic from zero to the pulpit — guided 33-lesson path",
  heroP:"Advance step by step across Ethiopia: 33 lessons, 503 Amharic words, 1,006 neural Amharic clips, NLP anchors, Learning Music, Pulpit Bible & Team League.",
  cont:"Continue Lesson",start:"Continue Path",exploreBiblia:"Training Tools",
@@ -433,6 +456,7 @@ en:{
  coachL3:"Anbessa says: knowing the heroes Ethiopians cherish opens heartfelt conversations. Flip each card and practice its icebreaker!",
  coachL4:"Anbessa says: from Haile Gebrselassie to Teddy Afro and Tamirat Tola — use these modern icebreakers around Addis Ababa!",
  sfxSet:"Sound effects",
+ easySet:"Easy-Read Large Text (Aa)",easyOn:"Easy-Read: ON (Aa)",easyOff:"Easy-Read: Off",readingAidSet:"Reading Aid Mode",
  footer:"UniLingo · complete Amharic course with Anbessa. All 33 lessons, 503-word vault, NLP + Learning Music, offline PWA & 1,006 neural Amharic audio clips."
 }};
 
@@ -487,10 +511,17 @@ const POOL=DATA.vocab;
 
 /* State & Helpers */
 const KEY="unilingo-v1";
-let S={lang:"pt",xp:0,streak:0,last:"",done:{},seen:{},fav:[],miss:{},voice:"file",sec:0,daily:{},l2tab:"study",l2cat:"all",l3tab:"cards",l4tab:"cards",pDeck:"all",theme:"",act:{},unlockAll:false};
+const DEFAULT_S=()=>({lang:"pt",xp:0,streak:0,last:"",done:{},seen:{},fav:[],miss:{},voice:"file",sec:0,daily:{},l2tab:"study",l2cat:"all",l3tab:"cards",l4tab:"cards",pDeck:"all",theme:"",act:{},unlockAll:false,easyRead:false,readingAid:"full"});
+let S=DEFAULT_S();
 try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||"{}"));if(!S.act)S.act={}}catch(e){}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
-const t=k=>T[S.lang][k]||k;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}try{if(window.UniLingoAccounts&&typeof window.UniLingoAccounts.syncActiveSnapshot==="function")window.UniLingoAccounts.syncActiveSnapshot()}catch(e){}};
+function greet(){
+ const acct=window.UniLingoAccounts&&typeof window.UniLingoAccounts.getActive==="function"?window.UniLingoAccounts.getActive():null;
+ const name=acct&&acct.name?String(acct.name).trim():"";
+ if(S.lang==="pt")return name?"Olá, "+name:"Olá";
+ return name?"Hello, "+name:"Hello";
+}
+const t=k=>k==="hi"?greet():(T[S.lang][k]||k);
 const L2=o=>o[S.lang];
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -506,6 +537,32 @@ function applyTheme(){
  if(S.theme==="light"||S.theme==="dark")r.setAttribute("data-theme",S.theme);else r.removeAttribute("data-theme");
  const isDark=S.theme==="dark"||(!S.theme&&matchMedia("(prefers-color-scheme:dark)").matches);
  const tb=document.getElementById("thm");if(tb)tb.textContent=isDark?"☀":"☾";
+}
+function applyEasyRead(){
+ const r=document.documentElement;
+ if(S.easyRead)r.setAttribute("data-easy","1");else r.removeAttribute("data-easy");
+ const eb=document.getElementById("easy-btn");if(eb)eb.setAttribute("aria-pressed",String(!!S.easyRead));
+}
+function applyReadingAid(){
+ const r=document.documentElement;
+ let mode=S.readingAid||"full";
+ try{
+  const raw=localStorage.getItem("unilingo-mechanics-v1");
+  if(raw){
+   const parsed=JSON.parse(raw);
+   if(parsed&&(parsed.readingAid==="full"||parsed.readingAid==="syllables"||parsed.readingAid==="pure"))mode=parsed.readingAid;
+  }
+ }catch(e){}
+ if(mode&&mode!=="full")r.setAttribute("data-reading-aid",mode);
+ else r.removeAttribute("data-reading-aid");
+}
+function reloadState(){
+ const fresh=DEFAULT_S();
+ try{Object.assign(fresh,JSON.parse(localStorage.getItem(KEY)||"{}"))}catch(e){}
+ if(!fresh.act)fresh.act={};
+ S=fresh;
+ applyTheme();applyEasyRead();applyReadingAid();chips();route();
+ try{window.dispatchEvent(new CustomEvent("unilingo:account-changed"))}catch(e){}
 }
 function toast(m){const e=$("#toast");e.textContent=m;e.style.display="block";clearTimeout(toast.h);toast.h=setTimeout(()=>e.style.display="none",2600)}
 function gain(n){
@@ -551,22 +608,147 @@ function initLockedView(root){
  if(b)b.onclick=()=>{S.unlockAll=true;save();toast(S.lang==="pt"?"Modo Livre ativado! Todas as 33 lições abertas.":"Free Explore enabled! All 33 lessons unlocked.");route()};
 }
 
-/* Audio Engine: prefers bundled 1,006 neural Amharic MP3s, falls back cleanly */
-const cache={};let tok=0;const au=new Audio();
+/* Audio Engine: Web Audio AudioBuffer cache + graceful <audio>/speech fallback */
+let tok=0,audioCtx=null,activeSource=null,activeCancel=null;
+const au=new Audio(),bufCache=new Map(),bufInFlight=new Map();
+function getAudioCtx(){
+ if(audioCtx)return audioCtx;
+ const Ctx=window.AudioContext||window.webkitAudioContext;
+ if(Ctx){try{audioCtx=new Ctx()}catch(e){audioCtx=null}}
+ return audioCtx;
+}
+function unlockAudioCtx(){
+ const ctx=getAudioCtx();
+ if(ctx&&ctx.state==="suspended"){try{ctx.resume().catch(()=>{})}catch(e){}}
+ return ctx;
+}
+{
+ const onFirst=()=>{
+  unlockAudioCtx();
+  document.removeEventListener("pointerdown",onFirst,true);
+  document.removeEventListener("keydown",onFirst,true);
+ };
+ document.addEventListener("pointerdown",onFirst,{capture:true,passive:true});
+ document.addEventListener("keydown",onFirst,{capture:true,passive:true});
+}
+function stopActiveAudio(){
+ if(activeCancel){const fn=activeCancel;activeCancel=null;try{fn()}catch(e){}}
+ if(activeSource){const s=activeSource;activeSource=null;try{s.onended=null;s.stop()}catch(e){}}
+ try{au.pause()}catch(e){}
+ try{speechSynthesis.cancel()}catch(e){}
+}
 function amVoice(){try{return speechSynthesis.getVoices().find(v=>/^am(-|_|$)/i.test(v.lang))||null}catch(e){return null}}
 try{speechSynthesis.onvoiceschanged=()=>{if(location.hash==="#revisar")route()}}catch(e){}
-async function url(k){if(!cache[k]){const r=await fetch("audio/"+k+".mp3");if(!r.ok)throw new Error("audio");cache[k]=URL.createObjectURL(await r.blob())}return cache[k]}
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
-function playSrc(src,rate){return new Promise(res=>{au.onended=()=>res(true);au.onerror=()=>res(false);au.src=src;au.playbackRate=rate||1;const p=au.play();if(p)p.catch(()=>res(false))})}
-async function fileOnce(id,slow){
+function loadAudioBuffer(k){
+ if(!k||(location.protocol!=="http:"&&location.protocol!=="https:"))return Promise.resolve(null);
+ if(bufCache.has(k))return Promise.resolve(bufCache.get(k));
+ if(bufInFlight.has(k))return bufInFlight.get(k);
+ const ctx=getAudioCtx();
+ if(!ctx)return Promise.resolve(null);
+ const p=fetch("audio/"+k+".mp3").then(r=>{
+  if(!r.ok)throw new Error("audio");
+  return r.arrayBuffer();
+ }).then(ab=>ctx.decodeAudioData(ab)).then(buf=>{
+  if(buf){
+   if(bufCache.size>=320){const oldest=bufCache.keys().next().value;if(oldest!==undefined)bufCache.delete(oldest)}
+   bufCache.set(k,buf);
+  }
+  return buf||null;
+ }).catch(()=>null).finally(()=>bufInFlight.delete(k));
+ bufInFlight.set(k,p);
+ return p;
+}
+function preloadAudio(id,slow){
+ if(!id||(location.protocol!=="http:"&&location.protocol!=="https:"))return Promise.resolve(null);
+ return loadAudioBuffer(id+(slow?"_s":""));
+}
+function preloadBatch(ids,includeSlow){
+ if(!Array.isArray(ids)||!ids.length||(location.protocol!=="http:"&&location.protocol!=="https:"))return;
+ const q=[],seen=new Set();
+ for(const id of ids){
+  if(!id)continue;
+  const k1=String(id);
+  if(!seen.has(k1)&&!bufCache.has(k1)&&!bufInFlight.has(k1)){seen.add(k1);q.push(k1)}
+  if(includeSlow){
+   const k2=k1+"_s";
+   if(!seen.has(k2)&&!bufCache.has(k2)&&!bufInFlight.has(k2)){seen.add(k2);q.push(k2)}
+  }
+ }
+ if(!q.length)return;
+ const sched=typeof requestIdleCallback==="function"?cb=>requestIdleCallback(cb,{timeout:400}):cb=>setTimeout(cb,0);
+ let active=0,idx=0;
+ const pump=()=>{
+  while(active<4&&idx<q.length){
+   const key=q[idx++];active++;
+   loadAudioBuffer(key).finally(()=>{active--;if(idx<q.length)sched(pump)});
+  }
+ };
+ sched(pump);
+}
+function playBuffer(buf,rate){
+ const ctx=getAudioCtx();
+ if(!ctx||ctx.state!=="running")return Promise.resolve(false);
+ return new Promise(res=>{
+  let settled=false;
+  const src=ctx.createBufferSource();
+  const done=ok=>{
+   if(settled)return;settled=true;
+   if(activeSource===src)activeSource=null;
+   if(activeCancel===cancel)activeCancel=null;
+   res(ok);
+  };
+  const cancel=()=>done(false);
+  try{
+   src.buffer=buf;
+   src.playbackRate.value=rate||1;
+   src.connect(ctx.destination);
+   activeSource=src;
+   activeCancel=cancel;
+   src.onended=()=>{if(activeSource===src)activeSource=null;done(true)};
+   src.start(0);
+  }catch(e){done(false)}
+ });
+}
+function playSrc(src,rate){
+ return new Promise(res=>{
+  let settled=false;
+  const done=ok=>{
+   if(settled)return;settled=true;
+   if(activeCancel===cancel)activeCancel=null;
+   au.onended=null;au.onerror=null;
+   res(ok);
+  };
+  const cancel=()=>{try{au.pause()}catch(e){}done(false)};
+  activeCancel=cancel;
+  au.onended=()=>done(true);
+  au.onerror=()=>done(false);
+  au.src=src;
+  au.playbackRate=rate||1;
+  try{
+   const p=au.play();
+   if(p&&typeof p.then==="function")p.catch(()=>done(false));
+  }catch(e){done(false)}
+ });
+}
+async function fileOnce(id,slow,myTok){
  const tryKey=async(k,rate)=>{
-  if(location.protocol==="http:"||location.protocol==="https:"){
-   try{const u=cache[k]||await url(k);return await playSrc(u,rate)}catch(e){return false}
+  if(myTok!==undefined&&myTok!==tok)return false;
+  const ctx=getAudioCtx();
+  if((location.protocol==="http:"||location.protocol==="https:")&&ctx){
+   if(ctx.state==="suspended")return await playSrc("audio/"+k+".mp3",rate);
+   let buf=bufCache.get(k);
+   if(!buf)buf=await loadAudioBuffer(k);
+   if(myTok!==undefined&&myTok!==tok)return false;
+   if(buf&&ctx.state==="running"){
+    const ok=await playBuffer(buf,rate);
+    if(ok)return true;
+   }
   }
   return await playSrc("audio/"+k+".mp3",rate);
  };
  let ok=await tryKey(id+(slow?"_s":""),1);
- if(!ok&&slow)ok=await tryKey(id,0.72);
+ if(!ok&&slow&&(myTok===undefined||myTok===tok))ok=await tryKey(id,0.72);
  return ok;
 }
 function speakOnce(text,v,slow){return new Promise(res=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);if(v){u.voice=v;u.lang=v.lang}else{u.lang="am-ET"}u.rate=slow?.55:.9;u.onend=()=>res(true);u.onerror=()=>res(false);speechSynthesis.speak(u)}catch(e){res(false)}})}
@@ -574,27 +756,30 @@ function emitAudio(playing,id){
  try{window.dispatchEvent(new CustomEvent("unilingo:audio",{detail:{playing:!!playing,id:id||""}}))}catch(e){}
 }
 async function play(id,slow,times,btn){
+ unlockAudioCtx();
  const x=BY[id]||{id,am:"",tts:""};
- const my=++tok;try{au.pause()}catch(e){}try{speechSynthesis.cancel()}catch(e){}
+ const my=++tok;stopActiveAudio();
  document.querySelectorAll(".playing").forEach(b=>b.classList.remove("playing"));if(btn)btn.classList.add("playing");
  const txt=x.tts||x.am||"";const v=amVoice();
- bumpAct("audio",1);save();
  emitAudio(true,id);
+ queueMicrotask(()=>{bumpAct("audio",1);save()});
  try{
   for(let i=0;i<(times||1);i++){
    if(my!==tok)break;
    let ok=false;
-   if(S.voice==="auto"&&v&&txt){ok=await speakOnce(txt,v,slow);if(!ok)ok=await fileOnce(id,slow)}
-   else{ok=await fileOnce(id,slow);if(!ok&&v&&txt)ok=await speakOnce(txt,v,slow)}
-   if(!ok){toast(t("audioErr"));break}
+   if(S.voice==="auto"&&v&&txt){ok=await speakOnce(txt,v,slow);if(!ok)ok=await fileOnce(id,slow,my)}
+   else{ok=await fileOnce(id,slow,my);if(!ok&&v&&txt)ok=await speakOnce(txt,v,slow)}
+   if(!ok){if(my===tok&&(!navigator.userActivation||navigator.userActivation.hasBeenActive))toast(t("audioErr"));break}
    if(i<(times||1)-1)await wait(600);
   }
  }finally{
-  if(my===tok){if(btn)btn.classList.remove("playing");emitAudio(false,id)}
+  if(btn)btn.classList.remove("playing");
+  if(my===tok)emitAudio(false,id);
  }
 }
 async function playSeq(ids){
- const my=++tok;
+ unlockAudioCtx();
+ const my=++tok;stopActiveAudio();
  emitAudio(true,ids&&ids[0]||"seq");
  try{
   for(const id of ids){
@@ -602,13 +787,96 @@ async function playSeq(ids){
    const el=document.querySelector('[data-line="'+id+'"]');if(el)el.scrollIntoView({block:"nearest",behavior:"smooth"});
    const x=BY[id]||{id,am:"",tts:""};
    const v=amVoice();let ok=false;
-   if(S.voice==="auto"&&v&&(x.tts||x.am)){ok=await speakOnce(x.tts||x.am,v,false);if(!ok)ok=await fileOnce(id,false)}
-   else{ok=await fileOnce(id,false);if(!ok&&v&&(x.tts||x.am))ok=await speakOnce(x.tts||x.am,v,false)}
-   if(!ok){toast(t("audioErr"));return}
+   if(S.voice==="auto"&&v&&(x.tts||x.am)){ok=await speakOnce(x.tts||x.am,v,false);if(!ok)ok=await fileOnce(id,false,my)}
+   else{ok=await fileOnce(id,false,my);if(!ok&&v&&(x.tts||x.am))ok=await speakOnce(x.tts||x.am,v,false)}
+   if(!ok){if(my===tok)toast(t("audioErr"));return}
    await wait(450);
   }
  }finally{
   if(my===tok)emitAudio(false,ids&&ids[0]||"seq");
+ }
+}
+let AM_TO_ID=null;
+const normAm=s=>String(s||"").replace(/[\u1360-\u1368!?.,():;"'«»\-–—\s·]+/g,"");
+function getAmToId(){
+ if(AM_TO_ID)return AM_TO_ID;
+ AM_TO_ID=Object.create(null);
+ for(const id of Object.keys(BY)){
+  const it=BY[id];if(!it||!it.am)continue;
+  const full=normAm(it.am);
+  if(full&&!AM_TO_ID[full])AM_TO_ID[full]=id;
+ }
+ for(const id of Object.keys(BY)){
+  const it=BY[id];if(!it||!it.am)continue;
+  const parts=String(it.am).trim().split(/\s+/);
+  if(parts.length===1){const w=normAm(parts[0]);if(w)AM_TO_ID[w]=id}
+ }
+ return AM_TO_ID;
+}
+function isUnflippedCard(el){
+ if(!el)return false;
+ if(el.closest(".flash.front"))return true;
+ const fl=el.closest(".flash");
+ if(fl&&!fl.classList.contains("rich")&&!fl.querySelector(".it"))return true;
+ const eq=el.closest("#eq-anki-card");
+ if(eq&&eq.querySelector(".flash-hint"))return true;
+ return false;
+}
+function decorateAmharicWords(root){
+ const scope=root||document.getElementById("app");
+ if(!scope)return;
+ scope.querySelectorAll(".am:not(.am-parsed)").forEach(el=>{
+  el.classList.add("am-parsed");
+  if(el.closest(".opt,button,a,svg,input,textarea")||isUnflippedCard(el))return;
+  if(el.children.length>0)return;
+  const txt=el.textContent||"";
+  if(!/[\u1200-\u137F]/.test(txt))return;
+  const tokens=txt.split(/(\s+)/);
+  if(tokens.length<=1&&!txt.trim())return;
+  const frag=document.createDocumentFragment();
+  for(const tokTxt of tokens){
+   if(!tokTxt)continue;
+   if(/^\s+$/.test(tokTxt)||!/[\u1200-\u137F]/.test(tokTxt)){
+    frag.appendChild(document.createTextNode(tokTxt));
+   }else{
+    const sp=document.createElement("span");
+    sp.className="am-w";
+    sp.dataset.amw=tokTxt;
+    sp.textContent=tokTxt;
+    frag.appendChild(sp);
+   }
+  }
+  el.textContent="";
+  el.appendChild(frag);
+ });
+}
+let preloadIO=null;
+function preloadVisibleAudio(){
+ const app=document.getElementById("app");
+ if(!app)return;
+ const els=app.querySelectorAll("[data-id]");
+ if(!els.length)return;
+ const first=[],seen=new Set(),rest=[];
+ els.forEach(el=>{
+  const id=el.dataset.id;if(!id||seen.has(id))return;seen.add(id);
+  if(first.length<16)first.push(id);
+  else rest.push(el);
+ });
+ if(first.length)preloadBatch(first,false);
+ if(preloadIO){preloadIO.disconnect();preloadIO=null}
+ if(rest.length&&typeof IntersectionObserver==="function"){
+  preloadIO=new IntersectionObserver(entries=>{
+   const hitIds=[];
+   entries.forEach(ent=>{
+    if(ent.isIntersecting){
+     const id=ent.target.dataset.id;
+     if(id)hitIds.push(id);
+     preloadIO&&preloadIO.unobserve(ent.target);
+    }
+   });
+   if(hitIds.length)preloadBatch(hitIds,false);
+  },{rootMargin:"240px"});
+  rest.forEach(el=>preloadIO.observe(el));
  }
 }
 
@@ -645,16 +913,38 @@ function reviewCard(x){
 }
 
 document.addEventListener("click",e=>{
- const b=e.target.closest("[data-a]");if(!b)return;
- const id=b.dataset.id,a=b.dataset.a;
- const runPlay=(window.UniLingo&&window.UniLingo.play)||play;
- if(a==="play")runPlay(id,false,1,b);
- else if(a==="slow")runPlay(id,true,1,b);
- else if(a==="rep")runPlay(id,false,3,b);
- else if(a==="fav"){
-  const i=S.fav.indexOf(id);i<0?S.fav.push(id):S.fav.splice(i,1);save();
-  document.querySelectorAll(`[data-a=fav][data-id="${id}"]`).forEach(z=>{z.classList.toggle("on",S.fav.includes(id));z.setAttribute("aria-pressed",S.fav.includes(id))});
+ const b=e.target.closest("[data-a]");
+ if(b){
+  const id=b.dataset.id,a=b.dataset.a;
+  if(a==="play")runPlay(id,false,1,b);
+  else if(a==="slow")runPlay(id,true,1,b);
+  else if(a==="rep")runPlay(id,false,3,b);
+  else if(a==="fav"){
+   const i=S.fav.indexOf(id);i<0?S.fav.push(id):S.fav.splice(i,1);save();
+   document.querySelectorAll(`[data-a=fav][data-id="${id}"]`).forEach(z=>{z.classList.toggle("on",S.fav.includes(id));z.setAttribute("aria-pressed",S.fav.includes(id))});
+  }
+  return;
  }
+ if(e.target.closest(".opt,button,a,input,select,textarea,summary,details"))return;
+ if(isUnflippedCard(e.target))return;
+ const amWord=e.target.closest(".am-w"),amEl=e.target.closest(".am");
+ if(!amWord&&!amEl)return;
+ const inFlipped=!!(e.target.closest(".flash")||e.target.closest("#eq-anki-card"));
+ if(inFlipped&&!amWord&&!(amEl&&amEl.dataset&&amEl.dataset.id))return;
+ e.stopPropagation();
+ if(amWord){amWord.classList.remove("am-tap");void amWord.offsetWidth;amWord.classList.add("am-tap");setTimeout(()=>amWord.classList.remove("am-tap"),360)}
+ const raw=amWord?(amWord.dataset.amw||amWord.textContent):(amEl.textContent||"");
+ const norm=normAm(raw);
+ const map=getAmToId();
+ let playId=norm&&map[norm]?map[norm]:"";
+ if(!playId&&amEl&&amEl.dataset&&amEl.dataset.id)playId=amEl.dataset.id;
+ if(!playId){
+  const scope=(amWord||amEl).closest(".it,.msg,.ice-box,.c33-sess-box,.flash,#eq-anki-card,tr,.box");
+  const pbtn=scope&&scope.querySelector('[data-a="play"][data-id]');
+  if(pbtn)playId=pbtn.dataset.id;
+ }
+ if(playId){runPlay(playId,false,1,amWord||amEl)}
+ else if(raw.trim()){unlockAudioCtx();const my=++tok;stopActiveAudio();emitAudio(true,"word");speakOnce(raw.trim(),amVoice(),false).finally(()=>{if(my===tok)emitAudio(false,"word")})}
 });
 
 /* Quiz Engine */
@@ -675,7 +965,8 @@ function mk(x,mode,customPool){
 function quiz(el,qs,done){let i=0,score=0;
  const next=()=>{if(i>=qs.length){bumpAct("quiz",1);save();if(window.UniLingoRewards&&window.UniLingoRewards.onComplete)window.UniLingoRewards.onComplete({score,total:qs.length});done&&done(score,qs.length);return}const q=qs[i];let lock=false;
   el.innerHTML=`<div class="q"><div class="qn">${i+1} ${t("of")} ${qs.length}</div><div class="qp">${q.p}</div>${q.audio?`<div class="ctl"><button class="ib p" type="button" data-a="play" data-id="${q.audio}">${I.play}${t("play")}</button><button class="ib" type="button" data-a="slow" data-id="${q.audio}">${I.slow}${t("slow")}</button><button class="ib" type="button" data-a="rep" data-id="${q.audio}">${I.rep}${t("rep")}</button></div>`:""}<div class="opts">${q.o.map((o,k)=>`<button class="opt" type="button" data-k="${k}">${o.h}</button>`).join("")}</div><div class="fb" aria-live="polite"></div></div>`;
-  if(q.audio)setTimeout(()=>{if(!lock&&el.isConnected)runPlay(q.audio,false,1)},250);
+  preloadBatch([q.audio,qs[i+1]&&qs[i+1].audio,qs[i+2]&&qs[i+2].audio].filter(Boolean),false);
+  if(q.audio&&!lock&&el.isConnected)runPlay(q.audio,false,1);
   el.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{if(lock)return;lock=true;const k=+b.dataset.k,ok=q.o[k].ok;b.classList.add(ok?"ok":"no");
    if(ok){score++;gain(2);hit(q.id);fb(true,{id:q.id,xp:2,el:b})}else{el.querySelectorAll(".opt")[q.o.findIndex(o=>o.ok)].classList.add("ok");miss(q.id);fb(false,{id:q.id,el:b})}
    const fbEl=el.querySelector(".fb");fbEl.innerHTML=`<span style="color:${ok?"var(--gd)":"var(--red)"}">${ok?t("right"):t("wrong")}</span> <button class="btn qnext" type="button">${t("next")}</button>`;fbEl.querySelector(".qnext").onclick=()=>{i++;next()};fbEl.querySelector(".qnext").focus()})};
@@ -794,7 +1085,7 @@ function toolsHub(){
   {badge:"STORY",href:"#historias",am:"ታሪክ",color:"#d7263d",title:t("w3HistT"),sub:t("w3HistS"),meta:[t("histMeta"),"Addis Life"]},
   {badge:"VISUAL",href:"#mnemonicos",am:"ዓይን",color:"#0e7e52",title:t("w3MnemT"),sub:t("w3MnemS"),meta:[t("mnemMeta"),"Shadowing"]},
   {badge:"TIBEB",href:"#avatar",am:"ልብስ",color:"#d99b00",title:t("w6AvatarT"),sub:t("w6AvatarS"),meta:[t("avatarMeta"),"Female · Male"]},
-  {badge:"DRILL",href:"#praticar",am:"ልምምድ",color:"#d99b00",title:t("nPractice"),sub:t("cardsD")+" · "+t("matchD"),meta:["Flashcards · Match","Listening · Talk"]}
+  {badge:"DRILL",href:"#praticar",am:"ልምምድ",color:"#d99b00",title:t("nPractice"),sub:S.lang==="pt"?"Cartões, Montar Frase, Diálogo Guiado, Eco Lento e Consertar Erros":"Flashcards, Sentence Tiles, Role-Play, Slow Echo & Mistake Repair",meta:[S.lang==="pt"?"12+ Modos · Treino":"12+ Drills · Guided",S.lang==="pt"?"Som → Fidel":"Sound → Fidel"]}
  ];
  const renderGrid=arr=>`<div class="lvl-grid">${arr.map(M=>`<a class="lvl-card" href="${M.href}" style="--lvl-c:${M.color}"><div class="lvl-top"><span class="lvl-num">${esc(M.badge||`${t("lesson")} ${M.num}`)}</span><span class="lvl-am">${M.am}</span></div><h3>${esc(M.title)}</h3><p>${esc(M.sub)}</p><div class="lvl-meta">${M.meta.map(m=>`<span class="pill">${esc(m)}</span>`).join("")}</div><span class="lvl-cta">${t("openL")}</span></a>`).join("")}</div>`;
  return levelBanner("ferramentas","11 Labs",t("toolsTitle"),t("toolsSub"))+
@@ -816,7 +1107,7 @@ gram3:{pt:`<h3>Pontuação</h3><p><span class="am">።</span> (quatro pontinhos)
 dia:{pt:`Domingo, culto das 10h. O pastor Samuel recebe um visitante na porta da igreja. Ouça cada fala, depois o diálogo todo.`,en:`Sunday, 10 a.m. service. Pastor Samuel welcomes a visitor at the church door. Listen to each line, then the whole dialogue.`},
 pr:{pt:`Repita cada frase em voz alta 3 vezes. Use “Devagar” primeiro, depois a velocidade normal.`,en:`Say each phrase aloud 3 times. Use “Slow” first, then normal speed.`},
 test:{pt:`8 perguntas. Você precisa acertar <b>6</b> para concluir a aula. Os erros vão para a sua lista de revisão.`,en:`8 questions. You need <b>6</b> right to complete the lesson. Mistakes go to your review list.`},
-chal:{pt:["Cumprimente 3 pessoas hoje com <span class='am'>ሰላም</span> ou <span class='am'>ጤና ይስጥልኝ</span>.","Diga a alguém da igreja: <span class='am'>ስሜ ሳሙኤል ነው</span>.","Pergunte a uma pessoa mais velha: <span class='am'>እንዴት ነዎት?</span> (forma respeitosa).","Agradeça a alguém com <span class='am'>አመሰግናለሁ</span>.","Escreva à mão as 7 formas de <span class='am'>ለ</span> três vezes."],en:["Greet 3 people today with <span class='am'>ሰላም</span> or <span class='am'>ጤና ይስጥልኝ</span>.","Tell someone at church: <span class='am'>ስሜ ሳሙኤል ነው</span>.","Ask an older person: <span class='am'>እንዴት ነዎት?</span> (polite form).","Thank someone with <span class='am'>አመሰግናለሁ</span>.","Write the 7 forms of <span class='am'>ለ</span> by hand three times."]},
+chal:{pt:["Cumprimente 3 pessoas hoje com <span class='am'>ሰላም</span> ou <span class='am'>ጤና ይስጥልኝ</span>.","Diga a alguém da igreja: <span class='am'>ስሜ … ነው</span>.","Pergunte a uma pessoa mais velha: <span class='am'>እንዴት ነዎት?</span> (forma respeitosa).","Agradeça a alguém com <span class='am'>አመሰግናለሁ</span>.","Escreva à mão as 7 formas de <span class='am'>ለ</span> três vezes."],en:["Greet 3 people today with <span class='am'>ሰላም</span> or <span class='am'>ጤና ይስጥልኝ</span>.","Tell someone at church: <span class='am'>ስሜ … ነው</span>.","Ask an older person: <span class='am'>እንዴት ነዎት?</span> (polite form).","Thank someone with <span class='am'>አመሰግናለሁ</span>.","Write the 7 forms of <span class='am'>ለ</span> by hand three times."]},
 sum:{pt:`<ul><li>O Fidel tem letras-base com <b>7 formas</b>: ä, u, i, a, e, ɨ, o.</li><li>Olá: <span class="am">ሰላም</span> (todos) · <span class="am">ጤና ይስጥልኝ</span> (formal).</li><li>Como vai: <span class="am">ነህ</span> homem · <span class="am">ነሽ</span> mulher · <span class="am">ነዎት</span> respeitoso · <span class="am">ናችሁ</span> grupo.</li><li>Resposta: <span class="am">ደህና ነኝ፣ እግዚአብሔር ይመስገን</span>.</li><li>Obrigado: <span class="am">አመሰግናለሁ</span>. Nome: <span class="am">ስሜ … ነው</span>.</li><li>O verbo vem no fim da frase.</li></ul>`,en:`<ul><li>The Fidel has base letters with <b>7 forms</b>: ä, u, i, a, e, ɨ, o.</li><li>Hello: <span class="am">ሰላም</span> (everyone) · <span class="am">ጤና ይስጥልኝ</span> (formal).</li><li>How are you: <span class="am">ነህ</span> man · <span class="am">ነሽ</span> woman · <span class="am">ነዎት</span> polite · <span class="am">ናችሁ</span> group.</li><li>Reply: <span class="am">ደህና ነኝ፣ እግዚአብሔር ይመስገን</span>.</li><li>Thank you: <span class="am">አመሰግናለሁ</span>. Name: <span class="am">ስሜ … ነው</span>.</li><li>The verb comes at the end of the sentence.</li></ul>`}};
 const GROUPS=[[{pt:"Dizer olá",en:"Saying hello"},["g01","g02","g17"]],[{pt:"Perguntar como vai",en:"Asking how someone is"},["g03","g04","g05","g06"]],[{pt:"Responder",en:"Answering"},["g07","g08","g10","g11"]],[{pt:"Educação",en:"Courtesy"},["g09","g12","g13","g19"]],[{pt:"Nomes",en:"Names"},["g14","g15","g16","g18"]],[{pt:"Despedida e bênção",en:"Goodbye and blessing"},["g20","g21","g22","g23","g24"]]];
 function mindmap(){const br=GROUPS.map(g=>[L2(g[0]),BY[g[1][0]].am,BY[g[1][1]].am]);const cx=380,cy=230;
@@ -1028,26 +1319,44 @@ function practice(){
  const m=S.mode||"cards",dk=S.pDeck||"all";
  const M=[["cards","ሰ"],["match","ለ"],["listen","ሉ"],["talk","ሰላም"],["speak","ሎ"]];
  const DKS=[["all",t("deckAll")],["500",t("deck500")],["33",t("deck33")],["1",t("deck1")],["2",t("deck2")],["3",t("deck3")],["4",t("deck4")],["5",t("deck5")],["6",t("deck6")]];
+ let extraModes="";
+ try{
+  if(window.UniLingoMechanics&&typeof window.UniLingoMechanics.renderPracticeModes==="function"){
+   const out=window.UniLingoMechanics.renderPracticeModes(m);
+   if(typeof out==="string")extraModes=out;
+  }
+ }catch(e){}
  return `<h2>${t("nPractice")}</h2>
   <div class="ftags">${DKS.map(([k,lbl])=>`<button class="ftag" type="button" data-dk="${k}" aria-pressed="${dk===k}">${esc(lbl)}</button>`).join("")}</div>
-  <div class="modes">${M.map(([k,g])=>`<button class="mode" type="button" data-mode="${k}" aria-pressed="${m===k}"><span class="am">${g}</span><b>${t(k)}</b><span class="small mut">${t(k+"D")}</span></button>`).join("")}</div>
+  <div class="modes" id="pm-modes">${M.map(([k,g])=>`<button class="mode" type="button" data-mode="${k}" aria-pressed="${m===k}"><span class="am">${g}</span><b>${t(k)}</b><span class="small mut">${t(k+"D")}</span></button>`).join("")}${extraModes}</div>
   <div id="pm" style="margin-top:20px"></div>`;
 }
 function practiceInit(){
- const m=S.mode||"cards",dk=S.pDeck||"all",el=$("#pm");
+ const m=S.mode||"cards",dk=S.pDeck||"all",el=$("#pm"),modesWrap=$("#pm-modes");
+ if(modesWrap&&modesWrap.children.length<=5&&window.UniLingoMechanics&&typeof window.UniLingoMechanics.renderPracticeModes==="function"){
+  try{
+   const out=window.UniLingoMechanics.renderPracticeModes(modesWrap,m);
+   if(typeof out==="string"&&out)modesWrap.insertAdjacentHTML("beforeend",out);
+  }catch(e){}
+ }
  $("#app").querySelectorAll("[data-dk]").forEach(b=>b.onclick=()=>{S.pDeck=b.dataset.dk;save();route()});
  const pl=practicePool(dk);
  if(m==="cards"){let deck=sh(pl.cards),k=0,f=false;const d=()=>{const x=deck[k%deck.length];el.innerHTML=`<p class="mut small">${k%deck.length+1} / ${deck.length}</p><div class="flash" id="fc" role="button" tabindex="0">${f?card(x).replace('class="it "','class="it" style="background:none;border:0"'):`<div><div class="am">${x.am}</div><p class="mut">${t("flip")}</p></div>`}</div><div class="lnav"><button class="btn o" type="button" id="fn">${t("notyet")}</button><button class="btn" type="button" id="fy">${t("know")}</button></div>`;
   el.querySelector("#fc").onclick=e=>{if(e.target.closest("[data-a],a"))return;f=!f;d();if(f)runPlay(x.id,false,1)};el.querySelector("#fn").onclick=()=>{miss(x.id);fb(false,{id:x.id,silentVisual:true});f=false;k++;d()};el.querySelector("#fy").onclick=()=>{hit(x.id);gain(1);fb(true,{id:x.id,xp:1,coins:1,silentVisual:true});f=false;k++;d()}};d()}
- if(m==="match"){const r=()=>matchGame(el,sh(pl.quiz),()=>{gain(3);setTimeout(()=>{el.insertAdjacentHTML("beforeend",`<button class="btn" type="button" id="mr">${t("again")}</button>`);el.querySelector("#mr").onclick=r},300)});r()}
- if(m==="listen"){const r=()=>quiz(el,sh(pl.quiz).slice(0,10).map((x,k)=>mk(x,k%2?"au2am":"au2mn",pl.quiz)),(s,n)=>{el.innerHTML=`<div class="tip"><b>${t("score")} ${s}/${n}</b> <button class="btn" type="button" id="lr">${t("again")}</button></div>`;el.querySelector("#lr").onclick=r});r()}
- if(m==="speak"){el.innerHTML=`<p class="mut small">${t("noMic")}</p><div class="grid">${sh(pl.cards).slice(0,8).map(x=>card(x)).join("")}</div>`}
- if(m==="talk"){const steps=[["g01",["g01","g22","g19"]],["g05",["g07","g14","g11"]],["g16",["g14","g18","g10"]],["g18",["d8","g19","g11"]],["g21",["g21","g01","g05"]]];let k=0;const log=[];
+ else if(m==="match"){const r=()=>matchGame(el,sh(pl.quiz),()=>{gain(3);setTimeout(()=>{el.insertAdjacentHTML("beforeend",`<button class="btn" type="button" id="mr">${t("again")}</button>`);el.querySelector("#mr").onclick=r},300)});r()}
+ else if(m==="listen"){const r=()=>quiz(el,sh(pl.quiz).slice(0,10).map((x,k)=>mk(x,k%2?"au2am":"au2mn",pl.quiz)),(s,n)=>{el.innerHTML=`<div class="tip"><b>${t("score")} ${s}/${n}</b> <button class="btn" type="button" id="lr">${t("again")}</button></div>`;el.querySelector("#lr").onclick=r});r()}
+ else if(m==="speak"){el.innerHTML=`<p class="mut small">${t("noMic")}</p><div class="grid">${sh(pl.cards).slice(0,8).map(x=>card(x)).join("")}</div>`}
+ else if(m==="talk"){const steps=[["g01",["g01","g22","g19"]],["g05",["g07","g14","g11"]],["g16",["g14","g18","g10"]],["g18",["d8","g19","g11"]],["g21",["g21","g01","g05"]]];let k=0;const log=[];
   const d=()=>{if(k>=steps.length){el.innerHTML=`<div class="chat">${log.join("")}</div><div class="tip"><b>${t("talkDone")}</b> <button class="btn" type="button" id="tr">${t("restart")}</button></div>`;el.querySelector("#tr").onclick=()=>{k=0;log.length=0;d()};gain(5);if(window.UniLingoRewards&&window.UniLingoRewards.onComplete)window.UniLingoRewards.onComplete({score:steps.length,total:steps.length});return}
    const [p,o]=steps[k];const plLine=BY[p];let lock=false;const bub=(x,w)=>`<div class="msg ${w}"><div class="who">${w==="A"?t("partner"):t("you")}</div><div class="am">${x.am}</div><div class="small">${esc(x.tr)} · ${esc(x[S.lang])}</div>${ctl(x,1)}</div>`;
    el.innerHTML=`<div class="chat">${log.join("")}${bub(plLine,"A")}</div><p><b>${t("youSay")}</b></p><div class="opts">${sh(o).map(id=>`<button class="opt" type="button" data-r="${id}"><span class="am">${BY[id].am}</span><div class="small mut">${esc(BY[id].tr)}</div></button>`).join("")}</div><div class="fb" aria-live="polite"></div>`;
-   setTimeout(()=>{if(!lock&&el.isConnected)runPlay(p,false,1)},200);
-   el.querySelectorAll("[data-r]").forEach(b=>b.onclick=()=>{if(lock)return;const ok=b.dataset.r===o[0];if(ok){lock=true;b.classList.add("ok");log.push(bub(plLine,"A"),bub(BY[o[0]],"B"));gain(2);hit(o[0]);fb(true,{id:o[0],xp:2,el:b});runPlay(o[0],false,1).then(()=>{if(!el.isConnected)return;k++;d()})}else{b.classList.add("no");miss(o[0]);fb(false,{id:o[0],el:b});el.querySelector(".fb").innerHTML=`<span style="color:var(--red)">${S.lang==="pt"?"Essa não combina. Tente outra.":"That doesn’t fit. Try another."}</span>`}})};d()}}
+   preloadBatch([p,steps[k+1]&&steps[k+1][0]].filter(Boolean),false);
+   if(!lock&&el.isConnected)runPlay(p,false,1);
+   el.querySelectorAll("[data-r]").forEach(b=>b.onclick=()=>{if(lock)return;const ok=b.dataset.r===o[0];if(ok){lock=true;b.classList.add("ok");log.push(bub(plLine,"A"),bub(BY[o[0]],"B"));gain(2);hit(o[0]);fb(true,{id:o[0],xp:2,el:b});runPlay(o[0],false,1).then(()=>{if(!el.isConnected)return;k++;d()})}else{b.classList.add("no");miss(o[0]);fb(false,{id:o[0],el:b});el.querySelector(".fb").innerHTML=`<span style="color:var(--red)">${S.lang==="pt"?"Essa não combina. Tente outra.":"That doesn’t fit. Try another."}</span>`}})};d()}
+ else if(window.UniLingoMechanics&&typeof window.UniLingoMechanics.initPracticeMode==="function"){
+  window.UniLingoMechanics.initPracticeMode(m,el,pl);
+ }
+}
 
 /* REVIEW PAGE */
 function poolForItem(x){
@@ -1069,14 +1378,26 @@ function review(){const ms=Object.keys(S.miss).filter(id=>BY[id]);const fv=S.fav
  return `<h2>${t("missed")}</h2>${ms.length?`<button class="btn y" type="button" id="tm">${t("trainMiss")}</button><div id="tmq" style="margin:12px 0"></div><div class="grid">${ms.map(id=>reviewCard(BY[id])).join("")}</div>`:`<p class="mut">${t("none")}</p>`}
  <h2>${t("favs")}</h2>${fv.length?`<div class="grid">${fv.map(id=>reviewCard(BY[id])).join("")}</div>`:`<p class="mut">${t("none")}</p>`}
  <h2>${t("log")}</h2>${Object.keys(S.done).length?`<div class="box">${Object.entries(S.done).sort((a,b)=>(+a[0])-(+b[0])).map(([n,d])=>`<p><b>${esc(lvlTitle(+n))}</b> · ${esc(d.date)} · ${d.score}/${d.total||8}</p>`).join("")}</div>`:`<p class="mut">${t("none")}</p>`}
- <h2>${t("settings")}</h2><div class="box"><label for="vsel"><b>${t("voice")}</b></label><br><select id="vsel" style="min-height:44px;padding:8px;border-radius:10px;margin:8px 0;max-width:100%"><option value="file">${t("vFile")}</option><option value="auto">${t("vAuto")}</option></select><p class="small mut">${t("voiceNote")} ${v?esc(v.name)+" — "+t("found"):t("notFound")}</p><div style="margin:10px 0"><label><b>${t("unlockAllSet")}:</b></label><br><button class="btn o" type="button" id="set-unlock" style="margin-top:6px">${S.unlockAll?t("unlockAllBtnOn"):t("unlockAllBtnOff")}</button></div><div style="margin:10px 0"><label><b>${t("sfxSet")}:</b></label><br><button class="btn o" type="button" id="set-sfx" data-w6-mute aria-pressed="${!!(S.rewards&&S.rewards.sfxMuted)}" style="margin-top:6px"></button></div><div class="ctl"><button class="btn y" type="button" id="set-inst">${t("installPhone")}</button><button class="btn o" type="button" id="set-cache">${t("cacheAudio")}</button><button class="btn o" type="button" id="rs">${t("reset")}</button></div></div>`}
+ <h2>${t("settings")}</h2><div class="box"><label for="vsel"><b>${t("voice")}</b></label><br><select id="vsel" style="min-height:44px;padding:8px;border-radius:10px;margin:8px 0;max-width:100%"><option value="file">${t("vFile")}</option><option value="auto">${t("vAuto")}</option></select><p class="small mut">${t("voiceNote")} ${v?esc(v.name)+" — "+t("found"):t("notFound")}</p><div style="margin:10px 0"><label><b>${t("easySet")}:</b></label><br><button class="btn o" type="button" id="set-easy" aria-pressed="${!!S.easyRead}" style="margin-top:6px">${S.easyRead?t("easyOn"):t("easyOff")}</button></div><div id="set-reading-aid" style="margin:10px 0"></div><div style="margin:10px 0"><label><b>${t("unlockAllSet")}:</b></label><br><button class="btn o" type="button" id="set-unlock" style="margin-top:6px">${S.unlockAll?t("unlockAllBtnOn"):t("unlockAllBtnOff")}</button></div><div style="margin:10px 0"><label><b>${t("sfxSet")}:</b></label><br><button class="btn o" type="button" id="set-sfx" data-w6-mute aria-pressed="${!!(S.rewards&&S.rewards.sfxMuted)}" style="margin-top:6px"></button></div><div class="ctl"><button class="btn y" type="button" id="set-inst">${t("installPhone")}</button><button class="btn o" type="button" id="set-cache">${t("cacheAudio")}</button><button class="btn o" type="button" id="rs">${t("reset")}</button></div></div>`}
 function reviewInit(){const s=$("#vsel");s.value=S.voice||"file";s.onchange=()=>{S.voice=s.value;save()};
  const tm=$("#tm");if(tm)tm.onclick=()=>{const items=Object.keys(S.miss).map(id=>BY[id]).filter(Boolean);quiz($("#tmq"),sh(items).slice(0,10).map((x,k)=>mk(x,["am2mn","au2mn","mn2am"][k%3],poolForItem(x))),(a,n)=>{$("#tmq").innerHTML=`<div class="tip"><b>${t("score")} ${a}/${n}</b></div>`})};
+ const easyBtn=$("#set-easy");if(easyBtn)easyBtn.onclick=()=>{S.easyRead=!S.easyRead;save();applyEasyRead();toast(S.easyRead?t("easyOn"):t("easyOff"));route()};
+ const raHost=$("#set-reading-aid");
+ if(raHost){
+  if(window.UniLingoMechanics&&typeof window.UniLingoMechanics.renderReadingAidSetting==="function"){
+   try{const out=window.UniLingoMechanics.renderReadingAidSetting(raHost);if(typeof out==="string"&&!raHost.innerHTML.trim())raHost.innerHTML=out}catch(e){}
+  }
+  if(!raHost.innerHTML.trim()){
+   const curAid=S.readingAid||"full";
+   raHost.innerHTML=`<label for="ra-sel"><b>${t("readingAidSet")}:</b></label><br><select id="ra-sel" style="min-height:44px;padding:8px;border-radius:10px;margin:8px 0;max-width:100%"><option value="full">${S.lang==="pt"?"Apoio Completo":"Full Support"}</option><option value="syllables">${S.lang==="pt"?"Só Sílabas":"Syllables Only"}</option><option value="pure">${S.lang==="pt"?"Fidel Puro (toque para revelar)":"Pure Fidel (tap to reveal)"}</option></select>`;
+   const raSel=$("#ra-sel");if(raSel){raSel.value=curAid;raSel.onchange=()=>{S.readingAid=raSel.value;save();applyReadingAid()}}
+  }
+ }
  $("#set-unlock").onclick=()=>{S.unlockAll=!S.unlockAll;save();toast(S.unlockAll?t("unlockAllOn"):t("unlockAllOff"));route()};
  const sfxBtn=$("#set-sfx");if(sfxBtn){sfxBtn.onclick=()=>{if(window.UniLingoRewards&&window.UniLingoRewards.toggleMute)window.UniLingoRewards.toggleMute()};if(window.UniLingoRewards&&window.UniLingoRewards.syncHeader)window.UniLingoRewards.syncHeader()}
  $("#set-inst").onclick=()=>{if(window.UniLingoInstall&&window.UniLingoInstall.open)window.UniLingoInstall.open();else toast(t("installPhone"))};
  $("#set-cache").onclick=()=>{if(typeof window.UniLingoCacheAllAudio==="function")window.UniLingoCacheAllAudio();else toast("PWA offline cache ready")};
- $("#rs").onclick=()=>{$("#dlgt").textContent=t("resetQ");$("#dlgy").textContent=t("yes");$("#dlgn").textContent=t("no");$("#dlg").style.display="grid";$("#dlgy").onclick=()=>{const lang=S.lang,theme=S.theme,sfxMuted=!!(S.rewards&&S.rewards.sfxMuted);S={lang,theme,xp:0,streak:0,last:"",done:{},seen:{},fav:[],miss:{},voice:"file",sec:0,daily:{},l2tab:"study",l2cat:"all",l3tab:"cards",l4tab:"cards",pDeck:"all",act:{},unlockAll:false,rewards:{_init:true,coins:0,combo:0,bestCombo:0,correctCount:0,wrongCount:0,sfxMuted}};save();if(window.UniLingoRewards&&window.UniLingoRewards.resetRewards)window.UniLingoRewards.resetRewards(true);if(window.UniLingoAvatars&&window.UniLingoAvatars.reset)window.UniLingoAvatars.reset();$("#dlg").style.display="none";chips();route()};$("#dlgn").onclick=()=>$("#dlg").style.display="none"}}
+ $("#rs").onclick=()=>{$("#dlgt").textContent=t("resetQ");$("#dlgy").textContent=t("yes");$("#dlgn").textContent=t("no");$("#dlg").style.display="grid";$("#dlgy").onclick=()=>{const lang=S.lang,theme=S.theme,easyRead=!!S.easyRead,sfxMuted=!!(S.rewards&&S.rewards.sfxMuted);S={lang,theme,xp:0,streak:0,last:"",done:{},seen:{},fav:[],miss:{},voice:"file",sec:0,daily:{},l2tab:"study",l2cat:"all",l3tab:"cards",l4tab:"cards",pDeck:"all",act:{},unlockAll:false,easyRead,readingAid:"full",rewards:{_init:true,coins:0,combo:0,bestCombo:0,correctCount:0,wrongCount:0,sfxMuted}};try{localStorage.removeItem("unilingo-mechanics-v1")}catch(e){}if(window.UniLingoRewards&&window.UniLingoRewards.resetRewards)window.UniLingoRewards.resetRewards(true);if(window.UniLingoAvatars&&window.UniLingoAvatars.reset)window.UniLingoAvatars.reset();save();applyEasyRead();applyReadingAid();$("#dlg").style.display="none";chips();route();try{window.dispatchEvent(new CustomEvent("unilingo:account-changed"))}catch(e){}};$("#dlgn").onclick=()=>$("#dlg").style.display="none"}}
 
 /* ROUTER */
 const WAVE2_ROUTES=["curso","vocab500","biblia","8020","tradecraft","desenhar","equipe","commute","cloze","historias","mnemonicos","quem","avatar"];
@@ -1110,28 +1431,60 @@ function route(){
    app.innerHTML=`<div class="box"><h2>${esc(cur)}</h2><p class="mut">${S.lang==="pt"?"Módulo em carregamento…":"Module loading…"}</p></div>`;
   }
  }
- else if(cur==="praticar"){app.innerHTML=practice();app.querySelectorAll("[data-mode]").forEach(b=>b.onclick=()=>{S.mode=b.dataset.mode;save();route()});practiceInit()}
+ else if(cur==="praticar"){app.innerHTML=practice();practiceInit();app.querySelectorAll("[data-mode]").forEach(b=>b.onclick=()=>{S.mode=b.dataset.mode;save();route()})}
  else if(cur==="revisar"){app.innerHTML=review();reviewInit()}
- else{app.innerHTML=home();homeInit(app)}
+ else{
+  app.innerHTML=home();homeInit(app);
+  if(window.UniLingoMechanics&&typeof window.UniLingoMechanics.renderGoalBadge==="function"){
+   try{
+    const gb=window.UniLingoMechanics.renderGoalBadge(app);
+    if(typeof gb==="string"&&gb&&!app.querySelector(".w7-goal-badge")){
+     const anchor=app.querySelector(".hero,.emap-top");
+     if(anchor)anchor.insertAdjacentHTML("afterend",gb);else app.insertAdjacentHTML("afterbegin",gb);
+    }
+   }catch(e){}
+  }
+ }
+ scheduleRenderNotify();
+}
+
+let renderRaf=0;
+function scheduleRenderNotify(){
+ if(renderRaf)return;
+ renderRaf=requestAnimationFrame(()=>{
+  renderRaf=0;
+  decorateAmharicWords();
+  preloadVisibleAudio();
+  try{window.dispatchEvent(new CustomEvent("unilingo:render"))}catch(e){}
+ });
+}
+{
+ const appEl=document.getElementById("app");
+ if(appEl&&typeof MutationObserver!=="undefined"){
+  new MutationObserver(scheduleRenderNotify).observe(appEl,{childList:true,subtree:true});
+ }
 }
 
 $("#lpt").onclick=()=>{S.lang="pt";save();route()};
 $("#len").onclick=()=>{S.lang="en";save();route()};
+$("#easy-btn").onclick=()=>{S.easyRead=!S.easyRead;save();applyEasyRead();toast(S.easyRead?t("easyOn"):t("easyOff"))};
 $("#thm").onclick=()=>{const isDark=S.theme==="dark"||(!S.theme&&matchMedia("(prefers-color-scheme:dark)").matches);S.theme=isDark?"light":"dark";save();applyTheme()};
 $("#install-btn").onclick=()=>{if(window.UniLingoInstall&&window.UniLingoInstall.open)window.UniLingoInstall.open();else toast(t("installPhone"))};
-window.addEventListener("hashchange",()=>{tok++;route();scrollTo(0,0)});
+window.addEventListener("hashchange",()=>{tok++;stopActiveAudio();emitAudio(false);route();scrollTo(0,0)});
+window.addEventListener("unilingo:mechanics-changed",applyReadingAid);
 
-/* Host Contract for Wave 2 & Wave 3 Modules */
+/* Host Contract for Wave 2–7 Modules */
 window.UniLingoViews=window.UniLingoViews||{};
 window.UniLingo={
  DATA,BY,WAVE2:WAVE2_DATA,audioEl:au,
  get state(){return S},
  save,lang:()=>S.lang,t,esc,sh,gain,miss,hit,play,playSeq,speakOnce,amVoice,
+ preloadAudio,preloadBatch,greet,reloadState,applyEasyRead,applyReadingAid,
  ctl,coach,quiz,matchGame,toast,route,poolForItem,levelBanner,today,MASCOT_SRC,chips,
  isUnlocked,currentLesson,lessonHref,lockedView,initLockedView
 };
 
-applyTheme();chips();
+applyTheme();applyEasyRead();applyReadingAid();chips();
 if("serviceWorker" in navigator&&(location.protocol==="http:"||location.protocol==="https:")){
  navigator.serviceWorker.register("./sw.js").catch(()=>{});
 }
@@ -1150,6 +1503,7 @@ if("serviceWorker" in navigator&&(location.protocol==="http:"||location.protocol
 <script src="wave4-who-is-this.js"></script>
 <script src="wave5-vocab500.js"></script>
 <script src="wave5-ethiopia-map.js"></script>
+<script src="wave7-mechanics.js"></script>
 <script>if(window.UniLingo&&window.UniLingo.route)window.UniLingo.route();</script>
 </body>
 </html>

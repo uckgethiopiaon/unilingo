@@ -24,20 +24,34 @@
     );
   }
 
+  function activeAccountName() {
+    try {
+      const acc = window.UniLingoAccounts && typeof window.UniLingoAccounts.getActive === "function"
+        ? window.UniLingoAccounts.getActive()
+        : null;
+      return acc && acc.name ? String(acc.name).trim() : "";
+    } catch (e) {
+      return "";
+    }
+  }
+
   function loadTC() {
+    const accName = activeAccountName();
     const def = {
       methodsByDay: {},
       amharicDays: {},
       immersionMin: {},
-      legend: { name: "Samuel", country: "Brasil", months: 3 },
+      legend: { name: accName, country: "Brasil", months: 3 },
       opsDone: {},
       earBest: 0,
       xpAwarded: {}
     };
     try {
       const raw = JSON.parse(localStorage.getItem(TC_KEY) || "{}");
+      const mergedLegend = Object.assign({}, def.legend, raw.legend || {});
+      if (!mergedLegend.name && accName) mergedLegend.name = accName;
       return Object.assign(def, raw, {
-        legend: Object.assign(def.legend, raw.legend || {})
+        legend: mergedLegend
       });
     } catch (e) {
       return def;
@@ -202,7 +216,7 @@
 
   function toFidelName(val) {
     const v = String(val || "").trim();
-    if (!v) return "ሳሙኤል";
+    if (!v) return "…";
     if (/[\u1200-\u137F]/.test(v)) return v;
     return NAME_MAP[v.toLowerCase()] || v;
   }
@@ -644,7 +658,8 @@ ${U.coach(
     let running = false;
 
     const fillLine = (line) => {
-      const nameVal = (st.legend.name || "Samuel").trim() || "Samuel";
+      const rawName = (st.legend.name || activeAccountName() || "").trim();
+      const nameVal = rawName || (pt ? "Seu Nome" : "Your Name");
       const countryVal = (st.legend.country || (pt ? "Brasil" : "Brazil")).trim() || (pt ? "Brasil" : "Brazil");
       const mObj = monthInfo(st.legend.months);
 
@@ -653,7 +668,7 @@ ${U.coach(
       let trText = pt ? line.pt : line.en;
 
       if (line.slot === "NAME") {
-        am = am.replace("[___]", toFidelName(nameVal));
+        am = am.replace("[___]", rawName ? toFidelName(rawName) : "…");
         tr = tr.replace("[___]", nameVal);
         trText = trText.replace("[___]", nameVal);
       } else if (line.slot === "COUNTRY") {
@@ -709,7 +724,7 @@ ${U.coach(
 <div class="tc-form">
   <div class="tc-field">
     <label for="tc-name">${pt ? "Seu Nome" : "Your Name"}</label>
-    <input id="tc-name" type="text" value="${U.esc(st.legend.name)}" placeholder="Samuel">
+    <input id="tc-name" type="text" value="${U.esc(st.legend.name)}" placeholder="${pt ? "Seu Nome" : "Your Name"}">
   </div>
   <div class="tc-field">
     <label for="tc-country">${pt ? "País de Origem" : "Home Country"}</label>
@@ -1537,6 +1552,14 @@ ${
     }
     renderActiveTab(U);
   }
+
+  window.addEventListener("unilingo:account-changed", () => {
+    const U = window.UniLingo;
+    if (!U) return;
+    if (location.hash === "#tradecraft" && document.getElementById("tc-body")) {
+      renderActiveTab(U);
+    }
+  });
 
   window.UniLingoViews["tradecraft"] = { render, init };
 })();

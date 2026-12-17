@@ -238,7 +238,7 @@
         }
         rerender();
         if (cur.icebreaker && cur.icebreaker.id && U && U.play) {
-          setTimeout(() => U.play(cur.icebreaker.id, false, 1), 200);
+          U.play(cur.icebreaker.id, false, 1);
         }
       };
     });
@@ -268,17 +268,7 @@
   function bootObserver() {
     injectStyles();
     injectIconPortraits();
-    const app = document.getElementById("app");
-    if (!app || typeof MutationObserver === "undefined") return;
-    let raf = null;
-    const obs = new MutationObserver(() => {
-      if (raf) return;
-      raf = requestAnimationFrame(() => {
-        raf = null;
-        injectIconPortraits();
-      });
-    });
-    obs.observe(app, { childList: true, subtree: true });
+    window.addEventListener("unilingo:render", injectIconPortraits);
   }
 
   if (document.readyState === "loading") {

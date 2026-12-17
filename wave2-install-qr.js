@@ -2,7 +2,8 @@
 (function () {
   'use strict';
 
-  const CACHE_NAME = 'unilingo-v9';
+  const CACHE_NAME = 'unilingo-v10';
+  const SYNC_URL_KEY = 'unilingo-sync-url-v1';
 
   // Fallback list (live count is computed dynamically from window.UniLingo.BY -> 1,006 MP3s)
   const AUDIO_FILES = [
@@ -556,7 +557,61 @@
       window.navigator.standalone === true;
   }
 
-  const LIVE_INVITE_URL = 'https://uckgethiopiaon.github.io/unilingo/?team=UniEthiopia2026';
+  const LIVE_INVITE_URL = 'https://uckgethiopiaon.github.io/unilingo/';
+
+  function getStoredSyncUrl() {
+    if (typeof localStorage === 'undefined') return '';
+    try {
+      const raw = String(localStorage.getItem(SYNC_URL_KEY) || '').trim();
+      if (/^https:\/\/.+/i.test(raw)) {
+        const parsed = new URL(raw);
+        if (parsed.protocol === 'https:') return raw;
+      }
+    } catch (_) {}
+    return '';
+  }
+
+  function applySyncQueryParam() {
+    if (typeof location === 'undefined' || !location.search) return;
+    try {
+      const params = new URLSearchParams(location.search);
+      if (!params.has('sync')) return;
+      const raw = String(params.get('sync') || '').trim();
+      let validSyncUrl = '';
+      if (/^https:\/\/.+/i.test(raw)) {
+        try {
+          const parsed = new URL(raw);
+          if (parsed.protocol === 'https:') validSyncUrl = raw;
+        } catch (_) {}
+      }
+      if (validSyncUrl && typeof localStorage !== 'undefined') {
+        try {
+          localStorage.setItem(SYNC_URL_KEY, validSyncUrl);
+        } catch (_) {}
+      }
+      params.delete('sync');
+      const rest = params.toString();
+      const cleanUrl = location.pathname + (rest ? '?' + rest : '') + (location.hash || '');
+      if (typeof history !== 'undefined' && history.replaceState) {
+        history.replaceState(null, '', cleanUrl);
+      }
+      if (validSyncUrl && typeof window !== 'undefined') {
+        if (window.UniLingoSync && typeof window.UniLingoSync.pullNow === 'function') {
+          window.UniLingoSync.pullNow({ silent: true });
+        } else if (typeof document !== 'undefined') {
+          document.addEventListener('DOMContentLoaded', () => {
+            if (window.UniLingoSync && typeof window.UniLingoSync.pullNow === 'function') {
+              window.UniLingoSync.pullNow({ silent: true });
+            }
+          }, { once: true });
+        }
+      }
+    } catch (_) {}
+  }
+
+  if (typeof window !== 'undefined') {
+    applySyncQueryParam();
+  }
 
   function getAudioFiles() {
     if (typeof window !== 'undefined' && window.UniLingo && window.UniLingo.BY) {
@@ -589,10 +644,20 @@
   }
 
   function getShareUrl() {
-    if (isLoopbackOrFile()) return LIVE_INVITE_URL;
-    const cleanPath = location.pathname.replace(/\/index\.html$/, '/');
-    if (location.hostname === 'uckgethiopiaon.github.io') return LIVE_INVITE_URL;
-    return location.origin + cleanPath;
+    let baseUrl = '';
+    if (isLoopbackOrFile()) {
+      baseUrl = LIVE_INVITE_URL;
+    } else {
+      const cleanPath = location.pathname.replace(/\/index\.html$/, '/');
+      baseUrl = location.hostname === 'uckgethiopiaon.github.io'
+        ? LIVE_INVITE_URL
+        : (location.origin + cleanPath);
+    }
+    const syncUrl = getStoredSyncUrl();
+    if (syncUrl) {
+      baseUrl += (baseUrl.includes('?') ? '&' : '?') + 'sync=' + encodeURIComponent(syncUrl);
+    }
+    return baseUrl;
   }
 
   async function cacheAllAudio(onProgress) {
@@ -676,7 +741,7 @@
       sub: 'Aponte a câmera do celular para o QR Code ou instale direto no seu aparelho.',
       qrTitle: 'QR Code para Celular',
       readyLan: 'Pronto! Aponte a câmera do iPhone ou Android para abrir no celular:',
-      localWarn: 'Aberto localmente — o QR Code aponta automaticamente para o link oficial da equipe (já desbloqueado com ?team=UniEthiopia2026) para qualquer celular escanear!',
+      localWarn: 'Aberto localmente — o QR Code aponta automaticamente para o link oficial da equipe para qualquer celular escanear!',
       copyBtn: 'Copiar Link',
       copied: 'Link copiado!',
       pwaBtn: 'Instalar App Agora (PWA)',
@@ -729,7 +794,7 @@
       sub: 'Point your phone camera at the QR code or install directly on your device.',
       qrTitle: 'Phone Camera QR Code',
       readyLan: 'Ready! Point your iPhone or Android camera to open on your phone:',
-      localWarn: 'Opened locally — QR code automatically points to the live team invite URL (auto-unlocked with ?team=UniEthiopia2026) so any phone can scan it!',
+      localWarn: 'Opened locally — QR code automatically points to the live team invite URL so any phone can scan it!',
       copyBtn: 'Copy URL',
       copied: 'URL copied!',
       pwaBtn: 'Install App Now (PWA)',

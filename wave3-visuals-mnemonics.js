@@ -99,8 +99,8 @@
       names: ["te", "che"],
       audioIds: [null, null],
       type: "pair",
-      pt: "<b>ተ</b> é uma cruz simples; <b>ቸ</b> coloca um 'boné' no topo para virar som de 'tch' (como <i>ቻው</i>, tchau!).",
-      en: "<b>ተ</b> (te) is a plain cross; <b>ቸ</b> (che) wears a little cap on top to turn into 'ch' (as in <i>ቻው</i>, chow!).",
+      pt: "<b>ተ</b> tem forma de sinal de mais (+); <b>ቸ</b> coloca um 'boné' no topo para virar som de 'tch' (como <i>ቻው</i>, tchau!).",
+      en: "<b>ተ</b> (te) is a plus-shape; <b>ቸ</b> (che) wears a little cap on top to turn into 'ch' (as in <i>ቻው</i>, chow!).",
       cueSvg: `<svg viewBox="0 0 140 64" aria-hidden="true"><rect x="10" y="6" width="54" height="52" rx="12" fill="var(--bg)" stroke="#0b6b45" stroke-width="2"/><text x="37" y="42" text-anchor="middle" font-family="Noto Sans Ethiopic,serif" font-weight="700" font-size="30" fill="var(--ink)">ተ</text><rect x="76" y="6" width="54" height="52" rx="12" fill="var(--bg)" stroke="#d7263d" stroke-width="2"/><text x="103" y="44" text-anchor="middle" font-family="Noto Sans Ethiopic,serif" font-weight="700" font-size="30" fill="var(--ink)">ቸ</text><circle cx="103" cy="14" r="3" fill="#d7263d"/></svg>`
     },
     {
@@ -139,8 +139,8 @@
       names: ["ts'e", "ts'e (ḍä)"],
       audioIds: [null, null],
       type: "pair",
-      pt: "Ambos têm o estalo ejetivo 'ts'': <b>ጸ</b> (de <i>ጸሎት</i>, oração) tem haste única cruzada; <b>ፀ</b> (de <i>ፀሐይ</i>, sol) tem dois 'olhos' redondos.",
-      en: "Both share the crisp 'ts' ejective pop: <b>ጸ</b> (prayer, <i>ጸሎት</i>) has a crossed stem; <b>ፀ</b> (sun, <i>ፀሐይ</i>) has two round sun-eyes.",
+      pt: "Ambos têm o estalo ejetivo 'ts'': <b>ጸ</b> (de <i>ጸሎት</i>, oração) tem haste única com traço horizontal; <b>ፀ</b> (de <i>ፀሐይ</i>, sol) tem dois 'olhos' redondos.",
+      en: "Both share the crisp 'ts' ejective pop: <b>ጸ</b> (prayer, <i>ጸሎት</i>) has an intersecting stem; <b>ፀ</b> (sun, <i>ፀሐይ</i>) has two round sun-eyes.",
       cueSvg: `<svg viewBox="0 0 140 64" aria-hidden="true"><rect x="10" y="6" width="54" height="52" rx="12" fill="var(--bg)" stroke="#0b6b45" stroke-width="2"/><text x="37" y="42" text-anchor="middle" font-family="Noto Sans Ethiopic,serif" font-weight="700" font-size="30" fill="var(--ink)">ጸ</text><rect x="76" y="6" width="54" height="52" rx="12" fill="var(--bg)" stroke="#d7263d" stroke-width="2"/><text x="103" y="42" text-anchor="middle" font-family="Noto Sans Ethiopic,serif" font-weight="700" font-size="30" fill="var(--ink)">ፀ</text></svg>`
     },
     {
@@ -508,21 +508,11 @@
     }
   }
 
-  // Non-intrusive observer so every flashcard / study card gets an inline SVG emblem
+  // Non-intrusive render listener so every flashcard / study card gets an inline SVG emblem
   function bootObserver() {
     injectStyles();
     injectCardEmblems();
-    const app = document.getElementById("app");
-    if (!app || typeof MutationObserver === "undefined") return;
-    let raf = null;
-    const obs = new MutationObserver(() => {
-      if (raf) return;
-      raf = requestAnimationFrame(() => {
-        raf = null;
-        injectCardEmblems();
-      });
-    });
-    obs.observe(app, { childList: true, subtree: true });
+    window.addEventListener("unilingo:render", injectCardEmblems);
   }
 
   if (document.readyState === "loading") {

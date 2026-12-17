@@ -8,12 +8,17 @@
   const ACT_KEY = "unilingo-activity-v1";
   const FREEZE_KEY = "unilingo-freeze-v1";
   const LOC_KEY = "unilingo-loc-v1";
+  const SYNC_URL_KEY = "unilingo-sync-url-v1";
+  const AVATAR_KEY = "unilingo-avatar-v1";
+  const FALLBACK_TEAM_HASH = "27d3031358ae0d170e325e78f28de1c7cb7bf0e69b7c861db2bbf2eef1e44e8b";
 
   let activeTab = "all"; // "all" | "league" | "quests" | "anki"
   let ankiFlipped = false;
   let ankiCurrentId = null;
   let editingMemberId = null;
   let lastGeneratedCode = "";
+  let syncInFlight = false;
+  let syncStatus = { kind: "", msg: "", at: 0 };
 
   const DAY_MS = 24 * 60 * 60 * 1000;
 
@@ -253,13 +258,33 @@
       gold: "Ouro",
       anbessa: "Escudo Anbessa",
       myProfileH: "Seu Perfil na Liga",
-      myNamePh: "Seu nome (ex.: Pr. Samuel)",
+      myNamePh: "Seu nome (ex.: Maria Silva)",
+      myEmailPh: "Seu e-mail (ex.: maria@gmail.com)",
       myRolePh: "Igreja / Base (ex.: Addis · Sede)",
+      fEmail: "E-mail",
       saveProfile: "Salvar Perfil",
       profileSaved: "Perfil atualizado na liga!",
-      syncH: "Sincronização entre Aparelhos (WhatsApp / Telegram)",
+      needMyName: "Informe seu nome no perfil.",
+      invalidEmail: "Informe um e-mail válido (ex.: nome@gmail.com).",
+      cloudSyncH: "Sincronização na Nuvem (Google Sheets)",
+      cloudSyncSub: "Conecte a URL do Web App do Google Apps Script para sincronizar ranking e lições automaticamente entre aparelhos.",
+      cloudUrlPh: "https://script.google.com/macros/s/.../exec",
+      saveUrlBtn: "Salvar URL",
+      syncNowBtn: "Sincronizar Agora",
+      syncingBtn: "Sincronizando...",
+      urlSaved: "URL de sincronização salva!",
+      urlCleared: "URL de sincronização removida.",
+      urlBad: "Informe uma URL HTTPS válida do Apps Script.",
+      needSyncUrl: "Configure a URL do Web App na nuvem primeiro.",
+      needEmailSync: "Adicione um e-mail válido no seu Perfil abaixo para enviar seu progresso à nuvem.",
+      syncPushOk: "Progresso enviado e ranking atualizado!",
+      syncPullOk: "Ranking da nuvem atualizado!",
+      syncErr: "Não foi possível sincronizar agora. Verifique a conexão e a URL.",
+      cloudConnected: "Nuvem conectada",
+      cloudNotSet: "Nuvem não configurada",
+      syncH: "Sincronização Manual (WhatsApp / Telegram)",
       syncAutoNote:
-        "💡 Quer sincronização automática em tempo real sem copiar código? Publique um Google Apps Script gratuito ligado a uma planilha Google Sheets (GET/POST JSON) e aponte o endpoint aqui quando a equipe quiser nuvem automática.",
+        "💡 Use a sincronização na nuvem acima para atualizar o ranking automaticamente, ou copie/importe códigos UNILINGO:... offline pelo WhatsApp.",
       copyCode: "Copiar Meu Código de Progresso",
       codeCopied: "Código copiado (com sua lição atual)! Cole no WhatsApp ou Telegram da equipe.",
       codeReady: "Seu código pronto para enviar:",
@@ -375,13 +400,33 @@
       gold: "Gold",
       anbessa: "Anbessa Shield",
       myProfileH: "Your League Profile",
-      myNamePh: "Your name (e.g. Pr. Samuel)",
+      myNamePh: "Your name (e.g. Maria / Dawit)",
+      myEmailPh: "Your email (e.g. maria@gmail.com)",
       myRolePh: "Church / Campus (e.g. Addis · HQ)",
+      fEmail: "Email",
       saveProfile: "Save Profile",
       profileSaved: "Your league profile was updated!",
-      syncH: "Cross-Device Team Sync (WhatsApp / Telegram)",
+      needMyName: "Please enter your name in your profile.",
+      invalidEmail: "Please enter a valid email (e.g. name@gmail.com).",
+      cloudSyncH: "Cloud Leaderboard Sync (Google Sheets)",
+      cloudSyncSub: "Connect your Google Apps Script Web App URL to sync rankings and live lessons automatically across devices.",
+      cloudUrlPh: "https://script.google.com/macros/s/.../exec",
+      saveUrlBtn: "Save URL",
+      syncNowBtn: "Sync Now",
+      syncingBtn: "Syncing...",
+      urlSaved: "Sync URL saved!",
+      urlCleared: "Sync URL cleared.",
+      urlBad: "Please enter a valid HTTPS Apps Script URL.",
+      needSyncUrl: "Configure the Cloud Web App URL first.",
+      needEmailSync: "Add a valid email in Your Profile below before pushing to the cloud.",
+      syncPushOk: "Progress pushed and leaderboard updated!",
+      syncPullOk: "Cloud leaderboard refreshed!",
+      syncErr: "Could not sync right now. Check your connection and Web App URL.",
+      cloudConnected: "Cloud connected",
+      cloudNotSet: "Cloud not configured",
+      syncH: "Manual Device Sync (WhatsApp / Telegram)",
       syncAutoNote:
-        "💡 Want automatic zero-copy-paste live sync across phones later? Deploy a free Google Sheets + Apps Script Web App URL (JSON GET/POST) and connect the endpoint for instant team updates.",
+        "💡 Use Cloud Sync above for automatic real-time updates, or copy/import UNILINGO:... codes offline via WhatsApp.",
       copyCode: "Copy My Progress Code",
       codeCopied: "Progress code copied (with your live lesson)! Paste it in your team WhatsApp or Telegram.",
       codeReady: "Your shareable progress code:",
@@ -580,20 +625,60 @@
   /* ---------- Team Cohort Storage & Tier Logic (Real Members Only) ---------- */
   const DEMO_MEMBERS = [];
 
+  function normalizeEmail(raw) {
+    return String(raw || "").trim().toLowerCase();
+  }
+
+  function isValidEmail(raw) {
+    const em = normalizeEmail(raw);
+    return Boolean(em && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em));
+  }
+
+  function getActiveAccount() {
+    if (typeof window === "undefined") return null;
+    if (window.UniLingoAccounts && typeof window.UniLingoAccounts.getActive === "function") {
+      try {
+        return window.UniLingoAccounts.getActive() || null;
+      } catch (_) {}
+    }
+    return null;
+  }
+
+  function getActiveAvatarGender() {
+    try {
+      const av = readJSON(AVATAR_KEY, null);
+      if (av && (av.gender === "male" || av.gender === "female")) return av.gender;
+    } catch (_) {}
+    const active = getActiveAccount();
+    if (active && (active.gender === "male" || active.gender === "female")) return active.gender;
+    return "female";
+  }
+
   function loadTeam() {
     let data = readJSON(TEAM_KEY, null);
     if (!data || typeof data !== "object") {
       data = {
-        me: { name: "Samuel", role: "Addis Ababa" },
+        me: { name: "", role: "", email: "" },
         members: [],
         demoSeeded: false,
       };
       writeJSON(TEAM_KEY, data);
     }
-    if (!data.me) data.me = { name: "Samuel", role: "Addis Ababa" };
+    if (!data.me || typeof data.me !== "object") data.me = { name: "", role: "", email: "" };
+    if (typeof data.me.email !== "string") data.me.email = "";
     if (!Array.isArray(data.members)) data.members = [];
-    // Purge any legacy seeded demo members so only real learners appear
     let mutated = false;
+    const active = getActiveAccount();
+    if (active) {
+      const nextName = String(active.name || "").trim();
+      const nextRole = String(active.role || "").trim();
+      const nextEmail = normalizeEmail(active.email || "");
+      if (data.me.name !== nextName || data.me.role !== nextRole || data.me.email !== nextEmail) {
+        data.me = { name: nextName, role: nextRole, email: nextEmail };
+        mutated = true;
+      }
+    }
+    // Purge any legacy seeded demo members so only real learners appear
     const before = data.members.length;
     data.members = data.members.filter((m) => m && !m.demo && !String(m.id || "").startsWith("demo-"));
     if (data.members.length !== before || data.demoSeeded) {
@@ -636,6 +721,7 @@
     const lang = U && typeof U.lang === "function" ? U.lang() : "pt";
     const act = loadActivity();
     const team = loadTeam();
+    const active = getActiveAccount();
     const loc = loadMyLocation();
     let doneCount = 0;
     for (let k = 1; k <= 33; k++) {
@@ -655,11 +741,17 @@
       Math.min(Number(S.xp || 0), Number(act.weekXp || 0) || Number(S.xp || 0))
     );
     const ln = Math.max(1, Math.min(33, Number(loc.lessonNum || 1)));
+    const rawName = String((active && active.name) || (team.me && team.me.name) || "").trim();
+    const rawRole = String((active && active.role != null ? active.role : team.me && team.me.role) || "").trim();
+    const rawEmail = normalizeEmail((active && active.email) || (team.me && team.me.email) || "");
     return {
       id: "__me__",
       isMe: true,
-      name: (team.me && team.me.name) || "Samuel",
-      role: (team.me && team.me.role) || "Addis Ababa",
+      rawName,
+      name: rawName || L("youTag"),
+      role: rawRole,
+      email: rawEmail,
+      avatarGender: getActiveAvatarGender(),
       weeklyXp,
       totalXp: Number(S.xp || 0),
       streak: Number(S.streak || 0),
@@ -678,42 +770,314 @@
     const lang = U && typeof U.lang === "function" ? U.lang() : "pt";
     const team = loadTeam();
     const me = computeMyStats();
-    const others = team.members.map((m) => {
-      const done = Math.max(0, Math.min(33, Number(m.doneCount || 0)));
-      const ln = Math.max(1, Math.min(33, Number(m.lessonNum || (done < 33 ? done + 1 : 33))));
-      const rd =
-        typeof m.readiness === "number"
-          ? Math.max(0, Math.min(100, Math.round(m.readiness)))
-          : Math.min(
-              100,
-              Math.round((done / 33) * 80 + Math.min(1, (m.totalXp || m.weeklyXp || 0) / 300) * 20)
-            );
-      const locText =
-        m.loc ||
-        (lang === "en" ? m.locEn || lessonLabel(ln, "en") : m.locPt || lessonLabel(ln, "pt"));
-      return {
-        id: m.id || "m-" + Math.random().toString(36).slice(2, 8),
-        isMe: false,
-        name: m.name || "Missionary",
-        role: m.role || "",
-        weeklyXp: Math.max(0, Number(m.weeklyXp || 0)),
-        totalXp: Math.max(0, Number(m.totalXp != null ? m.totalXp : m.weeklyXp || 0)),
-        streak: Math.max(0, Number(m.streak || 0)),
-        doneCount: done,
-        lessonNum: ln,
-        loc: locText,
-        locHash: m.locHash || lessonHref(ln),
-        readiness: rd,
-        demo: !!m.demo,
-        syncedAt: m.syncedAt || null,
-      };
-    });
+    const myEmail = normalizeEmail(me.email);
+    const myNameLower = String(me.rawName || "").trim().toLowerCase();
+    const others = team.members
+      .filter((m) => {
+        if (!m) return false;
+        const mEmail = normalizeEmail(m.email);
+        const mNameLower = String(m.name || "").trim().toLowerCase();
+        if (myEmail && mEmail && mEmail === myEmail) return false;
+        if ((!mEmail || !myEmail) && myNameLower && mNameLower === myNameLower) return false;
+        return true;
+      })
+      .map((m) => {
+        const done = Math.max(0, Math.min(33, Number(m.doneCount || 0)));
+        const ln = Math.max(1, Math.min(33, Number(m.lessonNum || (done < 33 ? done + 1 : 33))));
+        const rd =
+          typeof m.readiness === "number"
+            ? Math.max(0, Math.min(100, Math.round(m.readiness)))
+            : Math.min(
+                100,
+                Math.round((done / 33) * 80 + Math.min(1, (m.totalXp || m.weeklyXp || 0) / 300) * 20)
+              );
+        const locText =
+          m.loc ||
+          (lang === "en" ? m.locEn || lessonLabel(ln, "en") : m.locPt || lessonLabel(ln, "pt"));
+        return {
+          id: m.id || "m-" + Math.random().toString(36).slice(2, 8),
+          isMe: false,
+          email: normalizeEmail(m.email),
+          name: m.name || "Member",
+          role: m.role || "",
+          avatarGender: m.avatarGender || "female",
+          weeklyXp: Math.max(0, Number(m.weeklyXp || 0)),
+          totalXp: Math.max(0, Number(m.totalXp != null ? m.totalXp : m.weeklyXp || 0)),
+          streak: Math.max(0, Number(m.streak || 0)),
+          doneCount: done,
+          lessonNum: ln,
+          loc: locText,
+          locHash: m.locHash || lessonHref(ln),
+          readiness: rd,
+          demo: !!m.demo,
+          syncedAt: m.syncedAt || null,
+        };
+      });
     const all = [me, ...others].sort(
       (a, b) => b.weeklyXp - a.weeklyXp || b.streak - a.streak || b.totalXp - a.totalXp
     );
     return all.map((entry, idx) =>
       Object.assign({}, entry, { rank: idx + 1, tier: getTier(entry.weeklyXp) })
     );
+  }
+
+  /* ---------- Live Cloud Leaderboard Sync (Google Apps Script) ---------- */
+  function getSyncUrl() {
+    if (typeof localStorage === "undefined") return "";
+    try {
+      return String(localStorage.getItem(SYNC_URL_KEY) || "").trim();
+    } catch (_) {
+      return "";
+    }
+  }
+
+  function setSyncUrl(raw) {
+    const u = String(raw || "").trim();
+    if (!u) {
+      try {
+        localStorage.removeItem(SYNC_URL_KEY);
+      } catch (_) {}
+      return "";
+    }
+    const isHttps = /^https:\/\/.+/i.test(u);
+    const isLocalHttp = /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?(\/|$)/i.test(u);
+    if (!isHttps && !isLocalHttp) return null;
+    try {
+      new URL(u);
+    } catch (_) {
+      return null;
+    }
+    try {
+      localStorage.setItem(SYNC_URL_KEY, u);
+    } catch (_) {}
+    return u;
+  }
+
+  function countCompletedObj(obj) {
+    if (!obj || typeof obj !== "object") return 0;
+    let c = 0;
+    const keys = Object.keys(obj);
+    for (let i = 0; i < keys.length; i++) {
+      if (obj[keys[i]]) c++;
+    }
+    return Math.max(0, Math.min(33, c));
+  }
+
+  function mergeRemoteMembers(remoteMembers) {
+    if (!Array.isArray(remoteMembers)) return [];
+    const team = loadTeam();
+    const me = computeMyStats();
+    const myEmail = normalizeEmail(me.email);
+    const myName = String(me.rawName || "").trim().toLowerCase();
+
+    const byEmail = new Map();
+    const byName = new Map();
+    const out = [];
+
+    const addOrUpdate = (rec) => {
+      const email = normalizeEmail(rec.email);
+      const nameLower = String(rec.name || "").trim().toLowerCase();
+      if (!nameLower && !email) return;
+      if (myEmail && email && email === myEmail) return;
+      if ((!email || !myEmail) && myName && nameLower === myName) return;
+
+      if (email && byEmail.has(email)) {
+        const idx = byEmail.get(email);
+        out[idx] = Object.assign({}, out[idx], rec);
+        return;
+      }
+      if (!email && nameLower && byName.has(nameLower)) {
+        const idx = byName.get(nameLower);
+        out[idx] = Object.assign({}, out[idx], rec);
+        return;
+      }
+      // If a legacy manual entry had matching name without email, upgrade it when remote entry arrives with email
+      if (email && nameLower && byName.has(nameLower) && !out[byName.get(nameLower)].email) {
+        const idx = byName.get(nameLower);
+        out[idx] = Object.assign({}, out[idx], rec);
+        byEmail.set(email, idx);
+        return;
+      }
+
+      const idx = out.length;
+      out.push(rec);
+      if (email) byEmail.set(email, idx);
+      if (nameLower) byName.set(nameLower, idx);
+    };
+
+    for (let i = 0; i < remoteMembers.length; i++) {
+      const rm = remoteMembers[i];
+      if (!rm || typeof rm !== "object") continue;
+      const email = normalizeEmail(rm.email);
+      const name = String(rm.name || (email ? email.split("@")[0] : "")).trim().slice(0, 60);
+      if (!name && !email) continue;
+      const totalXp = Math.max(0, Math.round(Number(rm.xp != null ? rm.xp : rm.totalXp || 0)));
+      const weeklyXp = Math.max(0, Math.round(Number(rm.weeklyXp != null ? rm.weeklyXp : totalXp)));
+      const doneCount = rm.doneCount != null
+        ? Math.max(0, Math.min(33, Math.round(Number(rm.doneCount) || 0)))
+        : countCompletedObj(rm.completedLessons);
+      const lessonNum = rm.lessonNum != null
+        ? Math.max(1, Math.min(33, Math.round(Number(rm.lessonNum) || 1)))
+        : Math.max(1, Math.min(33, doneCount < 33 ? doneCount + 1 : 33));
+      const loc = String(rm.currentLoc || rm.loc || "").trim().slice(0, 80);
+      const parsedTs = rm.updatedAt ? Date.parse(rm.updatedAt) : NaN;
+      addOrUpdate({
+        id: email ? "cloud-" + email : "cloud-" + name.toLowerCase().replace(/[^a-z0-9]+/g, "-"),
+        email,
+        name,
+        role: String(rm.role || "").trim().slice(0, 60),
+        avatarGender: String(rm.avatarGender || "female").trim().toLowerCase() === "male" ? "male" : "female",
+        weeklyXp,
+        totalXp,
+        streak: Math.max(0, Math.round(Number(rm.streak || 0))),
+        doneCount,
+        lessonNum,
+        loc,
+        locPt: loc || lessonLabel(lessonNum, "pt"),
+        locEn: loc || lessonLabel(lessonNum, "en"),
+        locHash: lessonHref(lessonNum),
+        readiness: rm.readinessPct != null ? Math.max(0, Math.min(100, Math.round(Number(rm.readinessPct)))) : undefined,
+        demo: false,
+        cloudSynced: true,
+        syncedAt: Number.isFinite(parsedTs) ? parsedTs : Date.now(),
+      });
+    }
+
+    // Preserve local manual / code-imported teammates not superseded by cloud records
+    for (let i = 0; i < team.members.length; i++) {
+      const lm = team.members[i];
+      if (!lm || lm.cloudSynced) continue;
+      addOrUpdate(lm);
+    }
+
+    team.members = out;
+    saveTeam(team);
+    return out;
+  }
+
+  function refreshEquipeViewIfOpen() {
+    if (typeof location !== "undefined" && location.hash === "#equipe") {
+      const app = document.getElementById("app");
+      if (app) rerender();
+    }
+  }
+
+  async function syncPush(opts) {
+    const options = opts || {};
+    const U = window.UniLingo;
+    const url = getSyncUrl();
+    if (!url) {
+      if (!options.silent && U && U.toast) U.toast(L("needSyncUrl"));
+      return { ok: false, error: "missing_sync_url" };
+    }
+    const me = computeMyStats();
+    const email = normalizeEmail(me.email);
+    if (!isValidEmail(email)) {
+      if (!options.silent) {
+        if (U && U.toast) U.toast(L("needEmailSync"));
+        const emEl = typeof document !== "undefined" && document.getElementById("eq-me-email");
+        if (emEl) emEl.focus();
+      }
+      return { ok: false, error: "missing_or_invalid_email" };
+    }
+
+    const S = U ? U.state : { done: {} };
+    const teamHash = (typeof window !== "undefined" && window.UniLingoAuth && window.UniLingoAuth.TEAM_HASH) || FALLBACK_TEAM_HASH;
+    const payload = {
+      teamHash,
+      email,
+      name: (me.rawName || email.split("@")[0]).slice(0, 60),
+      role: (me.role || "").slice(0, 60),
+      xp: me.totalXp,
+      weeklyXp: me.weeklyXp,
+      streak: me.streak,
+      completedLessons: (S && S.done) || {},
+      doneCount: me.doneCount,
+      lessonNum: me.lessonNum,
+      currentLoc: me.loc,
+      readinessPct: me.readiness,
+      avatarGender: me.avatarGender || "female",
+    };
+
+    syncInFlight = true;
+    if (!options.skipRerender) refreshEquipeViewIfOpen();
+    try {
+      const res = await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payload),
+      });
+      const data = await res.json();
+      if (data && data.ok) {
+        if (Array.isArray(data.members)) mergeRemoteMembers(data.members);
+        syncStatus = { kind: "ok", msg: L("syncPushOk"), at: Date.now() };
+        if (!options.silent && U && U.toast) U.toast(L("syncPushOk"));
+        return data;
+      }
+      const errMsg = (data && (data.message || data.error)) || L("syncErr");
+      syncStatus = { kind: "err", msg: errMsg, at: Date.now() };
+      if (!options.silent && U && U.toast) U.toast(errMsg);
+      return data || { ok: false, error: "sync_rejected" };
+    } catch (err) {
+      syncStatus = { kind: "err", msg: L("syncErr"), at: Date.now() };
+      if (!options.silent && U && U.toast) U.toast(L("syncErr"));
+      return { ok: false, error: String(err && err.message ? err.message : err) };
+    } finally {
+      syncInFlight = false;
+      if (!options.skipRerender) refreshEquipeViewIfOpen();
+    }
+  }
+
+  async function syncPull(opts) {
+    const options = opts || {};
+    const U = window.UniLingo;
+    const url = getSyncUrl();
+    if (!url) {
+      if (!options.silent && U && U.toast) U.toast(L("needSyncUrl"));
+      return { ok: false, error: "missing_sync_url" };
+    }
+    const me = computeMyStats();
+    const email = normalizeEmail(me.email);
+    const reqUrl = isValidEmail(email)
+      ? url + (url.includes("?") ? "&" : "?") + "email=" + encodeURIComponent(email)
+      : url;
+
+    syncInFlight = true;
+    if (!options.skipRerender) refreshEquipeViewIfOpen();
+    try {
+      const res = await fetch(reqUrl, { method: "GET" });
+      const data = await res.json();
+      if (data && data.ok && Array.isArray(data.members)) {
+        mergeRemoteMembers(data.members);
+        syncStatus = { kind: "ok", msg: L("syncPullOk"), at: Date.now() };
+        if (!options.silent && U && U.toast) U.toast(L("syncPullOk"));
+        return data;
+      }
+      const errMsg = (data && data.error) || L("syncErr");
+      syncStatus = { kind: "err", msg: errMsg, at: Date.now() };
+      if (!options.silent && U && U.toast) U.toast(errMsg);
+      return data || { ok: false, error: "pull_failed" };
+    } catch (err) {
+      syncStatus = { kind: "err", msg: L("syncErr"), at: Date.now() };
+      if (!options.silent && U && U.toast) U.toast(L("syncErr"));
+      return { ok: false, error: String(err && err.message ? err.message : err) };
+    } finally {
+      syncInFlight = false;
+      if (!options.skipRerender) refreshEquipeViewIfOpen();
+    }
+  }
+
+  async function syncNow(opts) {
+    const options = opts || {};
+    const me = computeMyStats();
+    if (isValidEmail(me.email)) {
+      const pushRes = await syncPush(Object.assign({}, options, { skipRerender: true }));
+      if (pushRes && pushRes.ok && Array.isArray(pushRes.members)) {
+        refreshEquipeViewIfOpen();
+        return pushRes;
+      }
+    }
+    return syncPull(options);
   }
 
   /* ---------- Cross-Device Sync Code (Base64 UTF-8, v2 with loc & lessonNum) ---------- */
@@ -1226,7 +1590,22 @@
         </div>
         <p class="small mut" style="margin:10px 0 0">${esc(L("tierGuide"))}</p>
 
-        <!-- Cross-Device Sync -->
+        <!-- Cloud Leaderboard Sync (Google Sheets) -->
+        <div class="eq-subcard" id="eq-cloud-box">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+            <h3 style="margin:0">☁️ ${esc(L("cloudSyncH"))}</h3>
+            <span class="tag ${getSyncUrl() ? "cat" : ""}">${esc(getSyncUrl() ? L("cloudConnected") : L("cloudNotSet"))}</span>
+          </div>
+          <p class="small mut" style="margin:6px 0 8px">${esc(L("cloudSyncSub"))}</p>
+          <form id="eq-sync-form" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+            <input id="eq-sync-url" class="eq-input" style="flex:1;min-width:210px" type="url" value="${esc(getSyncUrl())}" placeholder="${esc(L("cloudUrlPh"))}">
+            <button class="btn o" type="submit" style="min-height:42px">${esc(L("saveUrlBtn"))}</button>
+            <button class="btn" type="button" id="eq-sync-now" style="min-height:42px" ${syncInFlight ? "disabled" : ""}>🔄 ${esc(syncInFlight ? L("syncingBtn") : L("syncNowBtn"))}</button>
+          </form>
+          ${syncStatus.msg ? `<div class="small" style="margin-top:6px;font-weight:700;color:${syncStatus.kind === "err" ? "var(--red)" : "var(--gd)"}">${esc(syncStatus.msg)}</div>` : ""}
+        </div>
+
+        <!-- Cross-Device Manual Sync -->
         <div class="eq-subcard">
           <h3>📲 ${esc(L("syncH"))}</h3>
           <div class="eq-actions" style="margin-top:4px">
@@ -1253,11 +1632,15 @@
           <form id="eq-me-form" class="eq-form-grid">
             <div class="eq-field">
               <label for="eq-me-name">${esc(L("fName"))}</label>
-              <input id="eq-me-name" class="eq-input" value="${esc(team.me.name || "")}" placeholder="${esc(L("myNamePh"))}" maxlength="36">
+              <input id="eq-me-name" class="eq-input" value="${esc(team.me.name || "")}" placeholder="${esc(L("myNamePh"))}" maxlength="40" required>
             </div>
             <div class="eq-field">
+              <label for="eq-me-email">${esc(L("fEmail"))}</label>
+              <input id="eq-me-email" class="eq-input" type="email" value="${esc(team.me.email || "")}" placeholder="${esc(L("myEmailPh"))}" maxlength="80">
+            </div>
+            <div class="eq-field" style="grid-column:1 / -1">
               <label for="eq-me-role">${esc(L("fRole"))}</label>
-              <input id="eq-me-role" class="eq-input" value="${esc(team.me.role || "")}" placeholder="${esc(L("myRolePh"))}" maxlength="36">
+              <input id="eq-me-role" class="eq-input" value="${esc(team.me.role || "")}" placeholder="${esc(L("myRolePh"))}" maxlength="40">
             </div>
             <div style="grid-column:1 / -1">
               <button class="btn o" type="submit" style="min-height:42px">${esc(L("saveProfile"))}</button>
@@ -1673,15 +2056,66 @@
       };
     }
 
+    const syncForm = app.querySelector("#eq-sync-form");
+    if (syncForm) {
+      syncForm.onsubmit = (e) => {
+        e.preventDefault();
+        const urlIn = app.querySelector("#eq-sync-url");
+        const raw = urlIn ? urlIn.value.trim() : "";
+        const saved = setSyncUrl(raw);
+        if (saved === null) {
+          U.toast(L("urlBad"));
+          return;
+        }
+        syncStatus = { kind: "", msg: "", at: 0 };
+        U.toast(saved ? L("urlSaved") : L("urlCleared"));
+        rerender();
+      };
+    }
+
+    const syncNowBtn = app.querySelector("#eq-sync-now");
+    if (syncNowBtn) {
+      syncNowBtn.onclick = () => {
+        const urlIn = app.querySelector("#eq-sync-url");
+        if (urlIn && urlIn.value.trim() && urlIn.value.trim() !== getSyncUrl()) {
+          const saved = setSyncUrl(urlIn.value.trim());
+          if (saved === null) {
+            U.toast(L("urlBad"));
+            return;
+          }
+        }
+        syncNow();
+      };
+    }
+
     const meForm = app.querySelector("#eq-me-form");
     if (meForm) {
       meForm.onsubmit = (e) => {
         e.preventDefault();
         const team = loadTeam();
-        const name = (app.querySelector("#eq-me-name").value || "").trim() || "Samuel";
+        const name = (app.querySelector("#eq-me-name").value || "").trim();
+        const emailRaw = (app.querySelector("#eq-me-email") ? app.querySelector("#eq-me-email").value : "").trim();
+        const email = normalizeEmail(emailRaw);
         const role = (app.querySelector("#eq-me-role").value || "").trim();
-        team.me = { name, role };
+        if (!name) {
+          U.toast(L("needMyName"));
+          const nmEl = app.querySelector("#eq-me-name");
+          if (nmEl) nmEl.focus();
+          return;
+        }
+        if (emailRaw && !isValidEmail(email)) {
+          U.toast(L("invalidEmail"));
+          const emEl = app.querySelector("#eq-me-email");
+          if (emEl) emEl.focus();
+          return;
+        }
+        team.me = { name, role, email };
         saveTeam(team);
+        if (window.UniLingoAccounts && typeof window.UniLingoAccounts.updateActive === "function") {
+          try {
+            window.UniLingoAccounts.updateActive({ name, role, email });
+          } catch (_) {}
+        }
         U.toast(L("profileSaved"));
         rerender();
       };
@@ -1874,24 +2308,43 @@
     window.__unilingoEquipeTrackerInstalled = true;
     recordCurrentLocation();
     window.addEventListener("hashchange", recordCurrentLocation);
+    window.addEventListener("unilingo:account-changed", () => {
+      editingMemberId = null;
+      syncStatus = { kind: "", msg: "", at: 0 };
+      loadTeam();
+      refreshEquipeViewIfOpen();
+    });
     document.addEventListener(
       "click",
       (e) => {
         const t = e.target;
         if (!t || !t.closest) return;
-        if (t.closest('[data-a="play"],[data-a="slow"],[data-a="rep"],#l2ok,#iok,#fy')) {
-          bumpActivity("audioCards", 1);
-        } else if (t.closest(".opt,.bchk,[data-fidel-done]")) {
-          bumpActivity("quizFidel", 1);
-        }
-        if (window.UniLingo) {
-          loadActivity();
-          loadFreeze();
-        }
+        const audioMatch = t.closest('[data-a="play"],[data-a="slow"],[data-a="rep"],#l2ok,#iok,#fy');
+        const quizMatch = !audioMatch && t.closest(".opt,.bchk,[data-fidel-done]");
+        if (!audioMatch && !quizMatch) return;
+        queueMicrotask(() => {
+          if (audioMatch) {
+            bumpActivity("audioCards", 1);
+          } else if (quizMatch) {
+            bumpActivity("quizFidel", 1);
+          }
+          if (window.UniLingo) {
+            loadActivity();
+            loadFreeze();
+          }
+        });
       },
       { passive: true }
     );
   }
+
+  window.UniLingoSync = {
+    getUrl: getSyncUrl,
+    setUrl: setSyncUrl,
+    pushNow: syncPush,
+    pullNow: syncPull,
+    syncNow,
+  };
 
   window.UniLingoViews["equipe"] = {
     render,

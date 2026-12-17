@@ -990,7 +990,9 @@
   }
 
   function reset() {
+    const keptGender = (window.UniLingoAccounts?.getActive?.()?.gender || loadProfile().gender) === "male" ? "male" : "female";
     const def = defaultProfile();
+    def.gender = keptGender;
     saveProfile(def);
     syncHeader();
     return def;
@@ -1059,7 +1061,7 @@
             <span class="w6-ctrl-lbl">${pt ? "Modelo" : "Style"}</span>
             <div class="w6-gender-seg">
               <button type="button" class="w6-gbtn" data-w6-gender="female" aria-pressed="${p.gender === "female"}">Selam / Almaz</button>
-              <button type="button" class="w6-gbtn" data-w6-gender="male" aria-pressed="${p.gender === "male"}">Dawit / Samuel</button>
+              <button type="button" class="w6-gbtn" data-w6-gender="male" aria-pressed="${p.gender === "male"}">Dawit / Yohannes</button>
             </div>
           </div>
 
@@ -1250,6 +1252,19 @@
   }
 
   window.addEventListener("unilingo:activity", () => syncHeader());
+  window.addEventListener("unilingo:account-changed", () => {
+    lastCoinShown = null;
+    previewItem = null;
+    getRewards();
+    syncHeader();
+    if (location.hash === "#avatar") {
+      const app = document.getElementById("app");
+      if (app) {
+        app.innerHTML = renderStudioHTML();
+        bindStudio(app);
+      }
+    }
+  });
 
   attachToHost();
   if (document.readyState === "loading") {

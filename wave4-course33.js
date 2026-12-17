@@ -298,6 +298,7 @@
     const les = BY_NUM[num];
     const body = app.querySelector("#c33body");
     const items = les.items || [];
+    if (U.preloadAudio) items.forEach((x) => U.preloadAudio(x.id, false));
 
     app.querySelectorAll("[data-c33tab]").forEach((b) => {
       b.onclick = () => {
@@ -357,6 +358,7 @@
               ${x.syl ? `<div class="sy">${U.t("syl")}: <span>${x.syl}</span></div>` : ""}
               <div class="mn">${esc(pt ? x.pt : x.en)}</div>
               <div style="margin-top:12px;display:flex;justify-content:center">${U.ctl(x)}</div>
+              <div class="small mut" style="margin-top:8px">${pt ? "Ouça, diga em voz alta e toque em Próxima →" : "Hear, say it aloud, then tap Next →"}</div>
             </div>
             ${sessStep === 0 && tip ? `<div class="c33-sess-note"><b>${pt ? "Dica rápida:" : "Quick tip:"}</b> ${esc(tip)}</div>` : ""}
             <div class="c33-sess-nav">
@@ -378,7 +380,7 @@
               U.play(items[sessStep].id, false, 1);
             } else if (sessStep >= items.length) {
               const qNext = sessQs[sessStep - items.length];
-              if (qNext && qNext.audio) setTimeout(() => U.play(qNext.audio, false, 1), 220);
+              if (qNext && qNext.audio) setTimeout(() => U.play(qNext.audio, false, 1), 25);
             }
           };
           return;
@@ -445,7 +447,7 @@
           drawSess();
           if (sessStep < totalSteps) {
             const qNext = sessQs[sessStep - items.length];
-            if (qNext && qNext.audio) setTimeout(() => U.play(qNext.audio, false, 1), 220);
+            if (qNext && qNext.audio) setTimeout(() => U.play(qNext.audio, false, 1), 25);
           }
         };
       };
