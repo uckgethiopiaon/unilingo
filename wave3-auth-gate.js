@@ -528,7 +528,9 @@
         }));
       } catch (_) {}
       try {
-        const syncUrl = typeof localStorage !== 'undefined' ? localStorage.getItem(SYNC_URL_KEY) : '';
+        const syncUrl =
+          (window.UniLingoSync && typeof window.UniLingoSync.getUrl === 'function' ? window.UniLingoSync.getUrl() : '') ||
+          (typeof localStorage !== 'undefined' ? localStorage.getItem(SYNC_URL_KEY) : '');
         if (syncUrl && window.UniLingoSync && typeof window.UniLingoSync.syncNow === 'function') {
           Promise.resolve(window.UniLingoSync.syncNow()).catch(() => {});
         }

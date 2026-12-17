@@ -9,6 +9,7 @@
   const FREEZE_KEY = "unilingo-freeze-v1";
   const LOC_KEY = "unilingo-loc-v1";
   const SYNC_URL_KEY = "unilingo-sync-url-v1";
+  const DEFAULT_SYNC_URL = "https://script.google.com/macros/s/AKfycbwHUxkI-1f460gRz49TSKoUqcxQFUL9CrzM-jq5Oq5rqzmWBS2HUeG56-CJp5SSOWPDUw/exec";
   const AVATAR_KEY = "unilingo-avatar-v1";
   const FALLBACK_TEAM_HASH = "27d3031358ae0d170e325e78f28de1c7cb7bf0e69b7c861db2bbf2eef1e44e8b";
 
@@ -825,11 +826,11 @@
 
   /* ---------- Live Cloud Leaderboard Sync (Google Apps Script) ---------- */
   function getSyncUrl() {
-    if (typeof localStorage === "undefined") return "";
+    if (typeof localStorage === "undefined") return DEFAULT_SYNC_URL;
     try {
-      return String(localStorage.getItem(SYNC_URL_KEY) || "").trim();
+      return String(localStorage.getItem(SYNC_URL_KEY) || "").trim() || DEFAULT_SYNC_URL;
     } catch (_) {
-      return "";
+      return DEFAULT_SYNC_URL;
     }
   }
 

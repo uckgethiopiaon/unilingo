@@ -2,8 +2,9 @@
 (function () {
   'use strict';
 
-  const CACHE_NAME = 'unilingo-v11';
+  const CACHE_NAME = 'unilingo-v12';
   const SYNC_URL_KEY = 'unilingo-sync-url-v1';
+  const DEFAULT_SYNC_URL = 'https://script.google.com/macros/s/AKfycbwHUxkI-1f460gRz49TSKoUqcxQFUL9CrzM-jq5Oq5rqzmWBS2HUeG56-CJp5SSOWPDUw/exec';
 
   // Live audio list is derived dynamically from window.UniLingo.BY (1,006 MP3s) in getAudioFiles()
   const AUDIO_FILES = [];
@@ -552,7 +553,7 @@
         : (location.origin + cleanPath);
     }
     const syncUrl = getStoredSyncUrl();
-    if (syncUrl) {
+    if (syncUrl && syncUrl !== DEFAULT_SYNC_URL) {
       baseUrl += (baseUrl.includes('?') ? '&' : '?') + 'sync=' + encodeURIComponent(syncUrl);
     }
     return baseUrl;
