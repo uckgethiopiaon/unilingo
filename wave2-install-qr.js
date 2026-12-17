@@ -2,7 +2,7 @@
 (function () {
   'use strict';
 
-  const CACHE_NAME = 'unilingo-v6';
+  const CACHE_NAME = 'unilingo-v7';
 
   // Fallback list (live count is computed dynamically from window.UniLingo.BY -> 1,006 MP3s)
   const AUDIO_FILES = [

@@ -1,11 +1,12 @@
-/* UniLingo Wave 3 · NLP Memory Anchors (VAK) + 483 Hz / 40 Hz Gamma Focus Audio Engine
- * Zero external dependencies, bilingual PT + EN, auto-ducking on every Amharic audio clip.
+/* UniLingo Wave 3 · NLP Memory Anchors (VAK) + Focus.fm-Style Generative Brain Learning Music
+ * Zero external dependencies, bilingual PT + EN, 3 focus presets, auto-ducking on every Amharic audio clip.
  */
 (function () {
   "use strict";
 
   const NLP_KEY = "unilingo-nlp-v1";
   const GAMMA_KEY = "unilingo-gamma-v1";
+  const VALID_MODES = ["deep", "memory", "calm"];
 
   function loadBool(key, def) {
     try {
@@ -20,13 +21,15 @@
   function loadGammaPrefs() {
     try {
       const raw = JSON.parse(localStorage.getItem(GAMMA_KEY) || "{}");
-      let vol = typeof raw.volume === "number" ? raw.volume : 0.22;
-      if (vol === 0.08) vol = 0.22;
+      let vol = typeof raw.volume === "number" ? raw.volume : 0.35;
+      if (vol === 0.08 || vol === 0.22) vol = 0.35;
+      const mode = VALID_MODES.includes(raw.mode) ? raw.mode : "deep";
       return {
-        volume: Math.max(0.04, Math.min(0.45, vol))
+        volume: Math.max(0.05, Math.min(0.7, vol)),
+        mode
       };
     } catch (e) {
-      return { volume: 0.22 };
+      return { volume: 0.35, mode: "deep" };
     }
   }
 
@@ -81,6 +84,10 @@
 .w3-set-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
 .w3-vol-wrap{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .w3-vol-wrap input[type=range]{accent-color:var(--g);min-width:130px;max-width:220px;flex:1}
+.w3-mode-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.w3-mode-btn{flex:1 1 135px;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:38px;padding:7px 11px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font-size:12.5px;font-weight:700;cursor:pointer;transition:border-color .18s,background .18s,color .18s}
+.w3-mode-btn:hover{border-color:var(--gd)}
+.w3-mode-btn[aria-pressed=true]{background:var(--g);border-color:var(--g);color:#fff;box-shadow:0 3px 10px rgba(11,107,69,.2)}
 @media(max-width:520px){
   .w3-gamma-btn{padding:5px 8px;font-size:12px}
   .w3-gamma-btn .w3-g-sub{display:none}
@@ -89,19 +96,128 @@
     document.head.appendChild(st);
   }
 
-  /* ==================== 1. 483 Hz + 40 Hz GAMMA AUDIO ENGINE ==================== */
+  /* ==================== 1. FOCUS.FM-STYLE GENERATIVE LEARNING MUSIC ENGINE ==================== */
+  const MODE_META = {
+    deep: {
+      pt: "Foco Profundo",
+      en: "Deep Focus",
+      lfoHz: 16,
+      lfoBase: 0.91,
+      lfoDepth: 0.09,
+      noiseCut: 420,
+      noiseGain: 0.045,
+      stepMs: 400,
+      chords: [
+        [174.61, 220.0, 261.63, 329.63, 392.0],
+        [146.83, 220.0, 261.63, 329.63, 349.23],
+        [116.54, 174.61, 220.0, 261.63, 293.66],
+        [130.81, 196.0, 220.0, 293.66, 329.63]
+      ],
+      pulseSteps: [0, 2, 3, 6, 8, 10, 12, 14]
+    },
+    memory: {
+      pt: "Fluxo de Memória",
+      en: "Memory Flow",
+      lfoHz: 40,
+      lfoBase: 0.92,
+      lfoDepth: 0.08,
+      noiseCut: 500,
+      noiseGain: 0.035,
+      stepMs: 460,
+      chords: [
+        [130.81, 196.0, 246.94, 293.66, 329.63],
+        [164.81, 196.0, 246.94, 293.66, 392.0],
+        [110.0, 164.81, 196.0, 246.94, 261.63],
+        [174.61, 220.0, 261.63, 329.63, 493.88]
+      ],
+      pulseSteps: [0, 3, 6, 10, 13]
+    },
+    calm: {
+      pt: "Chuva & Piano",
+      en: "Soft Rain & Piano",
+      lfoHz: 8,
+      lfoBase: 0.94,
+      lfoDepth: 0.06,
+      noiseCut: 920,
+      noiseGain: 0.09,
+      stepMs: 520,
+      chords: [
+        [155.56, 196.0, 233.08, 293.66, 349.23],
+        [130.81, 196.0, 233.08, 293.66, 311.13],
+        [103.83, 155.56, 196.0, 246.94, 261.63],
+        [116.54, 174.61, 196.0, 261.63, 293.66]
+      ],
+      pulseSteps: [0, 4, 8, 11]
+    }
+  };
+
   let ctx = null;
-  let carrierOsc = null;
-  let subOsc = null;
-  let fifthOsc = null;
-  let lfoOsc = null;
+  let musicBus = null;
+  let padBus = null;
+  let fxSend = null;
+  let neuralModGain = null;
+  let neuralLfoDepth = null;
+  let neuralLfo = null;
+  let noiseFilter = null;
+  let noiseGain = null;
+  let noiseLfo = null;
   let volumeGain = null;
   let duckGain = null;
+
   let isRunning = false;
   let isDucked = false;
+  let stepTimer = null;
+  let suspendTimer = null;
+  let stepIndex = 0;
+  let chordIndex = 0;
   const activeDuckSources = new Set();
   let unduckTimer = null;
   let duckWatchdog = null;
+
+  function modeLabel(m, pt) {
+    const cfg = MODE_META[m] || MODE_META.deep;
+    return pt ? cfg.pt : cfg.en;
+  }
+
+  function makePinkNoiseBuffer(audioCtx) {
+    const len = audioCtx.sampleRate * 4;
+    const buf = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
+    const out = buf.getChannelData(0);
+    let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
+    for (let i = 0; i < len; i++) {
+      const white = Math.random() * 2 - 1;
+      b0 = 0.99886 * b0 + white * 0.0555179;
+      b1 = 0.99332 * b1 + white * 0.0750759;
+      b2 = 0.96900 * b2 + white * 0.1538520;
+      b3 = 0.86650 * b3 + white * 0.3104856;
+      b4 = 0.55000 * b4 + white * 0.5329522;
+      b5 = -0.7616 * b5 - white * 0.0168980;
+      out[i] = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + white * 0.5362) * 0.055;
+      b6 = white * 0.115926;
+    }
+    return buf;
+  }
+
+  function createPanner(audioCtx, pan) {
+    if (typeof audioCtx.createStereoPanner === "function") {
+      const p = audioCtx.createStereoPanner();
+      p.pan.value = pan;
+      return p;
+    }
+    return audioCtx.createGain();
+  }
+
+  function applyModeParams(cfg) {
+    if (!ctx || !neuralLfo || !neuralModGain || !neuralLfoDepth || !noiseFilter || !noiseGain) return;
+    const now = ctx.currentTime;
+    try {
+      neuralLfo.frequency.setTargetAtTime(cfg.lfoHz, now, 0.12);
+      neuralModGain.gain.setTargetAtTime(cfg.lfoBase, now, 0.12);
+      neuralLfoDepth.gain.setTargetAtTime(cfg.lfoDepth, now, 0.12);
+      noiseFilter.frequency.setTargetAtTime(cfg.noiseCut, now, 0.25);
+      noiseGain.gain.setTargetAtTime(cfg.noiseGain, now, 0.25);
+    } catch (e) {}
+  }
 
   function ensureGraph() {
     if (ctx) return true;
@@ -109,74 +225,311 @@
     if (!AC) return false;
     ctx = new AC();
 
-    // Warm low-pass filter so the 483 Hz learning pad sounds smooth & audible
-    const filter = ctx.createBiquadFilter();
-    filter.type = "lowpass";
-    filter.frequency.value = 1200;
-    filter.Q.value = 0.65;
+    const cfg = MODE_META[gammaPrefs.mode] || MODE_META.deep;
 
-    // 40 Hz Gamma AM modulation stage
-    const modGain = ctx.createGain();
-    modGain.gain.value = 0.86;
+    musicBus = ctx.createGain();
+    musicBus.gain.value = 1.0;
 
-    const lfoDepth = ctx.createGain();
-    lfoDepth.gain.value = 0.14;
+    const masterLP = ctx.createBiquadFilter();
+    masterLP.type = "lowpass";
+    masterLP.frequency.value = 3200;
+    masterLP.Q.value = 0.6;
+
+    const compressor = ctx.createDynamicsCompressor();
+    compressor.threshold.value = -18;
+    compressor.knee.value = 24;
+    compressor.ratio.value = 3;
+    compressor.attack.value = 0.015;
+    compressor.release.value = 0.25;
 
     // Auto-ducking gain (ramps to 0.0001 in 50ms when Amharic plays)
     duckGain = ctx.createGain();
     duckGain.gain.value = 1.0;
 
-    // Master user volume (default 0.22)
+    // Master user volume (default 0.35)
     volumeGain = ctx.createGain();
     volumeGain.gain.value = 0.0001;
 
-    // Main 483 Hz sine carrier
-    carrierOsc = ctx.createOscillator();
-    carrierOsc.type = "sine";
-    carrierOsc.frequency.value = 483;
-
-    // Warm sub-octave (241.5 Hz at 28% level)
-    subOsc = ctx.createOscillator();
-    subOsc.type = "sine";
-    subOsc.frequency.value = 241.5;
-    const subGain = ctx.createGain();
-    subGain.gain.value = 0.28;
-
-    // Subtle fifth harmonic (724.5 Hz at 10% level) for musical warmth on small speakers
-    fifthOsc = ctx.createOscillator();
-    fifthOsc.type = "sine";
-    fifthOsc.frequency.value = 724.5;
-    const fifthGain = ctx.createGain();
-    fifthGain.gain.value = 0.1;
-
-    // 40 Hz Gamma LFO
-    lfoOsc = ctx.createOscillator();
-    lfoOsc.type = "sine";
-    lfoOsc.frequency.value = 40;
-
-    carrierOsc.connect(filter);
-    subOsc.connect(subGain);
-    subGain.connect(filter);
-    fifthOsc.connect(fifthGain);
-    fifthGain.connect(filter);
-
-    filter.connect(modGain);
-    lfoOsc.connect(lfoDepth);
-    lfoDepth.connect(modGain.gain);
-
-    modGain.connect(duckGain);
+    musicBus.connect(masterLP);
+    masterLP.connect(compressor);
+    compressor.connect(duckGain);
     duckGain.connect(volumeGain);
     volumeGain.connect(ctx.destination);
 
-    carrierOsc.start();
-    subOsc.start();
-    fifthOsc.start();
-    lfoOsc.start();
+    // Stereo feedback ambient delay (zero external files)
+    fxSend = ctx.createGain();
+    fxSend.gain.value = 0.85;
+
+    const delayL = ctx.createDelay(1.0);
+    const delayR = ctx.createDelay(1.0);
+    delayL.delayTime.value = 0.375;
+    delayR.delayTime.value = 0.5625;
+
+    const fbFilter = ctx.createBiquadFilter();
+    fbFilter.type = "lowpass";
+    fbFilter.frequency.value = 1500;
+
+    const fbGainL = ctx.createGain();
+    const fbGainR = ctx.createGain();
+    fbGainL.gain.value = 0.32;
+    fbGainR.gain.value = 0.32;
+
+    const wetGain = ctx.createGain();
+    wetGain.gain.value = 0.3;
+
+    const panL = createPanner(ctx, -0.45);
+    const panR = createPanner(ctx, 0.45);
+
+    fxSend.connect(delayL);
+    fxSend.connect(delayR);
+    delayL.connect(fbFilter);
+    fbFilter.connect(fbGainL);
+    fbGainL.connect(delayR);
+    delayR.connect(fbGainR);
+    fbGainR.connect(delayL);
+
+    delayL.connect(panL);
+    delayR.connect(panR);
+    panL.connect(wetGain);
+    panR.connect(wetGain);
+    wetGain.connect(musicBus);
+
+    // Neural modulation bus (padBus -> neuralModGain -> musicBus)
+    padBus = ctx.createGain();
+    padBus.gain.value = 1.0;
+
+    neuralModGain = ctx.createGain();
+    neuralModGain.gain.value = cfg.lfoBase;
+
+    neuralLfoDepth = ctx.createGain();
+    neuralLfoDepth.gain.value = cfg.lfoDepth;
+
+    neuralLfo = ctx.createOscillator();
+    neuralLfo.type = "sine";
+    neuralLfo.frequency.value = cfg.lfoHz;
+    neuralLfo.connect(neuralLfoDepth);
+    neuralLfoDepth.connect(neuralModGain.gain);
+    neuralLfo.start();
+
+    padBus.connect(neuralModGain);
+    neuralModGain.connect(musicBus);
+
+    // Layer C: Filtered pink-noise ambient air / soft rain
+    const noiseSrc = ctx.createBufferSource();
+    noiseSrc.buffer = makePinkNoiseBuffer(ctx);
+    noiseSrc.loop = true;
+
+    noiseFilter = ctx.createBiquadFilter();
+    noiseFilter.type = "lowpass";
+    noiseFilter.frequency.value = cfg.noiseCut;
+    noiseFilter.Q.value = 0.5;
+
+    noiseLfo = ctx.createOscillator();
+    noiseLfo.type = "sine";
+    noiseLfo.frequency.value = 0.08;
+    const noiseLfoGain = ctx.createGain();
+    noiseLfoGain.gain.value = 90;
+    noiseLfo.connect(noiseLfoGain);
+    noiseLfoGain.connect(noiseFilter.frequency);
+    noiseLfo.start();
+
+    noiseGain = ctx.createGain();
+    noiseGain.gain.value = cfg.noiseGain;
+
+    noiseSrc.connect(noiseFilter);
+    noiseFilter.connect(noiseGain);
+    noiseGain.connect(musicBus);
+    noiseSrc.start();
+
     return true;
+  }
+
+  function playPadChord(notes, durSec) {
+    if (!ctx || !padBus || !isRunning) return;
+    const now = ctx.currentTime;
+    const chordFilter = ctx.createBiquadFilter();
+    chordFilter.type = "lowpass";
+    chordFilter.Q.value = 0.7;
+    chordFilter.frequency.setValueAtTime(380, now);
+    chordFilter.frequency.linearRampToValueAtTime(850, now + durSec * 0.45);
+    chordFilter.frequency.linearRampToValueAtTime(400, now + durSec);
+
+    const chordGain = ctx.createGain();
+    const peak = 0.14 / Math.max(1, Math.sqrt(notes.length));
+    chordGain.gain.setValueAtTime(0.0001, now);
+    chordGain.gain.linearRampToValueAtTime(peak, now + Math.min(2.2, durSec * 0.32));
+    chordGain.gain.setValueAtTime(peak, now + Math.max(2.2, durSec * 0.62));
+    chordGain.gain.linearRampToValueAtTime(0.0001, now + durSec + 2.4);
+
+    chordFilter.connect(chordGain);
+    chordGain.connect(padBus);
+    if (fxSend) chordGain.connect(fxSend);
+
+    const stopAt = now + durSec + 2.55;
+    notes.forEach((freq, idx) => {
+      const oscA = ctx.createOscillator();
+      oscA.type = "sine";
+      oscA.frequency.value = freq;
+      oscA.detune.value = idx % 2 === 0 ? -4 : 4;
+
+      const oscB = ctx.createOscillator();
+      oscB.type = "triangle";
+      oscB.frequency.value = freq;
+      oscB.detune.value = idx % 2 === 0 ? 3 : -3;
+
+      const mixB = ctx.createGain();
+      mixB.gain.value = 0.22;
+
+      oscA.connect(chordFilter);
+      oscB.connect(mixB);
+      mixB.connect(chordFilter);
+
+      oscA.onended = () => {
+        try { oscA.disconnect(); } catch (e) {}
+      };
+      oscB.onended = () => {
+        try {
+          oscB.disconnect();
+          mixB.disconnect();
+          if (idx === notes.length - 1) {
+            chordFilter.disconnect();
+            chordGain.disconnect();
+          }
+        } catch (e) {}
+      };
+
+      oscA.start(now);
+      oscB.start(now);
+      oscA.stop(stopAt);
+      oscB.stop(stopAt);
+    });
+  }
+
+  function playSubRoot(freq, durSec) {
+    if (!ctx || !musicBus || !isRunning) return;
+    const now = ctx.currentTime;
+    const osc = ctx.createOscillator();
+    osc.type = "sine";
+    osc.frequency.value = Math.max(55, freq * 0.5);
+
+    const g = ctx.createGain();
+    g.gain.setValueAtTime(0.0001, now);
+    g.gain.linearRampToValueAtTime(0.14, now + 0.08);
+    g.gain.exponentialRampToValueAtTime(0.0001, now + durSec);
+
+    osc.connect(g);
+    g.connect(musicBus);
+    osc.onended = () => {
+      try {
+        osc.disconnect();
+        g.disconnect();
+      } catch (e) {}
+    };
+    osc.start(now);
+    osc.stop(now + durSec + 0.05);
+  }
+
+  function playPluckNote(freq, mode, step) {
+    if (!ctx || !musicBus || !isRunning) return;
+    const now = ctx.currentTime;
+    const osc1 = ctx.createOscillator();
+    const osc2 = ctx.createOscillator();
+    const osc2Gain = ctx.createGain();
+    const filter = ctx.createBiquadFilter();
+    const env = ctx.createGain();
+    const pan = createPanner(ctx, step % 2 === 0 ? -0.28 : 0.28);
+
+    const isMemory = mode === "memory";
+    const isCalm = mode === "calm";
+    const attack = isCalm ? 0.032 : 0.018;
+    const decay = isMemory ? 1.85 : isCalm ? 2.1 : 1.35;
+    const vel = step % 4 === 0 ? 0.14 : 0.09;
+
+    osc1.type = isCalm ? "triangle" : "sine";
+    osc1.frequency.value = isMemory ? freq * 2 : freq;
+
+    osc2.type = "sine";
+    osc2.frequency.value = (isMemory ? freq * 2 : freq) * 2;
+    osc2Gain.gain.value = isMemory ? 0.18 : 0.12;
+
+    filter.type = "lowpass";
+    filter.frequency.value = isMemory ? 1600 : isCalm ? 1200 : 1400;
+    filter.Q.value = 0.6;
+
+    env.gain.setValueAtTime(0.0001, now);
+    env.gain.linearRampToValueAtTime(vel, now + attack);
+    env.gain.exponentialRampToValueAtTime(0.0001, now + decay);
+
+    osc1.connect(filter);
+    osc2.connect(osc2Gain);
+    osc2Gain.connect(filter);
+    filter.connect(env);
+    env.connect(pan);
+    pan.connect(musicBus);
+    if (fxSend) pan.connect(fxSend);
+
+    const stopAt = now + decay + 0.08;
+    osc1.onended = () => {
+      try { osc1.disconnect(); } catch (e) {}
+    };
+    osc2.onended = () => {
+      try {
+        osc2.disconnect();
+        osc2Gain.disconnect();
+        filter.disconnect();
+        env.disconnect();
+        pan.disconnect();
+      } catch (e) {}
+    };
+
+    osc1.start(now);
+    osc2.start(now);
+    osc1.stop(stopAt);
+    osc2.stop(stopAt);
+  }
+
+  function runMusicTick() {
+    if (!isRunning || !ctx) return;
+    const mode = gammaPrefs.mode;
+    const cfg = MODE_META[mode] || MODE_META.deep;
+    const chord = cfg.chords[chordIndex % cfg.chords.length];
+    const barStep = stepIndex % 16;
+
+    if (barStep === 0) {
+      playPadChord(chord, (cfg.stepMs * 16) / 1000);
+      playSubRoot(chord[0], (cfg.stepMs * 7.5) / 1000);
+    } else if (mode === "deep" && barStep === 8) {
+      playSubRoot(chord[0], (cfg.stepMs * 7.5) / 1000);
+    }
+
+    if (cfg.pulseSteps.includes(barStep)) {
+      const noteIdx = (barStep + chordIndex) % chord.length;
+      playPluckNote(chord[noteIdx], mode, barStep);
+    }
+
+    stepIndex++;
+    if (stepIndex % 16 === 0) {
+      chordIndex = (chordIndex + 1) % cfg.chords.length;
+    }
+  }
+
+  function clearScheduler() {
+    if (stepTimer) {
+      clearInterval(stepTimer);
+      stepTimer = null;
+    }
+  }
+
+  function startScheduler() {
+    clearScheduler();
+    const cfg = MODE_META[gammaPrefs.mode] || MODE_META.deep;
+    runMusicTick();
+    stepTimer = setInterval(runMusicTick, cfg.stepMs);
   }
 
   function updateGammaUI() {
     const pt = getLang() === "pt";
+    const mName = modeLabel(gammaPrefs.mode, pt);
     const btn = document.getElementById("w3-gamma-hdr");
     if (btn) {
       btn.setAttribute("aria-pressed", String(isRunning));
@@ -186,11 +539,11 @@
       btn.setAttribute("aria-label", pt ? "Música de Estudo" : "Learning Music");
       btn.title = isRunning
         ? pt
-          ? "Música de Estudo LIGADA (483 Hz + 40 Hz Gamma — abaixa automaticamente no amárico)"
-          : "Learning Music ON (483 Hz + 40 Hz Gamma — auto-ducks for Amharic)"
+          ? `Música de Estudo LIGADA · ${mName} (abaixa automaticamente no amárico)`
+          : `Learning Music ON · ${mName} (auto-ducks for Amharic)`
         : pt
-        ? "Ligar Música de Estudo (483 Hz + 40 Hz Gamma)"
-        : "Enable Learning Music (483 Hz + 40 Hz Gamma)";
+        ? `Ligar Música de Estudo (${mName})`
+        : `Enable Learning Music (${mName})`;
     }
     const setBtn = document.getElementById("w3-gamma-set-btn");
     if (setBtn) {
@@ -203,19 +556,22 @@
         ? "🔇 Música de Estudo: DESLIGADA"
         : "🔇 Learning Music: OFF";
     }
+    document.querySelectorAll("[data-gmode]").forEach((b) => {
+      b.setAttribute("aria-pressed", String(b.dataset.gmode === gammaPrefs.mode));
+    });
     const statusEl = document.getElementById("w3-gamma-status");
     if (statusEl) {
       statusEl.textContent = !isRunning
         ? pt
-          ? "Desligada (só toca quando você ligar; inclui harmônico de foco 483 Hz + 40 Hz Gamma)"
-          : "Off (stays silent until toggled on; includes 483 Hz + 40 Hz Gamma focus harmonic)"
+          ? `Desligada · Modo selecionado: ${mName}`
+          : `Off · Selected preset: ${mName}`
         : isDucked
         ? pt
           ? "Abaixada suavemente para voz em amárico…"
           : "Smoothly ducked for Amharic pronunciation…"
         : pt
-        ? "Ativa · Música ambiente 483 Hz + 40 Hz Gamma"
-        : "Active · 483 Hz + 40 Hz Gamma ambient pad";
+        ? `Ativa · ${mName} (estilo Focus.fm)`
+        : `Active · ${mName} (Focus.fm style)`;
     }
   }
 
@@ -224,7 +580,7 @@
     const now = ctx.currentTime;
     volumeGain.gain.cancelScheduledValues(now);
     volumeGain.gain.setValueAtTime(Math.max(0.0001, volumeGain.gain.value), now);
-    volumeGain.gain.linearRampToValueAtTime(gammaPrefs.volume, now + 0.25);
+    volumeGain.gain.linearRampToValueAtTime(gammaPrefs.volume, now + 0.35);
 
     const shouldDuck = activeDuckSources.size > 0;
     isDucked = shouldDuck;
@@ -234,16 +590,26 @@
   }
 
   function startGamma() {
+    if (suspendTimer) {
+      clearTimeout(suspendTimer);
+      suspendTimer = null;
+    }
     if (!ensureGraph()) return false;
     isRunning = true;
+    applyModeParams(MODE_META[gammaPrefs.mode] || MODE_META.deep);
+    stepIndex = 0;
     if (ctx.state === "suspended") {
       try {
         ctx.resume().then(() => {
-          if (isRunning) applyStartRamps();
+          if (isRunning) {
+            applyStartRamps();
+            startScheduler();
+          }
         }).catch(() => {});
       } catch (e) {}
     } else {
       applyStartRamps();
+      startScheduler();
     }
     updateGammaUI();
     return true;
@@ -251,14 +617,36 @@
 
   function stopGamma() {
     isRunning = false;
+    clearScheduler();
     if (ctx && volumeGain) {
       const now = ctx.currentTime;
       volumeGain.gain.cancelScheduledValues(now);
       volumeGain.gain.setValueAtTime(Math.max(0.0001, volumeGain.gain.value), now);
-      volumeGain.gain.linearRampToValueAtTime(0.0001, now + 0.12);
+      volumeGain.gain.linearRampToValueAtTime(0.0001, now + 0.18);
+      if (suspendTimer) clearTimeout(suspendTimer);
+      suspendTimer = setTimeout(() => {
+        suspendTimer = null;
+        if (!isRunning && ctx && ctx.state === "running") {
+          try { ctx.suspend().catch(() => {}); } catch (e) {}
+        }
+      }, 220);
     }
     updateGammaUI();
     return false;
+  }
+
+  function setMode(mode) {
+    const next = VALID_MODES.includes(mode) ? mode : "deep";
+    gammaPrefs.mode = next;
+    saveGammaPrefs(gammaPrefs);
+    applyModeParams(MODE_META[next]);
+    if (isRunning) {
+      stepIndex = 0;
+      chordIndex = 0;
+      startScheduler();
+    }
+    updateGammaUI();
+    return next;
   }
 
   function toggleGamma() {
@@ -271,18 +659,19 @@
       return false;
     }
     const ok = startGamma();
+    const mName = modeLabel(gammaPrefs.mode, pt);
     if (ok && window.UniLingo && window.UniLingo.toast) {
       window.UniLingo.toast(
         pt
-          ? "Música de estudo ligada (abaixa automaticamente ao ouvir amárico)."
-          : "Learning Music on (auto-ducks during Amharic audio)."
+          ? `Música de estudo ligada · ${mName} (abaixa ao ouvir amárico).`
+          : `Learning Music on · ${mName} (auto-ducks for Amharic).`
       );
     }
     return ok;
   }
 
   function setVolume(v) {
-    const num = Math.max(0.04, Math.min(0.45, Number(v) || 0.22));
+    const num = Math.max(0.05, Math.min(0.7, Number(v) || 0.35));
     gammaPrefs.volume = num;
     saveGammaPrefs(gammaPrefs);
     if (isRunning && ctx && volumeGain) {
@@ -345,8 +734,13 @@
 
   window.UniLingoGamma = {
     toggle: toggleGamma,
+    start: startGamma,
+    stop: stopGamma,
     setVolume,
     getVolume: () => gammaPrefs.volume,
+    setMode,
+    getMode: () => gammaPrefs.mode,
+    modes: VALID_MODES.slice(),
     isPlaying: () => isRunning,
     duck,
     unduck
@@ -447,8 +841,8 @@
     btn.type = "button";
     btn.className = "w3-gamma-btn";
     btn.setAttribute("aria-pressed", String(isRunning));
-    btn.setAttribute("aria-label", "483 Hz + 40 Hz Gamma Focus Audio");
     const pt = getLang() === "pt";
+    btn.setAttribute("aria-label", pt ? "Música de Estudo" : "Learning Music");
     btn.innerHTML = `<span class="w3-gamma-dot"></span><span>♪</span><span class="w3-g-lbl">${pt ? "Música" : "Learning Music"}</span>`;
     btn.onclick = () => toggleGamma();
     const seg = bar.querySelector(".seg");
@@ -607,15 +1001,20 @@
 <hr style="border:0;border-top:1px solid var(--line);margin:0">
 <div class="w3-set-row">
   <div>
-    <b>🎵 ${pt ? "Música de Estudo (483 Hz + 40 Hz Gamma)" : "Learning Music (483 Hz + 40 Hz Gamma)"}</b>
+    <b>🎵 ${pt ? "Música de Estudo (estilo Focus.fm)" : "Learning Music (Focus.fm Style)"}</b>
     <div class="small mut" id="w3-gamma-status"></div>
   </div>
   <button class="ib ${isRunning ? "p" : ""}" type="button" id="w3-gamma-set-btn" aria-pressed="${isRunning}"></button>
 </div>
+<div class="w3-mode-row" role="group" aria-label="${pt ? "Estilo da música" : "Music preset"}">
+  <button class="w3-mode-btn" type="button" data-gmode="deep" aria-pressed="${gammaPrefs.mode === "deep"}">${pt ? "Foco Profundo" : "Deep Focus"}</button>
+  <button class="w3-mode-btn" type="button" data-gmode="memory" aria-pressed="${gammaPrefs.mode === "memory"}">${pt ? "Fluxo de Memória" : "Memory Flow"}</button>
+  <button class="w3-mode-btn" type="button" data-gmode="calm" aria-pressed="${gammaPrefs.mode === "calm"}">${pt ? "Chuva & Piano" : "Soft Rain & Piano"}</button>
+</div>
 <div class="w3-vol-wrap">
   <label for="w3-gamma-vol" class="small"><b>${pt ? "Volume ambiente:" : "Ambient volume:"}</b></label>
-  <input id="w3-gamma-vol" type="range" min="0.04" max="0.45" step="0.01" value="${gammaPrefs.volume}">
-  <span class="small mut" id="w3-gamma-vol-lbl">${Math.round((gammaPrefs.volume / 0.45) * 100)}%</span>
+  <input id="w3-gamma-vol" type="range" min="0.05" max="0.7" step="0.01" value="${gammaPrefs.volume}">
+  <span class="small mut" id="w3-gamma-vol-lbl">${Math.round((gammaPrefs.volume / 0.7) * 100)}%</span>
 </div>`;
 
     hostBox.parentNode.insertBefore(box, hostBox.nextSibling);
@@ -631,12 +1030,19 @@
     const gBtn = box.querySelector("#w3-gamma-set-btn");
     gBtn.onclick = () => toggleGamma();
 
+    box.querySelectorAll("[data-gmode]").forEach((mb) => {
+      mb.onclick = () => {
+        setMode(mb.dataset.gmode);
+        if (!isRunning) startGamma();
+      };
+    });
+
     const volEl = box.querySelector("#w3-gamma-vol");
     const volLbl = box.querySelector("#w3-gamma-vol-lbl");
     volEl.oninput = () => {
       const v = parseFloat(volEl.value);
       setVolume(v);
-      volLbl.textContent = Math.round((v / 0.45) * 100) + "%";
+      volLbl.textContent = Math.round((v / 0.7) * 100) + "%";
     };
 
     updateGammaUI();

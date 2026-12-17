@@ -294,7 +294,7 @@ footer{max-width:1240px;margin:auto;padding:24px max(14px,3.5vw);color:var(--mut
   <button class="ib" id="thm" type="button" aria-label="Tema / Theme" title="Claro / Escuro" style="min-height:38px;min-width:38px;padding:6px">☀</button>
  </div>
  <nav id="nav">
-  <a href="#inicio" data-k="nPath">Trilha</a>
+  <a href="#inicio" data-k="nPath">Mapa</a>
   <a href="#ferramentas" data-k="nTools">Ferramentas</a>
   <a href="#vocab500" data-k="nVocab500">500 Palavras</a>
   <a href="#equipe" data-k="nTeam">Equipe</a>
@@ -315,7 +315,7 @@ const WAVE2_DATA={"version":"2.0","meta":{"title_pt":"UniLingo Onda 2 · Púlpit
 
 const T={
 pt:{
- nHome:"Início",nPath:"Trilha",nTools:"Ferramentas",nCourse33:"Curso 33",nVocab500:"500 Palavras",nL1:"1 · Fidel",nL2:"31 · Ditados",nL3:"32 · História",nL4:"33 · Atualidade",nBiblia:"Bíblia",n8020:"80/20",nTrade:"Tradecraft",nDraw:"Desenhar",nMnem:"Mnemônicos",nCommute:"Áudio Livre",nCloze:"Lacunas",nStories:"Histórias",nQuem:"Quem é?",nTeam:"Equipe",nLesson:"Aula",nPractice:"Praticar",nReview:"Revisar",
+ nHome:"Início",nPath:"Mapa",nTools:"Ferramentas",nCourse33:"Curso 33",nVocab500:"500 Palavras",nL1:"1 · Fidel",nL2:"31 · Ditados",nL3:"32 · História",nL4:"33 · Atualidade",nBiblia:"Bíblia",n8020:"80/20",nTrade:"Tradecraft",nDraw:"Desenhar",nMnem:"Mnemônicos",nCommute:"Áudio Livre",nCloze:"Lacunas",nStories:"Histórias",nQuem:"Quem é?",nTeam:"Equipe",nLesson:"Aula",nPractice:"Praticar",nReview:"Revisar",
  installBtn:"Instalar",installPhone:"Instalar no Celular / PC (QR)",cacheAudio:"Baixar áudios offline",
  hi:"Olá, Samuel",anbessaSay:"Anbessa diz: ሰላም! Toque para ouvir",
  heroT:"Amárico do zero ao púlpito — trilha guiada de 33 lições",
@@ -372,7 +372,7 @@ pt:{
  footer:"UniLingo · curso completo de amárico com Anbessa. 33 lições, cofre 503 palavras, PNL + Música de Estudo, PWA offline e 1.006 áudios neurais."
 },
 en:{
- nHome:"Home",nPath:"Path",nTools:"Tools",nCourse33:"33 Lessons",nVocab500:"500 Words",nL1:"1 · Fidel",nL2:"31 · Sayings",nL3:"32 · History",nL4:"33 · Today",nBiblia:"Pulpit",n8020:"80/20",nTrade:"Tradecraft",nDraw:"Draw",nMnem:"Mnemonics",nCommute:"Commute",nCloze:"Cloze",nStories:"Stories",nQuem:"Who Is It?",nTeam:"Team",nLesson:"Lesson",nPractice:"Practice",nReview:"Review",
+ nHome:"Home",nPath:"Map",nTools:"Tools",nCourse33:"33 Lessons",nVocab500:"500 Words",nL1:"1 · Fidel",nL2:"31 · Sayings",nL3:"32 · History",nL4:"33 · Today",nBiblia:"Pulpit",n8020:"80/20",nTrade:"Tradecraft",nDraw:"Draw",nMnem:"Mnemonics",nCommute:"Commute",nCloze:"Cloze",nStories:"Stories",nQuem:"Who Is It?",nTeam:"Team",nLesson:"Lesson",nPractice:"Practice",nReview:"Review",
  installBtn:"Install",installPhone:"Install on Phone / PC (QR)",cacheAudio:"Cache offline audios",
  hi:"Hello, Samuel",anbessaSay:"Anbessa says: ሰላም! Tap to hear",
  heroT:"Amharic from zero to the pulpit — guided 33-lesson path",
@@ -695,6 +695,7 @@ function wheel(){const f=DATA.letters.slice(0,7),labels=["ä","u","i","a","e","�
  return `<svg class="wheel" viewBox="0 0 420 420" role="img" aria-label="ለ ሉ ሊ ላ ሌ ል ሎ"><circle cx="${cx}" cy="${cy}" r="196" fill="rgba(255,255,255,.08)"/><circle cx="${cx}" cy="${cy}" r="92" fill="#f2b705"/><text x="${cx}" y="${cy+30}" text-anchor="middle" font-size="96" fill="#1d1600">ለ</text>${f.map((x,i)=>{const a=-Math.PI/2+i*2*Math.PI/7,r=150,X=cx+r*Math.cos(a),Y=cy+r*Math.sin(a);return `<g data-a="play" data-id="${x.id}" style="cursor:pointer"><circle cx="${X}" cy="${Y}" r="44" fill="#fff"/><text x="${X}" y="${Y+14}" text-anchor="middle" font-size="44" fill="#0b6b45">${x.am}</text><text x="${X}" y="${Y+36}" text-anchor="middle" font-size="14" fill="#d7263d" style="font-family:Lexend">${i+1} · ${labels[i]}</text></g>`}).join("")}</svg>`}
 
 function home(){
+ if(window.UniLingoMap&&typeof window.UniLingoMap.renderHome==="function")return window.UniLingoMap.renderHome();
  const pt=S.lang==="pt";
  const doneCount=(window.UniLingo&&window.UniLingo.countCompleted33)?window.UniLingo.countCompleted33():Object.keys(S.done).length;
  const pct=Math.round(doneCount/33*100);
@@ -757,6 +758,7 @@ function home(){
  ${pathHtml}`;
 }
 function homeInit(root){
+ if(window.UniLingoMap&&typeof window.UniLingoMap.initHome==="function")return window.UniLingoMap.initHome(root);
  const pt=S.lang==="pt";
  const b=(root||document).querySelector("#home-unlock-toggle");
  if(b)b.onclick=()=>{S.unlockAll=!S.unlockAll;save();toast(S.unlockAll?t("unlockAllOn"):t("unlockAllOff"));route()};
@@ -835,7 +837,7 @@ function secInit(i,root){
  if(i===7)root.querySelectorAll("[data-pr]").forEach(b=>b.onclick=()=>{const id=b.dataset.id;if(b.dataset.pr==="1"){hit(id);gain(1)}else miss(id);b.parentNode.querySelectorAll("[data-pr]").forEach(z=>z.classList.toggle("on",z===b))});
  if(i===8){matchGame(root.querySelector("#mg"),sh(POOL),()=>gain(3));builder(root.querySelector("#b1"),"ስሜ ሳሙኤል ነው",BY.g14[S.lang],"g14");builder(root.querySelector("#b2"),"ደህና ነኝ፣ እግዚአብሔር ይመስገን።",S.lang==="pt"?"Estou bem, graças a Deus.":"I’m fine, thank God.","g08")}
  if(i===9){const el=root.querySelector("#tq");const qs=[{id:"l4",p:S.lang==="pt"?"Qual é a 4ª forma (som “a”) de ለ?":"Which is the 4th form (“a” sound) of ለ?",o:sh(["ላ","ሊ","ሎ","ሌ"]).map(a=>({h:`<span class="am">${a}</span>`,ok:a==="ላ"}))},{id:"g04",p:S.lang==="pt"?"Você quer perguntar “Como vai?” a uma <b>mulher</b>:":"You want to ask a <b>woman</b> “How are you?”:",o:sh(["g04","g03","g05","g06"]).map(a=>({h:`<span class="am">${BY[a].am}</span>`,ok:a==="g04"}))},mk(BY.g09,"am2mn"),mk(BY.g07,"au2mn"),mk(BY.g14,"mn2am"),mk(BY.g08,"au2am"),{id:"g05",p:S.lang==="pt"?"Um senhor idoso chega ao culto. Qual pergunta é a mais respeitosa?":"An elderly man arrives at church. Which question is the most polite?",o:sh(["g05","g03","g06"]).map(a=>({h:`<span class="am">${BY[a].am}</span>`,ok:a==="g05"}))},mk(BY.g02,"am2mn")];
-  quiz(el,qs,(s,n)=>{const ok=s>=6;if(ok){const prev=S.done[1];S.done[1]={date:today(),score:Math.max(s,prev?prev.score:0)};gain(20)}save();el.innerHTML=`${coach(`<b>${t("score")} ${s}/${n}</b> — ${ok?t("pass"):t("fail")}`,"g08")}<div class="lnav"><button class="btn ${ok?"o":""}" type="button" id="tagain">${t("again")}</button>${ok?`<a class="btn y" href="#nivel-2">${t("nL2")} →</a>`:""}</div>`;el.querySelector("#tagain").onclick=()=>secInit(9,root)})}
+  quiz(el,qs,(s,n)=>{const ok=s>=6;if(ok){const prev=S.done[1];S.done[1]={date:today(),score:Math.max(s,prev?prev.score:0)};gain(20)}save();el.innerHTML=`${coach(`<b>${t("score")} ${s}/${n}</b> — ${ok?t("pass"):t("fail")}`,"g08")}<div class="lnav"><button class="btn ${ok?"o":""}" type="button" id="tagain">${t("again")}</button>${ok?`<a class="btn y" href="#licao-2">${S.lang==="pt"?"Próximo destino: Lição 2":"Next stop: Lesson 2"} →</a>`:""}</div>`;el.querySelector("#tagain").onclick=()=>secInit(9,root)})}
  if(i===10)L2(TX.chal).forEach((c,k)=>{const b=root.querySelector("#ch"+k);b.onchange=()=>{S.daily[today()+"-"+k]=b.checked;if(b.checked)gain(5);save()}})}
 function lesson(){const i=Math.min(Math.max(S.sec||0,0),11);const seen=S.seen[1]||[];const pct=Math.round(seen.length/12*100);
  return `<div class="steps" aria-label="${t("step")}">${SEC[S.lang].map((s,k)=>`<button type="button" class="${k===i?"cur":seen.includes(k)?"seen":""}" data-go="${k}" aria-label="${k+1}. ${s}" title="${s}">${k+1}</button>`).join("")}</div><div class="prog"><i style="width:${Math.max(pct,2)}%"></i></div>
@@ -1138,6 +1140,7 @@ if("serviceWorker" in navigator&&(location.protocol==="http:"||location.protocol
 <script src="wave4-course33.js"></script>
 <script src="wave4-who-is-this.js"></script>
 <script src="wave5-vocab500.js"></script>
+<script src="wave5-ethiopia-map.js"></script>
 <script>if(window.UniLingo&&window.UniLingo.route)window.UniLingo.route();</script>
 </body>
 </html>
