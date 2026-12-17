@@ -1,10 +1,10 @@
-/* UniLingo Wave 2 — Mobile & Desktop Distribution (Inline Offline QR SVG Generator + Install Modal + 338 Audio Offline Cacher) */
+/* UniLingo Wave 2 — Mobile & Desktop Distribution (Inline Offline QR SVG Generator + Install Modal + 1,006 Audio Offline Cacher) */
 (function () {
   'use strict';
 
-  const CACHE_NAME = 'unilingo-v2';
+  const CACHE_NAME = 'unilingo-v6';
 
-  // Exact manifest of all 338 neural Amharic MP3s in ./audio/
+  // Fallback list (live count is computed dynamically from window.UniLingo.BY -> 1,006 MP3s)
   const AUDIO_FILES = [
     "c01.mp3","c01_ice.mp3","c01_ice_s.mp3","c01_s.mp3","c02.mp3","c02_ice.mp3","c02_ice_s.mp3","c02_s.mp3",
     "c03.mp3","c03_ice.mp3","c03_ice_s.mp3","c03_s.mp3","c04.mp3","c04_ice.mp3","c04_ice_s.mp3","c04_s.mp3",
@@ -473,7 +473,7 @@
   }
 
   /* =========================================================================
-   * 2. PWA Install Prompt Capture & Offline 338-Audio Cacher
+   * 2. PWA Install Prompt Capture & Offline 1,006-Audio Cacher
    * ========================================================================= */
   let deferredPrompt = null;
   let isInstalled = false;
@@ -624,7 +624,7 @@
       pwaBtn: 'Instalar App Agora (PWA)',
       pwaReady: 'Pronto para instalar com 1 clique neste navegador.',
       pwaInstalled: 'App já instalado em modo standalone!',
-      pwaFallback: 'No iPhone use Safari → Compartilhar. No Chrome/Edge clique no ícone de instalar na barra de endereço.',
+      pwaFallback: 'No iPhone (Chrome ou Safari): toque em Compartilhar (ícone ↑ no topo no Chrome ou embaixo no Safari) → Adicionar à Tela de Início. No Android/Windows Chrome: clique em Instalar.',
       tabsLabel: 'Como instalar em cada aparelho',
       audioTitle: 'Pacote Offline ({N} Áudios Neurais)',
       audioDesc: 'Salve todos os {N} áudios em amárico no aparelho para estudar sem internet.',
@@ -634,11 +634,11 @@
       close: 'Fechar',
       platforms: {
         iphone: {
-          label: 'iPhone (Safari)',
+          label: 'iPhone (Chrome / Safari)',
           steps: [
-            'Abra este link no <b>Safari</b> do seu iPhone.',
-            'Toque no botão <b>Compartilhar</b> (ícone ↑ na barra inferior).',
-            'Role e toque em <b>Adicionar à Tela de Início</b>.'
+            'Abra este link no <b>Chrome</b> (ou Safari) do seu iPhone.',
+            'No <b>Chrome</b>, toque no ícone <b>Compartilhar</b> (quadrado com ↑ no canto superior direito da barra de endereço; no Safari fica embaixo).',
+            'Role e toque em <b>Adicionar à Tela de Início</b> — vira ícone de app na hora (regra padrão do iOS para Chrome/Safari).'
           ]
         },
         android: {
@@ -660,8 +660,8 @@
         mac: {
           label: 'Mac (UniLingo.app)',
           steps: [
-            'App nativo standalone: rode <code>./mac/build.sh</code> para gerar <b>mac/build/UniLingo.app</b> (já inclui HTML, mascote e 338 MP3s).',
-            'Ou no <b>Safari / Chrome</b> do Mac: clique em <b>Arquivo → Adicionar ao Dock</b>.'
+            'App nativo standalone: rode <code>./mac/build.sh</code> para gerar <b>mac/build/UniLingo.app</b> (já inclui HTML, mascote e {N} MP3s).',
+            'Ou no <b>Chrome / Safari</b> do Mac: clique no ícone Instalar na barra ou <b>Arquivo → Adicionar ao Dock</b>.'
           ]
         }
       }
@@ -677,7 +677,7 @@
       pwaBtn: 'Install App Now (PWA)',
       pwaReady: 'One-click browser install is ready on this device.',
       pwaInstalled: 'Already running as an installed standalone app!',
-      pwaFallback: 'On iPhone use Safari → Share. On Chrome/Edge click the install icon in the address bar.',
+      pwaFallback: 'On iPhone (Chrome or Safari): tap Share (↑ icon top-right in Chrome, bottom in Safari) → Add to Home Screen. On Android/Windows Chrome: click Install.',
       tabsLabel: 'Quick install guide by platform',
       audioTitle: 'Offline Audio Pack ({N} Neural MP3s)',
       audioDesc: 'Cache all {N} Amharic audio files on your device for 100% offline study.',
@@ -687,11 +687,11 @@
       close: 'Close',
       platforms: {
         iphone: {
-          label: 'iPhone (Safari)',
+          label: 'iPhone (Chrome / Safari)',
           steps: [
-            'Open this URL in <b>Safari</b> on your iPhone.',
-            'Tap the <b>Share</b> button (↑ icon at the bottom).',
-            'Scroll down and tap <b>Add to Home Screen</b>.'
+            'Open this URL in <b>Chrome</b> (or Safari) on your iPhone.',
+            'In <b>Chrome</b>, tap the <b>Share</b> icon (box with ↑ at top-right of the address bar; bottom bar in Safari).',
+            'Scroll down and tap <b>Add to Home Screen</b> — saves as a full-screen Home Screen app (iOS uses Share → Add to Home Screen for both Chrome and Safari).'
           ]
         },
         android: {
@@ -713,8 +713,8 @@
         mac: {
           label: 'Mac (UniLingo.app)',
           steps: [
-            'Standalone native bundle: run <code>./mac/build.sh</code> to build <b>mac/build/UniLingo.app</b> (embeds HTML, mascot & all 338 MP3s).',
-            'Or in <b>Safari / Chrome</b> on Mac: choose <b>File → Add to Dock</b>.'
+            'Standalone native bundle: run <code>./mac/build.sh</code> to build <b>mac/build/UniLingo.app</b> (embeds HTML, mascot & all {N} MP3s).',
+            'Or in <b>Chrome / Safari</b> on Mac: click the address-bar Install icon or <b>File → Add to Dock</b>.'
           ]
         }
       }
@@ -872,7 +872,7 @@
       wrap.querySelectorAll('[data-plat]').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.plat === k)));
       const panel = document.getElementById('ul-inst-plat-panel');
       if (panel) {
-        panel.innerHTML = `<ol>${c.platforms[k].steps.map((s) => `<li>${s}</li>`).join('')}</ol>`;
+        panel.innerHTML = `<ol>${c.platforms[k].steps.map((s) => `<li>${s.replace('{N}', audioCountFmt)}</li>`).join('')}</ol>`;
       }
     };
     renderPlat(activePlatform);

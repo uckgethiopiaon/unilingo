@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="mascot-anbessa.jpg" type="image/jpeg">
 <link rel="apple-touch-icon" href="icon-192.png">
-<meta name="claude:search" content="UniLingo is a bite-size Amharic course app for Portuguese and English speakers with Anbessa Cub mascot. Includes Fidel & greetings, Ethiopian sayings, historical icons, modern celebrities, Pulpit & Bible principles, 80/20 Pareto map & root families, CIA/Mossad/Ulpan fluency tradecraft, interactive Ling-style Fidel tracing canvas, Team League & Quests, and 338 neural Amharic audio clips.">
+<meta name="claude:search" content="UniLingo is a bite-size Amharic course app for Portuguese and English speakers with Anbessa Cub mascot. Includes 33 sequential lessons, 503 vocabulary items, 1,006 neural Amharic audio clips, Pulpit & Bible principles, 80/20 map & root families, CIA/Mossad/Ulpan tradecraft, Ling-style Fidel tracing, Team League & Quests.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;700;800&family=Noto+Sans+Ethiopic:wght@400;700&display=swap" rel="stylesheet">
@@ -244,6 +244,37 @@ footer{max-width:1240px;margin:auto;padding:24px max(14px,3.5vw);color:var(--mut
  .chip{padding:5px 8px;font-size:12.5px}
  .logo{font-size:19px}
 }
+/* Ling-Style Winding Sequential Path Map */
+.path-hdr{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:22px 0 10px}
+.path-hdr h2{margin:0}
+.path-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.path-wrap{display:flex;flex-direction:column;gap:20px;max-width:700px;margin:10px auto 26px}
+.path-unit{background:var(--card);border:2px solid var(--line);border-radius:24px;padding:18px 14px 22px;position:relative;overflow:hidden}
+.path-unit-banner{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px;border-radius:16px;background:linear-gradient(135deg,#085738,var(--g));color:#fff;margin-bottom:18px;border-bottom:3px solid var(--gold)}
+.path-unit-banner h3{margin:0;font-size:17px;line-height:1.2}
+.path-unit-cnt{font-size:12px;font-weight:800;padding:4px 10px;border-radius:99px;background:rgba(255,255,255,.18);white-space:nowrap}
+.path-trail{display:flex;flex-direction:column;align-items:center;gap:14px;position:relative;padding:6px 0}
+.path-row{display:flex;align-items:center;justify-content:center;gap:12px;transform:translateX(var(--px,0px));transition:transform .2s;width:100%;max-width:330px}
+.path-node{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-bottom-width:4px;border-radius:20px;padding:10px 14px;width:100%;text-align:left;transition:transform .16s,border-color .16s,box-shadow .16s}
+.path-node:hover{transform:translateY(-2px);border-color:var(--gd);box-shadow:0 6px 16px rgba(0,0,0,.07)}
+.path-node.cur{border-color:var(--g);background:var(--soft);box-shadow:0 0 0 4px rgba(11,107,69,.15)}
+.path-node.done{border-color:var(--gold);background:var(--warm)}
+.path-node.locked{opacity:.6;cursor:not-allowed;background:var(--bg);border-style:dashed}
+.path-node.locked:hover{transform:none;border-color:var(--line);box-shadow:none}
+.path-circle{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:17px;background:var(--line);color:var(--ink);box-shadow:0 3px 0 rgba(0,0,0,.12)}
+.path-node.cur .path-circle{background:var(--g);color:#fff;box-shadow:0 3px 0 #064a2f;animation:pop 2.2s infinite}
+.path-node.open .path-circle{background:var(--g);color:#fff;box-shadow:0 3px 0 #064a2f}
+.path-node.done .path-circle{background:var(--gold);color:#1d1600;box-shadow:0 3px 0 #b38700}
+.path-lbl{min-width:0;flex:1}
+.path-lbl b{display:block;font-size:14.5px;line-height:1.25}
+.path-lbl small{display:block;font-size:12.5px;color:var(--mut);margin-top:2px}
+.path-anbessa{width:46px;height:46px;border-radius:14px;background:#fff;border:2.5px solid var(--gold);padding:2px;object-fit:contain;flex:none;box-shadow:0 6px 14px rgba(0,0,0,.12)}
+@media(max-width:520px){
+ .path-row{transform:translateX(calc(var(--px,0px) * 0.55));max-width:270px}
+ .path-node{padding:9px 11px;gap:9px}
+ .path-circle{width:40px;height:40px;font-size:15px}
+ .path-anbessa{width:38px;height:38px}
+}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 @keyframes pop{50%{transform:scale(1.06)}}
 .pop{animation:pop .35s}
@@ -263,24 +294,10 @@ footer{max-width:1240px;margin:auto;padding:24px max(14px,3.5vw);color:var(--mut
   <button class="ib" id="thm" type="button" aria-label="Tema / Theme" title="Claro / Escuro" style="min-height:38px;min-width:38px;padding:6px">☀</button>
  </div>
  <nav id="nav">
-  <a href="#inicio" data-k="nHome">Início</a>
-  <a href="#curso" data-k="nCourse33">Curso 33</a>
+  <a href="#inicio" data-k="nPath">Trilha</a>
+  <a href="#ferramentas" data-k="nTools">Ferramentas</a>
   <a href="#vocab500" data-k="nVocab500">500 Palavras</a>
-  <a href="#aula-1" data-k="nL1">1 · Fidel</a>
-  <a href="#nivel-2" data-k="nL2">31 · Ditados</a>
-  <a href="#nivel-3" data-k="nL3">32 · História</a>
-  <a href="#nivel-4" data-k="nL4">33 · Atualidade</a>
-  <a href="#biblia" data-k="nBiblia">Bíblia</a>
-  <a href="#8020" data-k="n8020">80/20</a>
-  <a href="#tradecraft" data-k="nTrade">Tradecraft</a>
-  <a href="#desenhar" data-k="nDraw">Desenhar</a>
-  <a href="#mnemonicos" data-k="nMnem">Mnemônicos</a>
-  <a href="#commute" data-k="nCommute">Áudio Livre</a>
-  <a href="#cloze" data-k="nCloze">Lacunas</a>
-  <a href="#historias" data-k="nStories">Histórias</a>
-  <a href="#quem" data-k="nQuem">Quem é?</a>
   <a href="#equipe" data-k="nTeam">Equipe</a>
-  <a href="#praticar" data-k="nPractice">Praticar</a>
   <a href="#revisar" data-k="nReview">Revisar</a>
  </nav>
 </header>
@@ -298,13 +315,15 @@ const WAVE2_DATA={"version":"2.0","meta":{"title_pt":"UniLingo Onda 2 · Púlpit
 
 const T={
 pt:{
- nHome:"Início",nCourse33:"Curso 33",nVocab500:"500 Palavras",nL1:"1 · Fidel",nL2:"31 · Ditados",nL3:"32 · História",nL4:"33 · Atualidade",nBiblia:"Bíblia",n8020:"80/20",nTrade:"Tradecraft",nDraw:"Desenhar",nMnem:"Mnemônicos",nCommute:"Áudio Livre",nCloze:"Lacunas",nStories:"Histórias",nQuem:"Quem é?",nTeam:"Equipe",nLesson:"Aula",nPractice:"Praticar",nReview:"Revisar",
+ nHome:"Início",nPath:"Trilha",nTools:"Ferramentas",nCourse33:"Curso 33",nVocab500:"500 Palavras",nL1:"1 · Fidel",nL2:"31 · Ditados",nL3:"32 · História",nL4:"33 · Atualidade",nBiblia:"Bíblia",n8020:"80/20",nTrade:"Tradecraft",nDraw:"Desenhar",nMnem:"Mnemônicos",nCommute:"Áudio Livre",nCloze:"Lacunas",nStories:"Histórias",nQuem:"Quem é?",nTeam:"Equipe",nLesson:"Aula",nPractice:"Praticar",nReview:"Revisar",
  installBtn:"Instalar",installPhone:"Instalar no Celular / PC (QR)",cacheAudio:"Baixar áudios offline",
  hi:"Olá, Samuel",anbessaSay:"Anbessa diz: ሰላም! Toque para ouvir",
- heroT:"Amárico do zero ao púlpito — 33 lições completas",
- heroP:"Curso missionário completo de 33 lições desbloqueadas, cofre de 503 palavras 80/20, 1.006 áudios neurais em amárico, âncoras PNL, foco 483Hz, Púlpito Bíblico, Tradecraft e Liga da Equipe.",
- cont:"Continuar Lição 1",start:"Abrir Curso (33 Lições)",exploreBiblia:"Púlpito Bíblico",
- course:"Progresso nas 33 lições",playableH:"Destaques Rápidos · Fidel e Cultura Etíope (Lições 1 e 31–33)",wave2H:"Módulos Avançados · Púlpito, 80/20, Tradecraft, Fidel & Equipe",wave3H:"Aceleradores de Fluência · Áudio Livre, Histórias, Lacunas & Mnemônicos",road:"Trilha Completa · 33 Lições Desbloqueadas (8 Unidades)",
+ heroT:"Amárico do zero ao púlpito — trilha guiada de 33 lições",
+ heroP:"Avance passo a passo como no Ling e Duolingo: 33 lições, cofre de 503 palavras 80/20, 1.006 áudios neurais em amárico, âncoras PNL, Música de Estudo, Púlpito Bíblico e Liga da Equipe.",
+ cont:"Continuar Lição",start:"Continuar Trilha",exploreBiblia:"Ferramentas de Treino",
+ course:"Progresso na trilha",playableH:"Destaques Rápidos · Fidel e Cultura Etíope (Lições 1 e 31–33)",wave2H:"Módulos Avançados · Púlpito, 80/20, Tradecraft, Fidel & Equipe",wave3H:"Aceleradores de Fluência · Áudio Livre, Histórias, Lacunas & Mnemônicos",road:"Sua Trilha Guiada (33 Lições · 8 Unidades)",
+ unlockAllOn:"Modo Livre: ATIVO (33 abertas)",unlockAllOff:"Trilha Guiada (conclua para abrir)",unlockAllSet:"Modo de desbloqueio das lições",unlockAllBtnOn:"Tudo Aberto (Modo Livre)",unlockAllBtnOff:"Sequencial (Estilo Ling)",
+ toolsTitle:"Ferramentas de Fluência e Ministério",toolsSub:"Todos os módulos extras — Púlpito Bíblico, 80/20, CIA/Mossad Tradecraft, Desenhar Fidel, Áudio Livre, Histórias, Lacunas e Quiz dos Ícones.",
  lesson:"Nível",soon:"Em preparação",locked:"Passe na avaliação anterior",doneL:"Concluído",openL:"Abrir agora →",
  l1Title:"Nível 1 · O Fidel e Cumprimentos",l1Sub:"As 7 ordens do Fidel, 24 cumprimentos essenciais, diálogo na igreja e avaliação.",
  w2BibliaT:"Púlpito e Princípios Bíblicos",w2BibliaS:"14 versículos da Bíblia Amárica 1954, raízes, pontes culturais etíopes e coro pastor-igreja.",
@@ -350,16 +369,18 @@ pt:{
  coachL2:"Anbessa diz: citar um provérbio ou bênção em amárico conquista sorrisos na hora! Ouça normal e devagar.",
  coachL3:"Anbessa diz: conhecer os heróis que os etíopes amam abre conversas profundas. Vire cada cartão e pratique o quebra-gelo!",
  coachL4:"Anbessa diz: de Haile Gebrselassie a Teddy Afro e Tamirat Tola — use essas frases atuais para puxar assunto em Adis Abeba!",
- footer:"UniLingo · curso completo de amárico com Anbessa. 33 lições, cofre 503 palavras, PNL + 483Hz, PWA offline e 1.006 áudios neurais."
+ footer:"UniLingo · curso completo de amárico com Anbessa. 33 lições, cofre 503 palavras, PNL + Música de Estudo, PWA offline e 1.006 áudios neurais."
 },
 en:{
- nHome:"Home",nCourse33:"33 Lessons",nVocab500:"500 Words",nL1:"1 · Fidel",nL2:"31 · Sayings",nL3:"32 · History",nL4:"33 · Today",nBiblia:"Pulpit",n8020:"80/20",nTrade:"Tradecraft",nDraw:"Draw",nMnem:"Mnemonics",nCommute:"Commute",nCloze:"Cloze",nStories:"Stories",nQuem:"Who Is It?",nTeam:"Team",nLesson:"Lesson",nPractice:"Practice",nReview:"Review",
+ nHome:"Home",nPath:"Path",nTools:"Tools",nCourse33:"33 Lessons",nVocab500:"500 Words",nL1:"1 · Fidel",nL2:"31 · Sayings",nL3:"32 · History",nL4:"33 · Today",nBiblia:"Pulpit",n8020:"80/20",nTrade:"Tradecraft",nDraw:"Draw",nMnem:"Mnemonics",nCommute:"Commute",nCloze:"Cloze",nStories:"Stories",nQuem:"Who Is It?",nTeam:"Team",nLesson:"Lesson",nPractice:"Practice",nReview:"Review",
  installBtn:"Install",installPhone:"Install on Phone / PC (QR)",cacheAudio:"Cache offline audios",
  hi:"Hello, Samuel",anbessaSay:"Anbessa says: ሰላም! Tap to hear",
- heroT:"Amharic from zero to the pulpit — all 33 lessons",
- heroP:"Complete 33-lesson missionary Amharic course (all unlocked), 503-item 80/20 Master Vault, 1,006 neural Amharic audio clips, NLP anchors, 483Hz focus, Pulpit Bible, Tradecraft & Team League.",
- cont:"Continue Lesson 1",start:"Open 33-Lesson Course",exploreBiblia:"Pulpit Bible",
- course:"33-lesson course progress",playableH:"Quick Highlights · Fidel & Ethiopian Culture (Lessons 1 & 31–33)",wave2H:"Mission & Mastery Modules · Pulpit, 80/20, Tradecraft, Draw & Team",wave3H:"Fluency Accelerators · Commute Audio, Stories, Cloze & Mnemonics",road:"Full Roadmap · All 33 Lessons Unlocked (8 Units)",
+ heroT:"Amharic from zero to the pulpit — guided 33-lesson path",
+ heroP:"Advance step by step like Ling & Duolingo: 33 lessons, 503-word 80/20 Master Vault, 1,006 neural Amharic clips, NLP anchors, Learning Music, Pulpit Bible & Team League.",
+ cont:"Continue Lesson",start:"Continue Path",exploreBiblia:"Training Tools",
+ course:"Guided path progress",playableH:"Quick Highlights · Fidel & Ethiopian Culture (Lessons 1 & 31–33)",wave2H:"Mission & Mastery Modules · Pulpit, 80/20, Tradecraft, Draw & Team",wave3H:"Fluency Accelerators · Commute Audio, Stories, Cloze & Mnemonics",road:"Your Guided Path (33 Lessons · 8 Units)",
+ unlockAllOn:"Free Explore: ON (all 33 open)",unlockAllOff:"Guided Path (finish to unlock)",unlockAllSet:"Lesson unlock mode",unlockAllBtnOn:"All Open (Free Explore)",unlockAllBtnOff:"Sequential (Ling Style)",
+ toolsTitle:"Fluency & Ministry Tools",toolsSub:"All specialized training labs — Pulpit Bible, 80/20, CIA/Mossad Tradecraft, Fidel Tracing, Commute Audio, Mini-Stories, Cloze, Mnemonics & Icon Quiz.",
  lesson:"Level",soon:"Coming next",locked:"Pass the previous test",doneL:"Completed",openL:"Open now →",
  l1Title:"Level 1 · Fidel & Greetings",l1Sub:"The 7 Fidel orders, 24 essential greetings, church dialogue, and short test.",
  w2BibliaT:"Pulpit & Bible Principles",w2BibliaS:"14 verses from the 1954 Amharic Bible, root word links, cultural bridges & congregation call-and-response.",
@@ -405,7 +426,7 @@ en:{
  coachL2:"Anbessa says: quoting an Ethiopian proverb or blessing wins instant smiles! Practice both normal and slow audio.",
  coachL3:"Anbessa says: knowing the heroes Ethiopians cherish opens heartfelt conversations. Flip each card and practice its icebreaker!",
  coachL4:"Anbessa says: from Haile Gebrselassie to Teddy Afro and Tamirat Tola — use these modern icebreakers around Addis Ababa!",
- footer:"UniLingo · complete Amharic course with Anbessa. All 33 lessons, 503-word vault, NLP + 483Hz, offline PWA & 1,006 neural Amharic audio clips."
+ footer:"UniLingo · complete Amharic course with Anbessa. All 33 lessons, 503-word vault, NLP + Learning Music, offline PWA & 1,006 neural Amharic audio clips."
 }};
 
 const SEC={pt:["Aquecimento","Conteúdo novo: o Fidel","Mapa mental","Vocabulário com áudio","Gramática simplificada","Diálogo na igreja","Exercício de escuta","Exercício de pronúncia","Exercícios interativos","Pequena avaliação","Desafio do dia","Resumo para memorizar"],en:["Warm-up","New content: the Fidel","Mind map","Vocabulary with audio","Simple grammar","Dialogue at church","Listening exercise","Pronunciation exercise","Interactive exercises","Short test","Today’s challenge","Summary to memorise"]};
@@ -419,7 +440,7 @@ const UNITS=[
  {pt:"Unidade 7 · Leitura",en:"Unit 7 · Reading",l:[["Leitura e interpretação","Reading and understanding"]]},
  {pt:"Unidade 8 · Avançado",en:"Unit 8 · Advanced",l:[["Conversação avançada","Advanced conversation"]]}];
 
-/* Index ALL 169 unique audio items (338 MP3s) into BY so play(), ctl(), Favorites & Review work everywhere */
+/* Index ALL 503 unique audio items (1,006 MP3s) into BY so play(), ctl(), Favorites & Review work everywhere */
 const ICE_HIST=DATA.icons_hist.map(x=>Object.assign({},x.icebreaker,{parentId:x.id,level:3,kind:"icebreaker"}));
 const ICE_NOW=DATA.icons_now.map(x=>Object.assign({},x.icebreaker,{parentId:x.id,level:4,kind:"icebreaker"}));
 const PULPIT_VERSES=(WAVE2_DATA.pulpit_bible||[]).map(x=>Object.assign({},x,{pt:`${x.ref} — ${x.nkjv_pt}`,en:`${x.ref} — ${x.nkjv_en}`,syl:""}));
@@ -468,7 +489,7 @@ const POOL=DATA.vocab;
 
 /* State & Helpers */
 const KEY="unilingo-v1";
-let S={lang:"pt",xp:0,streak:0,last:"",done:{},seen:{},fav:[],miss:{},voice:"file",sec:0,daily:{},l2tab:"study",l2cat:"all",l3tab:"cards",l4tab:"cards",pDeck:"all",theme:"",act:{}};
+let S={lang:"pt",xp:0,streak:0,last:"",done:{},seen:{},fav:[],miss:{},voice:"file",sec:0,daily:{},l2tab:"study",l2cat:"all",l3tab:"cards",l4tab:"cards",pDeck:"all",theme:"",act:{},unlockAll:false};
 try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||"{}"));if(!S.act)S.act={}}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const t=k=>T[S.lang][k]||k;
@@ -511,7 +532,21 @@ const lvlTitle=n=>{
 };
 const lvlSub=n=>n===1?t("l1Sub"):(n===31?(S.lang==="pt"?DATA.levels[0].subtitle_pt:DATA.levels[0].subtitle_en):n===32?(S.lang==="pt"?DATA.levels[1].subtitle_pt:DATA.levels[1].subtitle_en):n===33?(S.lang==="pt"?DATA.levels[2].subtitle_pt:DATA.levels[2].subtitle_en):(n>=2&&n<=4?(S.lang==="pt"?DATA.levels[n-2].subtitle_pt:DATA.levels[n-2].subtitle_en):""));
 
-/* Audio Engine: prefers bundled 338 neural Amharic MP3s, falls back cleanly */
+const isUnlocked=n=>!!(S.unlockAll||n<=1||S.done[n-1]||S.done[n]);
+const currentLesson=()=>{for(let n=1;n<=33;n++)if(!S.done[n])return n;return 33};
+const lessonHref=n=>n===1?"#aula-1":n===31?"#nivel-2":n===32?"#nivel-3":n===33?"#nivel-4":"#licao-"+n;
+function lockedView(num){
+ const pt=S.lang==="pt",cur=currentLesson();
+ return levelBanner(num,`${num} / 33`,lvlTitle(num),pt?"Lição bloqueada na Trilha Guiada":"Lesson locked on Guided Path")+
+  coach(pt?`Anbessa diz: conclua a <b>Lição ${num-1}</b> primeiro para destravar esta etapa — ou ative o <b>Modo Livre</b> se quiser explorar qualquer lição agora.`:`Anbessa says: finish <b>Lesson ${num-1}</b> first to unlock this stage — or toggle <b>Free Explore</b> to jump straight in.`,"l05_6")+
+  `<div class="box" style="text-align:center;padding:28px 18px"><div style="font-size:44px">🔒</div><h3>${pt?`Lição ${num} bloqueada`:`Lesson ${num} locked`}</h3><p class="mut">${pt?`Você está na Lição ${cur} da Trilha Guiada.`:`You are currently on Lesson ${cur} of your Guided Path.`}</p><div class="ctl" style="justify-content:center;margin-top:14px"><a class="btn y" href="${lessonHref(cur)}">${pt?`Ir para Lição ${cur}`:`Go to Lesson ${cur}`} →</a><button class="btn o" type="button" id="unlock-free-btn">${pt?"Ativar Modo Livre (Abrir Todas)":"Enable Free Explore (Unlock All)"}</button></div></div>`;
+}
+function initLockedView(root){
+ const b=(root||document).querySelector("#unlock-free-btn");
+ if(b)b.onclick=()=>{S.unlockAll=true;save();toast(S.lang==="pt"?"Modo Livre ativado! Todas as 33 lições abertas.":"Free Explore enabled! All 33 lessons unlocked.");route()};
+}
+
+/* Audio Engine: prefers bundled 1,006 neural Amharic MP3s, falls back cleanly */
 const cache={};let tok=0;const au=new Audio();
 function amVoice(){try{return speechSynthesis.getVoices().find(v=>/^am(-|_|$)/i.test(v.lang))||null}catch(e){return null}}
 try{speechSynthesis.onvoiceschanged=()=>{if(location.hash==="#revisar")route()}}catch(e){}
@@ -660,8 +695,76 @@ function wheel(){const f=DATA.letters.slice(0,7),labels=["ä","u","i","a","e","�
  return `<svg class="wheel" viewBox="0 0 420 420" role="img" aria-label="ለ ሉ ሊ ላ ሌ ል ሎ"><circle cx="${cx}" cy="${cy}" r="196" fill="rgba(255,255,255,.08)"/><circle cx="${cx}" cy="${cy}" r="92" fill="#f2b705"/><text x="${cx}" y="${cy+30}" text-anchor="middle" font-size="96" fill="#1d1600">ለ</text>${f.map((x,i)=>{const a=-Math.PI/2+i*2*Math.PI/7,r=150,X=cx+r*Math.cos(a),Y=cy+r*Math.sin(a);return `<g data-a="play" data-id="${x.id}" style="cursor:pointer"><circle cx="${X}" cy="${Y}" r="44" fill="#fff"/><text x="${X}" y="${Y+14}" text-anchor="middle" font-size="44" fill="#0b6b45">${x.am}</text><text x="${X}" y="${Y+36}" text-anchor="middle" font-size="14" fill="#d7263d" style="font-family:Lexend">${i+1} · ${labels[i]}</text></g>`}).join("")}</svg>`}
 
 function home(){
+ const pt=S.lang==="pt";
  const doneCount=(window.UniLingo&&window.UniLingo.countCompleted33)?window.UniLingo.countCompleted33():Object.keys(S.done).length;
  const pct=Math.round(doneCount/33*100);
+ const curL=currentLesson();
+ const units33=(window.UniLingo&&window.UniLingo.COURSE33_UNITS)||[];
+ const offsets=[0,34,54,34,0,-34,-54,-34];
+ let stepIdx=0;
+ const pathHtml=units33.length
+  ? `<div class="path-wrap">${units33.map(u=>{
+     const uDone=u.lessons.filter(l=>S.done[l.num]).length;
+     return `<section class="path-unit">
+      <div class="path-unit-banner"><h3>${esc(pt?u.pt:u.en)}</h3><span class="path-unit-cnt">${uDone}/${u.lessons.length}</span></div>
+      <div class="path-trail">${u.lessons.map(l=>{
+       const px=offsets[stepIdx%offsets.length];stepIdx++;
+       const d=S.done[l.num],open=isUnlocked(l.num),isCur=l.num===curL;
+       const cls=d?"done":(isCur?"cur":(open?"open":"locked"));
+       const badge=d?"★":(open?l.num:"🔒");
+       const scoreTxt=d?(d.total?`${d.score}/${d.total}`:`${d.score}/8`):"";
+       const subTxt=d?`${t("doneL")} · ${scoreTxt}`:(isCur?(pt?"Sua etapa atual · Toque para começar":"Current step · Tap to start"):(open?esc(pt?l.meta_pt:l.meta_en):(pt?`Conclua a Lição ${l.num-1} primeiro`:`Finish Lesson ${l.num-1} first`)));
+       const inner=`<span class="path-circle">${badge}</span><span class="path-lbl"><b>${l.num}. ${esc(pt?l.pt:l.en)}</b><small>${subTxt}</small></span>`;
+       const node=open
+        ? `<a href="${l.href}" class="path-node ${cls}">${inner}</a>`
+        : `<button type="button" class="path-node locked" data-path-lock="${l.num}">${inner}</button>`;
+       const mas=isCur?`<img class="path-anbessa" src="${MASCOT_SRC}" alt="Anbessa">`: "";
+       return `<div class="path-row" style="--px:${px}px">${node}${mas}</div>`;
+      }).join("")}</div>
+     </section>`;
+    }).join("")}</div>`
+  : "";
+ return `<section class="hero">
+  <div>
+   <div class="hero-mascot">
+    <div class="mascot-badge"><img id="mascot-img" src="${MASCOT_SRC}" alt="Anbessa — UniLingo mascot" data-mascot-slot="mascot-anbessa.jpg"></div>
+    <div class="hero-greet">
+     <div style="font-weight:700;opacity:.92">${t("hi")} · <span class="am">ሰላም</span></div>
+     <button class="speech-pill" type="button" data-a="play" data-id="g01">${I.play}<span>${t("anbessaSay")}</span></button>
+    </div>
+   </div>
+   <h1>${t("heroT")}</h1>
+   <p>${t("heroP")}</p>
+   <div class="hero-cta">
+    <a class="btn y" href="${lessonHref(curL)}">${t("start")} · ${curL} →</a>
+    <a class="btn ghost" href="#ferramentas">${t("exploreBiblia")}</a>
+   </div>
+   <div style="margin-top:18px;max-width:420px">
+    <div class="small" style="display:flex;justify-content:space-between"><span>${t("course")}</span><b>${doneCount}/33 (${pct}%)</b></div>
+    <div class="prog"><i style="width:${Math.max(pct,3)}%"></i></div>
+   </div>
+  </div>
+  ${wheel()}
+ </section>
+
+ <div class="path-hdr">
+  <h2>${t("road")}</h2>
+  <div class="path-actions">
+   <button class="ftag" type="button" id="home-unlock-toggle" aria-pressed="${!!S.unlockAll}">${S.unlockAll?t("unlockAllOn"):t("unlockAllOff")}</button>
+   <a class="ib" href="#curso">${t("nCourse33")}</a>
+  </div>
+ </div>
+ ${pathHtml}`;
+}
+function homeInit(root){
+ const pt=S.lang==="pt";
+ const b=(root||document).querySelector("#home-unlock-toggle");
+ if(b)b.onclick=()=>{S.unlockAll=!S.unlockAll;save();toast(S.unlockAll?t("unlockAllOn"):t("unlockAllOff"));route()};
+ (root||document).querySelectorAll("[data-path-lock]").forEach(btn=>{
+  btn.onclick=()=>{const n=+btn.dataset.pathLock;toast(pt?`Conclua a Lição ${n-1} primeiro para desbloquear (ou ative o Modo Livre).`:`Finish Lesson ${n-1} first to unlock (or toggle Free Explore).`)};
+ });
+}
+function toolsHub(){
  const core=[
   {num:1,doneKey:1,href:"#aula-1",am:"ለ",color:"#0b6b45",title:t("l1Title"),sub:t("l1Sub"),meta:[t("parts12"),"Fidel · Audio · Quiz"]},
   {num:31,doneKey:31,href:"#nivel-2",am:"ቡና",color:"#d99b00",title:S.lang==="pt"?DATA.levels[0].title_pt:DATA.levels[0].title_en,sub:S.lang==="pt"?DATA.levels[0].subtitle_pt:DATA.levels[0].subtitle_en,meta:[t("sayingsMeta"),`${t("tabStudy")} · ${t("tabCards")} · Quiz`]},
@@ -681,74 +784,14 @@ function home(){
   {badge:"AUDIO",href:"#commute",am:"ድምፅ",color:"#0b6b45",title:t("w3CommT"),sub:t("w3CommS"),meta:[t("commMeta"),"Auto-Loop"]},
   {badge:"ANKI",href:"#cloze",am:"ቃላት",color:"#d99b00",title:t("w3ClozeT"),sub:t("w3ClozeS"),meta:[t("clozeMeta"),"Cloze"]},
   {badge:"STORY",href:"#historias",am:"ታሪክ",color:"#d7263d",title:t("w3HistT"),sub:t("w3HistS"),meta:[t("histMeta"),"Addis Life"]},
-  {badge:"VISUAL",href:"#mnemonicos",am:"ዓይን",color:"#0e7e52",title:t("w3MnemT"),sub:t("w3MnemS"),meta:[t("mnemMeta"),"Shadowing"]}
+  {badge:"VISUAL",href:"#mnemonicos",am:"ዓይን",color:"#0e7e52",title:t("w3MnemT"),sub:t("w3MnemS"),meta:[t("mnemMeta"),"Shadowing"]},
+  {badge:"DRILL",href:"#praticar",am:"ልምምድ",color:"#d99b00",title:t("nPractice"),sub:t("cardsD")+" · "+t("matchD"),meta:["Flashcards · Match","Listening · Talk"]}
  ];
- const units33=(window.UniLingo&&window.UniLingo.COURSE33_UNITS)||[];
- const roadmapHtml=units33.length
-  ? `<div class="units">${units33.map(u=>`<div class="unit"><h3>${esc(S.lang==="pt"?u.pt:u.en)}</h3>${u.lessons.map(l=>{const d=S.done[l.num];const st=d?(d.total?`${d.score}/${d.total}`:`${d.score}/8`):"";return `<a href="${l.href}" class="les ${d?"done":"open"}" style="text-decoration:none;color:inherit"><span class="n">${l.num}</span><span>${esc(S.lang==="pt"?l.pt:l.en)}<small>${d?`${t("doneL")} · ${st}`:esc(S.lang==="pt"?l.meta_pt:l.meta_en)}</small></span></a>`}).join("")}</div>`).join("")}</div>`
-  : "";
- return `<section class="hero">
-  <div>
-   <div class="hero-mascot">
-    <div class="mascot-badge"><img id="mascot-img" src="${MASCOT_SRC}" alt="Anbessa — UniLingo mascot" data-mascot-slot="mascot-anbessa.jpg"></div>
-    <div class="hero-greet">
-     <div style="font-weight:700;opacity:.92">${t("hi")} · <span class="am">ሰላም</span></div>
-     <button class="speech-pill" type="button" data-a="play" data-id="g01">${I.play}<span>${t("anbessaSay")}</span></button>
-    </div>
-   </div>
-   <h1>${t("heroT")}</h1>
-   <p>${t("heroP")}</p>
-   <div class="hero-cta">
-    <a class="btn y" href="#curso">${t("start")} →</a>
-    <a class="btn ghost" href="#aula-1">${t("cont")}</a>
-    <a class="btn ghost" href="#biblia">${t("exploreBiblia")}</a>
-   </div>
-   <div style="margin-top:18px;max-width:420px">
-    <div class="small" style="display:flex;justify-content:space-between"><span>${t("course")}</span><b>${doneCount}/33 (${pct}%)</b></div>
-    <div class="prog"><i style="width:${Math.max(pct,3)}%"></i></div>
-   </div>
-  </div>
-  ${wheel()}
- </section>
-
- <h2>${t("road")}</h2>
- ${roadmapHtml}
-
- <h2>${t("playableH")}</h2>
- <div class="lvl-grid">
-  ${core.map(L=>{
-   const d=S.done[L.doneKey];
-   return `<a class="lvl-card" href="${L.href}" style="--lvl-c:${L.color}">
-    <div class="lvl-top"><span class="lvl-num ${d?"done":""}">${d?`${t("doneL")} · ${d.score}/8`:`${t("lesson")} ${L.num}`}</span><span class="lvl-am">${L.am}</span></div>
-    <h3>${esc(L.title)}</h3>
-    <p>${esc(L.sub)}</p>
-    <div class="lvl-meta">${L.meta.map(m=>`<span class="pill">${esc(m)}</span>`).join("")}</div>
-    <span class="lvl-cta">${d?t("again"):t("openL")}</span>
-   </a>`;
-  }).join("")}
- </div>
-
- <h2>${t("wave2H")}</h2>
- <div class="lvl-grid">
-  ${w2mods.map(M=>`<a class="lvl-card" href="${M.href}" style="--lvl-c:${M.color}">
-   <div class="lvl-top"><span class="lvl-num">${esc(M.badge)}</span><span class="lvl-am">${M.am}</span></div>
-   <h3>${esc(M.title)}</h3>
-   <p>${esc(M.sub)}</p>
-   <div class="lvl-meta">${M.meta.map(m=>`<span class="pill">${esc(m)}</span>`).join("")}</div>
-   <span class="lvl-cta">${t("openL")}</span>
-  </a>`).join("")}
- </div>
-
- <h2>${t("wave3H")}</h2>
- <div class="lvl-grid">
-  ${w3mods.map(M=>`<a class="lvl-card" href="${M.href}" style="--lvl-c:${M.color}">
-   <div class="lvl-top"><span class="lvl-num">${esc(M.badge)}</span><span class="lvl-am">${M.am}</span></div>
-   <h3>${esc(M.title)}</h3>
-   <p>${esc(M.sub)}</p>
-   <div class="lvl-meta">${M.meta.map(m=>`<span class="pill">${esc(m)}</span>`).join("")}</div>
-   <span class="lvl-cta">${t("openL")}</span>
-  </a>`).join("")}
- </div>`;
+ const renderGrid=arr=>`<div class="lvl-grid">${arr.map(M=>`<a class="lvl-card" href="${M.href}" style="--lvl-c:${M.color}"><div class="lvl-top"><span class="lvl-num">${esc(M.badge||`${t("lesson")} ${M.num}`)}</span><span class="lvl-am">${M.am}</span></div><h3>${esc(M.title)}</h3><p>${esc(M.sub)}</p><div class="lvl-meta">${M.meta.map(m=>`<span class="pill">${esc(m)}</span>`).join("")}</div><span class="lvl-cta">${t("openL")}</span></a>`).join("")}</div>`;
+ return levelBanner("ferramentas","11 Labs",t("toolsTitle"),t("toolsSub"))+
+  `<h2>${t("wave2H")}</h2>`+renderGrid(w2mods)+
+  `<h2>${t("wave3H")}</h2>`+renderGrid(w3mods)+
+  `<h2>${t("playableH")}</h2>`+renderGrid(core);
 }
 
 /* LEVEL 1 (preserved intact) */
@@ -1017,21 +1060,23 @@ function review(){const ms=Object.keys(S.miss).filter(id=>BY[id]);const fv=S.fav
  return `<h2>${t("missed")}</h2>${ms.length?`<button class="btn y" type="button" id="tm">${t("trainMiss")}</button><div id="tmq" style="margin:12px 0"></div><div class="grid">${ms.map(id=>reviewCard(BY[id])).join("")}</div>`:`<p class="mut">${t("none")}</p>`}
  <h2>${t("favs")}</h2>${fv.length?`<div class="grid">${fv.map(id=>reviewCard(BY[id])).join("")}</div>`:`<p class="mut">${t("none")}</p>`}
  <h2>${t("log")}</h2>${Object.keys(S.done).length?`<div class="box">${Object.entries(S.done).sort((a,b)=>(+a[0])-(+b[0])).map(([n,d])=>`<p><b>${esc(lvlTitle(+n))}</b> · ${esc(d.date)} · ${d.score}/${d.total||8}</p>`).join("")}</div>`:`<p class="mut">${t("none")}</p>`}
- <h2>${t("settings")}</h2><div class="box"><label for="vsel"><b>${t("voice")}</b></label><br><select id="vsel" style="min-height:44px;padding:8px;border-radius:10px;margin:8px 0;max-width:100%"><option value="file">${t("vFile")}</option><option value="auto">${t("vAuto")}</option></select><p class="small mut">${t("voiceNote")} ${v?esc(v.name)+" — "+t("found"):t("notFound")}</p><div class="ctl"><button class="btn y" type="button" id="set-inst">${t("installPhone")}</button><button class="btn o" type="button" id="set-cache">${t("cacheAudio")}</button><button class="btn o" type="button" id="rs">${t("reset")}</button></div></div>`}
+ <h2>${t("settings")}</h2><div class="box"><label for="vsel"><b>${t("voice")}</b></label><br><select id="vsel" style="min-height:44px;padding:8px;border-radius:10px;margin:8px 0;max-width:100%"><option value="file">${t("vFile")}</option><option value="auto">${t("vAuto")}</option></select><p class="small mut">${t("voiceNote")} ${v?esc(v.name)+" — "+t("found"):t("notFound")}</p><div style="margin:10px 0"><label><b>${t("unlockAllSet")}:</b></label><br><button class="btn o" type="button" id="set-unlock" style="margin-top:6px">${S.unlockAll?t("unlockAllBtnOn"):t("unlockAllBtnOff")}</button></div><div class="ctl"><button class="btn y" type="button" id="set-inst">${t("installPhone")}</button><button class="btn o" type="button" id="set-cache">${t("cacheAudio")}</button><button class="btn o" type="button" id="rs">${t("reset")}</button></div></div>`}
 function reviewInit(){const s=$("#vsel");s.value=S.voice||"file";s.onchange=()=>{S.voice=s.value;save()};
  const tm=$("#tm");if(tm)tm.onclick=()=>{const items=Object.keys(S.miss).map(id=>BY[id]).filter(Boolean);quiz($("#tmq"),sh(items).slice(0,10).map((x,k)=>mk(x,["am2mn","au2mn","mn2am"][k%3],poolForItem(x))),(a,n)=>{$("#tmq").innerHTML=`<div class="tip"><b>${t("score")} ${a}/${n}</b></div>`})};
+ $("#set-unlock").onclick=()=>{S.unlockAll=!S.unlockAll;save();toast(S.unlockAll?t("unlockAllOn"):t("unlockAllOff"));route()};
  $("#set-inst").onclick=()=>{if(window.UniLingoInstall&&window.UniLingoInstall.open)window.UniLingoInstall.open();else toast(t("installPhone"))};
  $("#set-cache").onclick=()=>{if(typeof window.UniLingoCacheAllAudio==="function")window.UniLingoCacheAllAudio();else toast("PWA offline cache ready")};
- $("#rs").onclick=()=>{$("#dlgt").textContent=t("resetQ");$("#dlgy").textContent=t("yes");$("#dlgn").textContent=t("no");$("#dlg").style.display="grid";$("#dlgy").onclick=()=>{const lang=S.lang,theme=S.theme;S={lang,theme,xp:0,streak:0,last:"",done:{},seen:{},fav:[],miss:{},voice:"file",sec:0,daily:{},l2tab:"study",l2cat:"all",l3tab:"cards",l4tab:"cards",pDeck:"all",act:{}};save();$("#dlg").style.display="none";chips();route()};$("#dlgn").onclick=()=>$("#dlg").style.display="none"}}
+ $("#rs").onclick=()=>{$("#dlgt").textContent=t("resetQ");$("#dlgy").textContent=t("yes");$("#dlgn").textContent=t("no");$("#dlg").style.display="grid";$("#dlgy").onclick=()=>{const lang=S.lang,theme=S.theme;S={lang,theme,xp:0,streak:0,last:"",done:{},seen:{},fav:[],miss:{},voice:"file",sec:0,daily:{},l2tab:"study",l2cat:"all",l3tab:"cards",l4tab:"cards",pDeck:"all",act:{},unlockAll:false};save();$("#dlg").style.display="none";chips();route()};$("#dlgn").onclick=()=>$("#dlg").style.display="none"}}
 
 /* ROUTER */
 const WAVE2_ROUTES=["curso","vocab500","biblia","8020","tradecraft","desenhar","equipe","commute","cloze","historias","mnemonicos","quem"];
+const TOOLS_ROUTES=["ferramentas","curso","biblia","8020","tradecraft","desenhar","commute","cloze","historias","mnemonicos","quem","praticar"];
 function route(){
  const h=(location.hash||"#inicio").slice(1);const app=$("#app");
  const isLicao=/^licao-([2-9]|[12][0-9]|30)$/.test(h);
- const valid=["inicio","aula-1","nivel-2","nivel-3","nivel-4","praticar","revisar",...WAVE2_ROUTES];
+ const valid=["inicio","ferramentas","aula-1","nivel-2","nivel-3","nivel-4","praticar","revisar",...WAVE2_ROUTES];
  const cur=isLicao?"licao":(valid.includes(h)?h:"inicio");
- const navCur=isLicao?"curso":cur;
+ const navCur=(isLicao||cur==="aula-1"||cur==="nivel-2"||cur==="nivel-3"||cur==="nivel-4")?"inicio":(TOOLS_ROUTES.includes(cur)?"ferramentas":cur);
  document.querySelectorAll("#nav a").forEach(a=>{a.textContent=t(a.dataset.k);const isCur=a.getAttribute("href")==="#"+navCur;a.toggleAttribute("aria-current",isCur);if(isCur)a.setAttribute("aria-current","page")});
  $("#inst-lbl").textContent=t("installBtn");
  $("#lpt").setAttribute("aria-pressed",S.lang==="pt");$("#len").setAttribute("aria-pressed",S.lang==="en");document.documentElement.lang=S.lang==="pt"?"pt-BR":"en";
@@ -1039,9 +1084,10 @@ function route(){
  if(cur==="aula-1"){app.innerHTML=lesson();secInit(S.sec||0,app);
   app.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{S.sec=+b.dataset.go;save();route();scrollTo(0,0)});
   $("#secnext").onclick=()=>{const i=S.sec||0;const s=S.seen[1]||(S.seen[1]=[]);if(!s.includes(i)){s.push(i);gain(5)}if(i<11){S.sec=i+1;save();route();scrollTo(0,0)}else{save();location.hash="#inicio"}}}
- else if(cur==="nivel-2"){app.innerHTML=level2();level2Init()}
- else if(cur==="nivel-3"){app.innerHTML=iconLevel(3);iconLevelInit(3)}
- else if(cur==="nivel-4"){app.innerHTML=iconLevel(4);iconLevelInit(4)}
+ else if(cur==="nivel-2"){if(!isUnlocked(31)){app.innerHTML=lockedView(31);initLockedView(app)}else{app.innerHTML=level2();level2Init()}}
+ else if(cur==="nivel-3"){if(!isUnlocked(32)){app.innerHTML=lockedView(32);initLockedView(app)}else{app.innerHTML=iconLevel(3);iconLevelInit(3)}}
+ else if(cur==="nivel-4"){if(!isUnlocked(33)){app.innerHTML=lockedView(33);initLockedView(app)}else{app.innerHTML=iconLevel(4);iconLevelInit(4)}}
+ else if(cur==="ferramentas"){app.innerHTML=toolsHub()}
  else if(cur==="licao"||WAVE2_ROUTES.includes(cur)){
   const mod=window.UniLingoViews&&window.UniLingoViews[cur];
   if(mod){
@@ -1056,7 +1102,7 @@ function route(){
  }
  else if(cur==="praticar"){app.innerHTML=practice();app.querySelectorAll("[data-mode]").forEach(b=>b.onclick=()=>{S.mode=b.dataset.mode;save();route()});practiceInit()}
  else if(cur==="revisar"){app.innerHTML=review();reviewInit()}
- else app.innerHTML=home();
+ else{app.innerHTML=home();homeInit(app)}
 }
 
 $("#lpt").onclick=()=>{S.lang="pt";save();route()};
@@ -1071,7 +1117,8 @@ window.UniLingo={
  DATA,BY,WAVE2:WAVE2_DATA,audioEl:au,
  get state(){return S},
  save,lang:()=>S.lang,t,esc,sh,gain,miss,hit,play,playSeq,speakOnce,amVoice,
- ctl,coach,quiz,matchGame,toast,route,poolForItem,levelBanner,today,MASCOT_SRC,chips
+ ctl,coach,quiz,matchGame,toast,route,poolForItem,levelBanner,today,MASCOT_SRC,chips,
+ isUnlocked,currentLesson,lessonHref,lockedView,initLockedView
 };
 
 applyTheme();chips();

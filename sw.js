@@ -1,5 +1,5 @@
-/* UniLingo PWA Service Worker — offline-first caching for app shell, Wave 2–5 modules (33 lessons + 503-word vault), mascot & 1,006 neural audio MP3s */
-const CACHE_NAME = 'unilingo-v5';
+/* UniLingo PWA Service Worker — offline-first caching for app shell, Wave 2–5 modules (33 lessons + 503-word vault), mascot, 24 portraits & 1,006 neural audio MP3s */
+const CACHE_NAME = 'unilingo-v6';
 
 const CORE_ASSETS = [
   './',
@@ -13,14 +13,19 @@ const CORE_ASSETS = [
   './wave2-fidel-draw.js',
   './wave2-team-league.js',
   './wave2-install-qr.js',
-  './wave2_modules.json',
   './wave3-nlp-gamma.js',
   './wave3-commute-stories.js',
   './wave3-visuals-mnemonics.js',
   './wave3-auth-gate.js',
   './wave4-course33.js',
   './wave4-who-is-this.js',
-  './wave5-vocab500.js'
+  './wave5-vocab500.js',
+  './icons/h01.jpg','./icons/h02.jpg','./icons/h03.jpg','./icons/h04.jpg',
+  './icons/h05.jpg','./icons/h06.jpg','./icons/h07.jpg','./icons/h08.jpg',
+  './icons/h09.jpg','./icons/h10.jpg','./icons/h11.jpg','./icons/h12.jpg',
+  './icons/c01.jpg','./icons/c02.jpg','./icons/c03.jpg','./icons/c04.jpg',
+  './icons/c05.jpg','./icons/c06.jpg','./icons/c07.jpg','./icons/c08.jpg',
+  './icons/c09.jpg','./icons/c10.jpg','./icons/c11.jpg','./icons/c12.jpg'
 ];
 
 self.addEventListener('install', (event) => {

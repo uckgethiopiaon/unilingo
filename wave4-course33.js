@@ -82,8 +82,8 @@
     const pct = Math.round((done / 33) * 100);
     const title = pt ? "Curso Completo · 33 Lições de Amárico" : "Complete Course · 33 Amharic Lessons";
     const sub = pt
-      ? "Todas as 33 lições desbloqueadas e prontas para jogar — do Fidel ao púlpito e à cultura etíope, com 686 áudios neurais."
-      : "All 33 lessons unlocked and playable right now — from the Fidel to the pulpit and Ethiopian culture, with 686 neural audio clips.";
+      ? "Trilha guiada de 33 lições — avance passo a passo do Fidel ao púlpito e à cultura etíope, com 1.006 áudios neurais."
+      : "Guided 33-lesson path — step by step from the Fidel to the pulpit and Ethiopian culture, with 1,006 neural audio clips.";
     const meta = pt ? `${done}/33 concluídas · 8 unidades` : `${done}/33 completed · 8 units`;
 
     const visibleUnits = unitFilter === 0 ? COURSE33_UNITS : COURSE33_UNITS.filter((u) => u.id === unitFilter);
@@ -92,8 +92,12 @@
       U.levelBanner("curso", meta, title, sub) +
       U.coach(
         pt
-          ? `Anbessa diz: <b>todas as 33 lições estão liberadas!</b> Siga na ordem ou pule direto para o tema que você precisa hoje em Adis Abeba.`
-          : `Anbessa says: <b>all 33 lessons are unlocked!</b> Follow them in order or jump straight to the topic you need today in Addis Ababa.`,
+          ? (U.state.unlockAll
+              ? `Anbessa diz: <b>Modo Livre ativo!</b> Todas as 33 lições estão abertas para explorar.`
+              : `Anbessa diz: siga a trilha na ordem! Cada avaliação concluída desbloqueia a próxima lição.`)
+          : (U.state.unlockAll
+              ? `Anbessa says: <b>Free Explore is ON!</b> All 33 lessons are open to jump around.`
+              : `Anbessa says: follow the path in order! Completing each lesson unlocks the next one.`),
         "l04_1"
       ) +
       `<div class="box" style="margin:12px 0">
@@ -124,7 +128,14 @@
               ${u.lessons
                 .map((l) => {
                   const d = getDone(l.num);
+                  const open = !U.isUnlocked || U.isUnlocked(l.num);
                   const scoreTxt = d ? (d.total ? `${d.score}/${d.total}` : `${d.score}/8`) : "";
+                  if (!open) {
+                    return `<button type="button" class="les locked" data-locked="${l.num}" style="opacity:.62">
+                      <span class="n">🔒</span>
+                      <span><b>${l.num}. ${esc(pt ? l.pt : l.en)}</b><small>${pt ? `Conclua a Lição ${l.num - 1} para abrir` : `Finish Lesson ${l.num - 1} to unlock`}</small></span>
+                    </button>`;
+                  }
                   return `<a href="${l.href}" class="les ${d ? "done" : "open"}" style="text-decoration:none;color:inherit">
                     <span class="n">${l.num}</span>
                     <span><b>${esc(pt ? l.pt : l.en)}</b><small>${
@@ -141,10 +152,17 @@
   }
 
   function initCurso(app) {
+    const pt = U.lang() === "pt";
     app.querySelectorAll("[data-uf]").forEach((b) => {
       b.onclick = () => {
         unitFilter = +b.dataset.uf;
         U.route();
+      };
+    });
+    app.querySelectorAll("[data-locked]").forEach((b) => {
+      b.onclick = () => {
+        const n = +b.dataset.locked;
+        U.toast(pt ? `Conclua a Lição ${n - 1} primeiro para desbloquear.` : `Finish Lesson ${n - 1} first to unlock.`);
       };
     });
   }
@@ -173,6 +191,9 @@
   function renderLicao() {
     const pt = U.lang() === "pt";
     const num = currentLessonNum();
+    if (typeof U.isUnlocked === "function" && !U.isUnlocked(num) && typeof U.lockedView === "function") {
+      return U.lockedView(num);
+    }
     const les = BY_NUM[num];
     const done = getDone(num);
     const title = (pt ? `Lição ${num} · ` : `Lesson ${num} · `) + (pt ? les.title_pt : les.title_en);
@@ -211,6 +232,10 @@
   function initLicao(app) {
     const pt = U.lang() === "pt";
     const num = currentLessonNum();
+    if (typeof U.isUnlocked === "function" && !U.isUnlocked(num)) {
+      if (typeof U.initLockedView === "function") U.initLockedView(app);
+      return;
+    }
     const les = BY_NUM[num];
     const body = app.querySelector("#c33body");
     const items = les.items || [];
