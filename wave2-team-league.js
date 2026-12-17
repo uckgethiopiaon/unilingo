@@ -68,11 +68,11 @@
   const MODULE_LOCS = {
     curso: ["Curso 33 Lições", "33-Lesson Course"],
     biblia: ["Bíblia no Púlpito", "Pulpit & Bible"],
-    "8020": ["Método 80/20 & Raízes", "80/20 & Roots"],
+    "8020": ["Gramática & Raízes", "Grammar & Roots"],
     tradecraft: ["Tradecraft & Ulpan", "Tradecraft & Ulpan"],
     desenhar: ["Desenhar Fidel", "Fidel Tracing"],
     quem: ["Quiz: Quem é?", "Who Is This? Quiz"],
-    vocab500: ["Vocab 500 (80/20)", "Vocab 500 Vault"],
+    vocab500: ["Palavras em Amárico", "Amharic Words"],
     commute: ["Modo Trânsito (Áudio)", "Commute Audio"],
     cloze: ["Modo Cloze", "Cloze Trainer"],
     historias: ["Histórias em Amárico", "Amharic Stories"],
@@ -223,18 +223,18 @@
   /* ---------- Bilingual dictionary ---------- */
   const STR = {
     pt: {
-      title: "Liga da Equipe, Missões & Revisão Anki",
-      sub: "Veja em qual lição cada missionário está, acompanhe o ranking semanal, conclua missões diárias e domine palavras difíceis com Anki.",
+      title: "Liga da Equipe, Missões & Revisão Espaçada",
+      sub: "Veja em qual lição cada missionário está, acompanhe o ranking semanal, conclua missões diárias e domine palavras difíceis com revisão espaçada.",
       coach:
         "Anbessa diz: <b>ድር ቢያብር አንበሳ ያስር</b> — “Quando teias se unem, amarram até um leão!” Veja onde cada colega está no curso de 33 lições e sincronize via WhatsApp.",
       tabAll: "Painel Geral",
       tabLeague: "Liga da Equipe",
       tabQuests: "Missões & Gelo",
-      tabAnki: "Revisão Anki",
+      tabAnki: "Revisão Espaçada",
       rankLbl: "Sua Posição",
       tierLbl: "Liga Atual",
       questsLbl: "Missões Hoje",
-      dueLbl: "Anki p/ Hoje",
+      dueLbl: "Revisar Hoje",
       leagueH: "Liga da Equipe Missionária",
       leagueSub: "Ranking semanal por XP + localização ao vivo no curso de 33 lições.",
       mapTitle: "🗺️ Mapa da Equipe nas 33 Lições (8 Unidades)",
@@ -289,14 +289,14 @@
       needName: "Informe o nome do colega.",
       edit: "Editar",
       remove: "Remover",
-      questsH: "Missões Diárias (Estilo Duolingo)",
+      questsH: "Missões Diárias",
       questsSub: "Rastreadas automaticamente pelo seu uso real do UniLingo hoje.",
       q1Title: "XP de Hoje",
       q1Desc: "Ganhe 30 XP estudando ou praticando hoje",
       q2Title: "Cartões & Áudio Praticados",
       q2Desc: "Ouça áudios ou revise 8 cartões hoje",
       q3Title: "Fidel & Quizzes Concluídos",
-      q3Desc: "Responda 5 questões, traços Fidel ou cartões Anki",
+      q3Desc: "Responda 5 questões, traços Fidel ou revisão espaçada",
       claimReward: "Resgatar +10 XP",
       claimed: "Resgatado ✓",
       inProgress: "Em andamento",
@@ -314,7 +314,7 @@
       freezeArmedToast: "Gelo de Sequência armado! Sua sequência está protegida.",
       freezeNoneToast: "Estude até o próximo marco de 50 XP para desbloquear um Gelo.",
       streakRestoredToast: "Sequência restaurada com Gelo de Sequência! ❄️",
-      ankiH: "Revisão Espaçada (Estilo Anki)",
+      ankiH: "Revisão Espaçada",
       ankiSub:
         "Prioriza automaticamente seus erros (S.miss) e calcula intervalos ideais de revisão.",
       statDue: "Para Hoje",
@@ -345,18 +345,18 @@
       dayLabel: "d",
     },
     en: {
-      title: "Team Cohort League, Quests & Anki Review",
-      sub: "See exactly which lesson every missionary is on, track weekly XP rankings, finish daily quests, and master tricky words with Anki.",
+      title: "Team Cohort League, Quests & Spaced Review",
+      sub: "See exactly which lesson every missionary is on, track weekly XP rankings, finish daily quests, and master tricky words with spaced review.",
       coach:
         "Anbessa says: <b>ድር ቢያብር አንበሳ ያስር</b> — “When spider webs unite, they can tie up a lion!” See where everyone is across all 33 lessons and sync via WhatsApp.",
       tabAll: "Overview",
       tabLeague: "Team League",
       tabQuests: "Quests & Freeze",
-      tabAnki: "Anki Review",
+      tabAnki: "Spaced Review",
       rankLbl: "Your Rank",
       tierLbl: "Current Tier",
       questsLbl: "Quests Today",
-      dueLbl: "Anki Due",
+      dueLbl: "Cards Due",
       leagueH: "Missionary Team Cohort League",
       leagueSub: "Ranked by Weekly XP + live in-app position across all 33 lessons.",
       mapTitle: "🗺️ 33-Lesson Team Position Strip (8 Units)",
@@ -411,14 +411,14 @@
       needName: "Please enter a teammate name.",
       edit: "Edit",
       remove: "Remove",
-      questsH: "Daily Quests (Duolingo Style)",
+      questsH: "Daily Quests",
       questsSub: "Tracked dynamically from your real UniLingo study activity today.",
       q1Title: "XP Today",
       q1Desc: "Earn 30 XP studying or practicing today",
       q2Title: "Cards & Audio Practiced",
       q2Desc: "Play audio clips or review 8 cards today",
       q3Title: "Fidel & Quiz Completed",
-      q3Desc: "Complete 5 quiz answers, Fidel traces, or Anki reviews",
+      q3Desc: "Complete 5 quiz answers, Fidel traces, or spaced reviews",
       claimReward: "Claim +10 XP",
       claimed: "Claimed ✓",
       inProgress: "In progress",
@@ -436,7 +436,7 @@
       freezeArmedToast: "Streak Freeze armed! Your streak is protected today.",
       freezeNoneToast: "Earn XP to reach the next 50 XP milestone to unlock a Freeze.",
       streakRestoredToast: "Streak restored using 1 Streak Freeze! ❄️",
-      ankiH: "Anki-Style Spaced Review",
+      ankiH: "Spaced Repetition Review",
       ankiSub:
         "Automatically pulls your missed items (S.miss) and schedules optimal SM-2 review intervals.",
       statDue: "Due Now",
@@ -577,90 +577,34 @@
     return fr;
   }
 
-  /* ---------- Team Cohort Storage & Tier Logic ---------- */
-  const DEMO_MEMBERS = [
-    {
-      id: "demo-1",
-      name: "Pr. Davi",
-      role: "Addis · Bole",
-      weeklyXp: 165,
-      totalXp: 340,
-      streak: 7,
-      doneCount: 14,
-      lessonNum: 15,
-      locPt: lessonLabel(15, "pt"),
-      locEn: lessonLabel(15, "en"),
-      readiness: 52,
-      demo: true,
-      syncedAt: null,
-    },
-    {
-      id: "demo-2",
-      name: "Miss. Ester",
-      role: "Addis · Piassa",
-      weeklyXp: 115,
-      totalXp: 220,
-      streak: 5,
-      doneCount: 8,
-      lessonNum: 9,
-      locPt: lessonLabel(9, "pt"),
-      locEn: lessonLabel(9, "en"),
-      readiness: 34,
-      demo: true,
-      syncedAt: null,
-    },
-    {
-      id: "demo-3",
-      name: "Pr. Lucas",
-      role: "Addis · Kazanchis",
-      weeklyXp: 65,
-      totalXp: 120,
-      streak: 3,
-      doneCount: 4,
-      lessonNum: 5,
-      locPt: lessonLabel(5, "pt"),
-      locEn: lessonLabel(5, "en"),
-      readiness: 21,
-      demo: true,
-      syncedAt: null,
-    },
-    {
-      id: "demo-4",
-      name: "Miss. Sara",
-      role: "Treinamento · BR",
-      weeklyXp: 30,
-      totalXp: 50,
-      streak: 2,
-      doneCount: 1,
-      lessonNum: 2,
-      locPt: lessonLabel(2, "pt"),
-      locEn: lessonLabel(2, "en"),
-      readiness: 10,
-      demo: true,
-      syncedAt: null,
-    },
-  ];
+  /* ---------- Team Cohort Storage & Tier Logic (Real Members Only) ---------- */
+  const DEMO_MEMBERS = [];
 
   function loadTeam() {
     let data = readJSON(TEAM_KEY, null);
     if (!data || typeof data !== "object") {
       data = {
         me: { name: "Samuel", role: "Addis Ababa" },
-        members: DEMO_MEMBERS.map((m) => Object.assign({}, m)),
-        demoSeeded: true,
+        members: [],
+        demoSeeded: false,
       };
       writeJSON(TEAM_KEY, data);
     }
     if (!data.me) data.me = { name: "Samuel", role: "Addis Ababa" };
     if (!Array.isArray(data.members)) data.members = [];
-    // Backfill lessonNum / loc for pre-existing demo records from earlier version
+    // Purge any legacy seeded demo members so only real learners appear
     let mutated = false;
+    const before = data.members.length;
+    data.members = data.members.filter((m) => m && !m.demo && !String(m.id || "").startsWith("demo-"));
+    if (data.members.length !== before || data.demoSeeded) {
+      data.demoSeeded = false;
+      mutated = true;
+    }
     data.members.forEach((m) => {
       if (!m.lessonNum) {
-        const ref = DEMO_MEMBERS.find((d) => d.id === m.id);
-        m.lessonNum = ref ? ref.lessonNum : Math.max(1, Math.min(33, Number(m.doneCount || 0) + 1));
-        m.locPt = ref ? ref.locPt : lessonLabel(m.lessonNum, "pt");
-        m.locEn = ref ? ref.locEn : lessonLabel(m.lessonNum, "en");
+        m.lessonNum = Math.max(1, Math.min(33, Number(m.doneCount || 0) + 1));
+        m.locPt = lessonLabel(m.lessonNum, "pt");
+        m.locEn = lessonLabel(m.lessonNum, "en");
         mutated = true;
       }
     });
@@ -1213,7 +1157,6 @@
   /* ---------- Render Sub-Sections ---------- */
   function renderLeaguePanel(U, roster, team) {
     const esc = U.esc;
-    const hasDemo = team.members.some((m) => m.demo);
     const editTarget = editingMemberId
       ? team.members.find((m) => m.id === editingMemberId)
       : null;
@@ -1226,11 +1169,6 @@
             <p class="eq-panel-sub">${esc(L("leagueSub"))}</p>
           </div>
           <div style="display:flex;gap:6px;flex-wrap:wrap">
-            ${
-              hasDemo
-                ? `<button class="eq-mini-btn" type="button" id="eq-clear-demo">${esc(L("clearDemo"))}</button>`
-                : `<button class="eq-mini-btn" type="button" id="eq-restore-demo">${esc(L("restoreDemo"))}</button>`
-            }
             <button class="eq-mini-btn" type="button" id="eq-export-csv">⬇ ${esc(L("exportCsv"))}</button>
           </div>
         </div>
@@ -1658,34 +1596,6 @@
         rerender();
       };
     });
-
-    const clearDemoBtn = app.querySelector("#eq-clear-demo");
-    if (clearDemoBtn) {
-      clearDemoBtn.onclick = () => {
-        const team = loadTeam();
-        team.members = team.members.filter((m) => !m.demo);
-        saveTeam(team);
-        editingMemberId = null;
-        U.toast(L("demoCleared"));
-        rerender();
-      };
-    }
-
-    const restoreDemoBtn = app.querySelector("#eq-restore-demo");
-    if (restoreDemoBtn) {
-      restoreDemoBtn.onclick = () => {
-        const team = loadTeam();
-        const existingNames = new Set(team.members.map((m) => (m.name || "").toLowerCase()));
-        DEMO_MEMBERS.forEach((dm) => {
-          if (!existingNames.has(dm.name.toLowerCase())) {
-            team.members.push(Object.assign({}, dm));
-          }
-        });
-        saveTeam(team);
-        U.toast(L("demoRestored"));
-        rerender();
-      };
-    }
 
     const csvBtn = app.querySelector("#eq-export-csv");
     if (csvBtn) {

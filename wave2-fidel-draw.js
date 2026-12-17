@@ -96,7 +96,7 @@
       progressWord: "letras praticadas"
     },
     en: {
-      title: "Ling-Style Fidel Tracing Studio",
+      title: "Fidel Tracing Studio",
       sub: "Trace all 12 core & ejective Fidel families across their 7 vowel orders — smooth on phone touchscreens and desktop trackpads.",
       coachMsg: "Pick a letter family, listen to its sound, and trace it with your finger or mouse. Toggle <b>Memory Test</b> to write from active recall!",
       practicedLabel: "Practiced",

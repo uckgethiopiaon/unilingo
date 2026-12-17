@@ -1,4 +1,4 @@
-/* UniLingo Wave 5 — 500-Word 80/20 Master Vault (160 new items v001-v160 -> 503 unique items / 1,006 neural MP3s) */
+/* UniLingo Wave 5 — Amharic Words (503 unique items / 1,006 neural MP3s) */
 (function () {
   "use strict";
   const U = window.UniLingo;
@@ -41,7 +41,7 @@
   function catMeta(pt) {
     return [
       { id: "all", label: pt ? "Todos" : "All" },
-      { id: "verbs", label: pt ? "Verbos 80/20" : "80/20 Verbs" },
+      { id: "verbs", label: pt ? "Verbos Essenciais" : "Core Verbs" },
       { id: "street", label: pt ? "Rua & Adis" : "Addis Street" },
       { id: "church", label: pt ? "Igreja & Bíblia" : "Church & Bible" },
       { id: "people", label: pt ? "Pessoas & Café" : "People & Buna" },
@@ -52,7 +52,7 @@
 
   function catBadgeLabel(grp, pt) {
     const map = {
-      verbs: pt ? "Verbos 80/20" : "80/20 Verbs",
+      verbs: pt ? "Verbos Essenciais" : "Core Verbs",
       street: pt ? "Rua & Adis" : "Addis Street",
       church: pt ? "Igreja & Bíblia" : "Church & Bible",
       people: pt ? "Pessoas & Café" : "People & Buna",
@@ -87,10 +87,10 @@
   function render() {
     const pt = U.lang() === "pt";
     const total = buildMasterCatalog().length;
-    const title = pt ? "Cofre 80/20 · 500+ Palavras em Amárico" : "80/20 Master Vault · 500+ Amharic Words";
+    const title = pt ? "Palavras em Amárico" : "Amharic Words";
     const sub = pt
-      ? `Busque, filtre e domine todos os ${total} itens essenciais em amárico (${total * 2} áudios neurais): verbos 80/20, rua em Adis, igreja/Bíblia, hospitalidade e 33 lições.`
-      : `Search, filter, and master all ${total} essential Amharic items (${total * 2} neural audio clips): 80/20 verbs, Addis street, church/Bible, hospitality & 33 lessons.`;
+      ? `Busque, filtre e domine todos os ${total} itens essenciais em amárico (${total * 2} áudios neurais): verbos essenciais, rua em Adis, igreja/Bíblia, hospitalidade e 33 lições.`
+      : `Search, filter, and master all ${total} essential Amharic items (${total * 2} neural audio clips): core verbs, Addis street, church/Bible, hospitality & 33 lessons.`;
     const meta = pt ? `${total} itens · ${total * 2} áudios neurais` : `${total} items · ${total * 2} neural clips`;
 
     return (
@@ -161,8 +161,8 @@
       body.innerHTML =
         U.coach(
           pt
-            ? `Anbessa diz: <b>${master.length} palavras e frases com áudio neural!</b> Filtre por categoria (Verbos 80/20, Rua, Igreja, Pessoas) ou pesquise em português, inglês ou Fidel.`
-            : `Anbessa says: <b>${master.length} words & phrases with neural audio!</b> Filter by category (80/20 Verbs, Street, Church, People) or search in English, Portuguese, or Fidel.`,
+            ? `Anbessa diz: <b>${master.length} palavras e frases com áudio neural!</b> Filtre por categoria (Verbos Essenciais, Rua, Igreja, Pessoas) ou pesquise em português, inglês ou Fidel.`
+            : `Anbessa says: <b>${master.length} words & phrases with neural audio!</b> Filter by category (Core Verbs, Street, Church, People) or search in English, Portuguese, or Fidel.`,
           "v001"
         ) +
         `<div class="v500-bar">

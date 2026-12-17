@@ -570,8 +570,8 @@
           ? "Abaixada suavemente para voz em amárico…"
           : "Smoothly ducked for Amharic pronunciation…"
         : pt
-        ? `Ativa · ${mName} (estilo Focus.fm)`
-        : `Active · ${mName} (Focus.fm style)`;
+        ? `Ativa · ${mName}`
+        : `Active · ${mName}`;
     }
   }
 
@@ -1001,7 +1001,7 @@
 <hr style="border:0;border-top:1px solid var(--line);margin:0">
 <div class="w3-set-row">
   <div>
-    <b>🎵 ${pt ? "Música de Estudo (estilo Focus.fm)" : "Learning Music (Focus.fm Style)"}</b>
+    <b>🎵 ${pt ? "Música de Estudo" : "Learning Music"}</b>
     <div class="small mut" id="w3-gamma-status"></div>
   </div>
   <button class="ib ${isRunning ? "p" : ""}" type="button" id="w3-gamma-set-btn" aria-pressed="${isRunning}"></button>

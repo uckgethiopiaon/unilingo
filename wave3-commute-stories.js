@@ -1,4 +1,4 @@
-/* UniLingo Wave 3 · Hands-Free Commute (#commute), Anki Cloze (#cloze) & 2-Min Mini-Stories (#historias) */
+/* UniLingo Wave 3 · Hands-Free Commute (#commute), Context Cloze (#cloze) & 2-Min Mini-Stories (#historias) */
 (function () {
   "use strict";
 
@@ -226,7 +226,7 @@
           <div style="flex:1">
             <div class="lhero-meta">
               <a class="back-lnk" href="#inicio">${pt ? "← Início" : "← Home"}</a>
-              <span class="done-pill">🎧 Pimsleur / Glossika</span>
+              <span class="done-pill">🎧 ${pt ? "Mãos-Livres" : "Hands-Free"}</span>
             </div>
             <h1>${pt ? "Modo Trânsito · Mãos Livres" : "Hands-Free Commute Audio"}</h1>
             <p>${
@@ -262,7 +262,7 @@
       ["hist", pt ? "Ícones Históricos (24)" : "Historical Icons (24)"],
       ["now", pt ? "Celebridades Atuais (24)" : "Modern Icons (24)"],
       ["biblia", pt ? "Púlpito & Bíblia (28)" : "Pulpit Bible (28)"],
-      ["pareto", pt ? "80/20 & Raízes (14)" : "80/20 & Roots (14)"],
+      ["pareto", pt ? "Gramática & Raízes (14)" : "Grammar & Roots (14)"],
       ["mix", pt ? "Mix Completo (Tudo)" : "Full Mix (All)"]
     ];
 
@@ -624,9 +624,9 @@
           <div style="flex:1">
             <div class="lhero-meta">
               <a class="back-lnk" href="#inicio">${pt ? "← Início" : "← Home"}</a>
-              <span class="done-pill">🧩 Anki Cloze · +5 XP</span>
+              <span class="done-pill">🧩 ${pt ? "Lacunas" : "Cloze"} · +5 XP</span>
             </div>
-            <h1>${pt ? "Cloze · Complete a Frase no Contexto" : "Anki Cloze · Fill in the Blank"}</h1>
+            <h1>${pt ? "Cloze · Complete a Frase no Contexto" : "Fill in the Blank · Context"}</h1>
             <p>${
               pt
                 ? "Complete a palavra amárica que falta em frases reais de ditados, diálogos, ícones etíopes e Bíblia de púlpito — com áudio neural completo."

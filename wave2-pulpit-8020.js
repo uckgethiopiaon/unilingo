@@ -612,10 +612,10 @@
     const pCount = (pareto.patterns || []).length;
     const rCount = (pareto.root_families || []).length;
 
-    const title = pt ? "Princípio 80/20 & Raízes Semíticas" : "80/20 Principle & Root Families";
+    const title = pt ? "Gramática Essencial & Raízes Semíticas" : "Core Grammar & Root Families";
     const sub = pt
-      ? "Os 9 padrões gramaticais que destravam 80% da conversa e do púlpito em amárico + 5 famílias de raízes de 3 consoantes."
-      : "The 9 high-leverage grammar patterns that unlock 80% of real Amharic speech & preaching + 5 core 3-consonant Semitic root families.";
+      ? "Os 9 padrões gramaticais que destravam a conversa e o púlpito em amárico + 5 famílias de raízes de 3 consoantes."
+      : "The 9 essential grammar patterns that unlock real Amharic speech & preaching + 5 core 3-consonant Semitic root families.";
 
     return `<div class="w2p-wrap">
       <section class="lhero">
@@ -641,7 +641,7 @@
 
       <div class="ltabs" role="tablist">
         <button class="ltab" type="button" data-ptab="all" aria-pressed="${state.paretoTab === "all"}">✨ ${pt ? "Ver Tudo" : "All"} (${pCount + rCount})</button>
-        <button class="ltab" type="button" data-ptab="patterns" aria-pressed="${state.paretoTab === "patterns"}">📊 ${pt ? "9 Padrões 80/20" : "9 Grammar Patterns"}</button>
+        <button class="ltab" type="button" data-ptab="patterns" aria-pressed="${state.paretoTab === "patterns"}">📊 ${pt ? "9 Padrões Essenciais" : "9 Grammar Patterns"}</button>
         <button class="ltab" type="button" data-ptab="roots" aria-pressed="${state.paretoTab === "roots"}">🌳 ${pt ? "5 Raízes Semíticas" : "5 Semitic Roots"}</button>
       </div>
 
@@ -812,7 +812,7 @@
           if (firstSolve) {
             state.solvedTry[id] = true;
             U.gain(5);
-            U.toast(pt ? "+5 XP · Padrão 80/20 praticado!" : "+5 XP · 80/20 pattern practiced!");
+            U.toast(pt ? "+5 XP · Padrão praticado!" : "+5 XP · Grammar pattern practiced!");
             if (U.feedback) U.feedback(true, { id, xp: 5, el: btn });
           }
           box.querySelectorAll("[data-mopt]").forEach((b) => { b.disabled = true; });
