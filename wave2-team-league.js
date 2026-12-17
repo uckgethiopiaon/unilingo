@@ -280,6 +280,7 @@
       syncPushOk: "Progresso enviado e ranking atualizado!",
       syncPullOk: "Ranking da nuvem atualizado!",
       syncErr: "Não foi possível sincronizar agora. Verifique a conexão e a URL.",
+      syncBlocked: "Sincronização bloqueada — reimplante o Web App no Apps Script com acesso 'Qualquer pessoa'.",
       cloudConnected: "Nuvem conectada",
       cloudNotSet: "Nuvem não configurada",
       syncH: "Sincronização Manual (WhatsApp / Telegram)",
@@ -422,6 +423,7 @@
       syncPushOk: "Progress pushed and leaderboard updated!",
       syncPullOk: "Cloud leaderboard refreshed!",
       syncErr: "Could not sync right now. Check your connection and Web App URL.",
+      syncBlocked: "Sync blocked — redeploy Apps Script Web App with 'Anyone' access.",
       cloudConnected: "Cloud connected",
       cloudNotSet: "Cloud not configured",
       syncH: "Manual Device Sync (WhatsApp / Telegram)",
@@ -962,6 +964,35 @@
     }
   }
 
+  async function parseSyncResponse(res) {
+    const ctype = String((res.headers && res.headers.get && res.headers.get("content-type")) || "").toLowerCase();
+    const raw = await res.text();
+    let data = null;
+    try {
+      data = raw ? JSON.parse(raw) : null;
+    } catch (_) {
+      data = null;
+    }
+    if (!res.ok || !data || typeof data !== "object") {
+      const blocked = res.status === 401 || res.status === 403 || (!ctype.includes("json") && /^\s*</.test(raw));
+      return {
+        ok: false,
+        httpStatus: res.status || 0,
+        blocked,
+        error: blocked ? L("syncBlocked") + (res.status ? " (HTTP " + res.status + ")" : "") : L("syncErr"),
+      };
+    }
+    return data;
+  }
+
+  function finishSyncError(errMsg, opts, fallbackErr) {
+    syncStatus = { kind: "err", msg: errMsg, at: Date.now() };
+    if ((!opts || !opts.silent) && window.UniLingo && window.UniLingo.toast) {
+      window.UniLingo.toast(errMsg);
+    }
+    return { ok: false, error: fallbackErr || errMsg };
+  }
+
   async function syncPush(opts) {
     const options = opts || {};
     const U = window.UniLingo;
@@ -1007,7 +1038,7 @@
         headers: { "Content-Type": "text/plain;charset=utf-8" },
         body: JSON.stringify(payload),
       });
-      const data = await res.json();
+      const data = await parseSyncResponse(res);
       if (data && data.ok) {
         if (Array.isArray(data.members)) mergeRemoteMembers(data.members);
         syncStatus = { kind: "ok", msg: L("syncPushOk"), at: Date.now() };
@@ -1015,13 +1046,10 @@
         return data;
       }
       const errMsg = (data && (data.message || data.error)) || L("syncErr");
-      syncStatus = { kind: "err", msg: errMsg, at: Date.now() };
-      if (!options.silent && U && U.toast) U.toast(errMsg);
+      finishSyncError(errMsg, options);
       return data || { ok: false, error: "sync_rejected" };
     } catch (err) {
-      syncStatus = { kind: "err", msg: L("syncErr"), at: Date.now() };
-      if (!options.silent && U && U.toast) U.toast(L("syncErr"));
-      return { ok: false, error: String(err && err.message ? err.message : err) };
+      return finishSyncError(L("syncErr"), options, String(err && err.message ? err.message : err));
     } finally {
       syncInFlight = false;
       if (!options.skipRerender) refreshEquipeViewIfOpen();
@@ -1046,21 +1074,18 @@
     if (!options.skipRerender) refreshEquipeViewIfOpen();
     try {
       const res = await fetch(reqUrl, { method: "GET" });
-      const data = await res.json();
+      const data = await parseSyncResponse(res);
       if (data && data.ok && Array.isArray(data.members)) {
         mergeRemoteMembers(data.members);
         syncStatus = { kind: "ok", msg: L("syncPullOk"), at: Date.now() };
         if (!options.silent && U && U.toast) U.toast(L("syncPullOk"));
         return data;
       }
-      const errMsg = (data && data.error) || L("syncErr");
-      syncStatus = { kind: "err", msg: errMsg, at: Date.now() };
-      if (!options.silent && U && U.toast) U.toast(errMsg);
+      const errMsg = (data && (data.message || data.error)) || L("syncErr");
+      finishSyncError(errMsg, options);
       return data || { ok: false, error: "pull_failed" };
     } catch (err) {
-      syncStatus = { kind: "err", msg: L("syncErr"), at: Date.now() };
-      if (!options.silent && U && U.toast) U.toast(L("syncErr"));
-      return { ok: false, error: String(err && err.message ? err.message : err) };
+      return finishSyncError(L("syncErr"), options, String(err && err.message ? err.message : err));
     } finally {
       syncInFlight = false;
       if (!options.skipRerender) refreshEquipeViewIfOpen();
@@ -1189,7 +1214,7 @@
     }, 300);
   }
 
-  /* ---------- Anki-Style Spaced Repetition (SM-2) ---------- */
+  /* ---------- Spaced Repetition (SM-2) ---------- */
   const STARTER_IDS = [
     "g01",
     "g02",

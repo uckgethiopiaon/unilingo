@@ -372,6 +372,13 @@
     });
   }
 
+  function revokeRecUrl() {
+    if (state.recUrl) {
+      try { URL.revokeObjectURL(state.recUrl); } catch (_) {}
+      state.recUrl = null;
+    }
+  }
+
   function stopShadowing() {
     clearInterval(shadowTimer);
     shadowTimer = null;
@@ -428,7 +435,7 @@
       b.onclick = () => {
         stopShadowing();
         state.shadowIdx = Number(b.dataset.shIdx) || 0;
-        state.recUrl = null;
+        revokeRecUrl();
         rerender();
       };
     });
@@ -451,7 +458,7 @@
           rerender();
           return;
         }
-        state.recUrl = null;
+        revokeRecUrl();
         state.recording = true;
         state.countdown = 5;
 
@@ -463,10 +470,11 @@
             activeRecorder.ondataavailable = e => { if (e.data && e.data.size > 0) chunks.push(e.data); };
             activeRecorder.onstop = () => {
               if (chunks.length) {
+                revokeRecUrl();
                 const blob = new Blob(chunks, { type: activeRecorder.mimeType || "audio/webm" });
                 state.recUrl = URL.createObjectURL(blob);
               }
-              rerender();
+              if (document.getElementById("mn-rec-timer")) rerender();
             };
             activeRecorder.start();
             state.mediaMode = "mic";
@@ -485,6 +493,10 @@
         recBtn.textContent = pt ? "Parar" : "Stop";
 
         shadowTimer = setInterval(() => {
+          if (!document.getElementById("mn-rec-timer")) {
+            stopShadowing();
+            return;
+          }
           state.countdown--;
           const b = document.getElementById("mn-rec-timer");
           if (b) b.textContent = Math.max(0, state.countdown) + "s";
@@ -513,6 +525,7 @@
     injectStyles();
     injectCardEmblems();
     window.addEventListener("unilingo:render", injectCardEmblems);
+    window.addEventListener("hashchange", stopShadowing);
   }
 
   if (document.readyState === "loading") {

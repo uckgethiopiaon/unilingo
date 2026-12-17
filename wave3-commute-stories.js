@@ -524,7 +524,7 @@
   }
 
   /* ══════════════════════════════════════════════════════════════════
-   * VIEW 2: window.UniLingoViews["cloze"] — Anki Cloze Fill-in-the-Blank
+   * VIEW 2: window.UniLingoViews["cloze"] — Cloze Fill-in-the-Blank
    * ══════════════════════════════════════════════════════════════════ */
   const clozeState = {
     filter: "all",

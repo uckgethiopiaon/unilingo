@@ -2,113 +2,11 @@
 (function () {
   'use strict';
 
-  const CACHE_NAME = 'unilingo-v10';
+  const CACHE_NAME = 'unilingo-v11';
   const SYNC_URL_KEY = 'unilingo-sync-url-v1';
 
-  // Fallback list (live count is computed dynamically from window.UniLingo.BY -> 1,006 MP3s)
-  const AUDIO_FILES = [
-    "c01.mp3","c01_ice.mp3","c01_ice_s.mp3","c01_s.mp3","c02.mp3","c02_ice.mp3","c02_ice_s.mp3","c02_s.mp3","c03.mp3","c03_ice.mp3",
-    "c03_ice_s.mp3","c03_s.mp3","c04.mp3","c04_ice.mp3","c04_ice_s.mp3","c04_s.mp3","c05.mp3","c05_ice.mp3","c05_ice_s.mp3","c05_s.mp3",
-    "c06.mp3","c06_ice.mp3","c06_ice_s.mp3","c06_s.mp3","c07.mp3","c07_ice.mp3","c07_ice_s.mp3","c07_s.mp3","c08.mp3","c08_ice.mp3",
-    "c08_ice_s.mp3","c08_s.mp3","c09.mp3","c09_ice.mp3","c09_ice_s.mp3","c09_s.mp3","c10.mp3","c10_ice.mp3","c10_ice_s.mp3","c10_s.mp3",
-    "c11.mp3","c11_ice.mp3","c11_ice_s.mp3","c11_s.mp3","c12.mp3","c12_ice.mp3","c12_ice_s.mp3","c12_s.mp3","d1.mp3","d1_s.mp3",
-    "d2.mp3","d2_s.mp3","d3.mp3","d3_s.mp3","d4.mp3","d4_s.mp3","d5.mp3","d5_s.mp3","d6.mp3","d6_s.mp3",
-    "d7.mp3","d7_s.mp3","d8.mp3","d8_s.mp3","d9.mp3","d9_s.mp3","g01.mp3","g01_s.mp3","g02.mp3","g02_s.mp3",
-    "g03.mp3","g03_s.mp3","g04.mp3","g04_s.mp3","g05.mp3","g05_s.mp3","g06.mp3","g06_s.mp3","g07.mp3","g07_s.mp3",
-    "g08.mp3","g08_s.mp3","g09.mp3","g09_s.mp3","g10.mp3","g10_s.mp3","g11.mp3","g11_s.mp3","g12.mp3","g12_s.mp3",
-    "g13.mp3","g13_s.mp3","g14.mp3","g14_s.mp3","g15.mp3","g15_s.mp3","g16.mp3","g16_s.mp3","g17.mp3","g17_s.mp3",
-    "g18.mp3","g18_s.mp3","g19.mp3","g19_s.mp3","g20.mp3","g20_s.mp3","g21.mp3","g21_s.mp3","g22.mp3","g22_s.mp3",
-    "g23.mp3","g23_s.mp3","g24.mp3","g24_s.mp3","h01.mp3","h01_ice.mp3","h01_ice_s.mp3","h01_s.mp3","h02.mp3","h02_ice.mp3",
-    "h02_ice_s.mp3","h02_s.mp3","h03.mp3","h03_ice.mp3","h03_ice_s.mp3","h03_s.mp3","h04.mp3","h04_ice.mp3","h04_ice_s.mp3","h04_s.mp3",
-    "h05.mp3","h05_ice.mp3","h05_ice_s.mp3","h05_s.mp3","h06.mp3","h06_ice.mp3","h06_ice_s.mp3","h06_s.mp3","h07.mp3","h07_ice.mp3",
-    "h07_ice_s.mp3","h07_s.mp3","h08.mp3","h08_ice.mp3","h08_ice_s.mp3","h08_s.mp3","h09.mp3","h09_ice.mp3","h09_ice_s.mp3","h09_s.mp3",
-    "h10.mp3","h10_ice.mp3","h10_ice_s.mp3","h10_s.mp3","h11.mp3","h11_ice.mp3","h11_ice_s.mp3","h11_s.mp3","h12.mp3","h12_ice.mp3",
-    "h12_ice_s.mp3","h12_s.mp3","k01.mp3","k01_s.mp3","k02.mp3","k02_s.mp3","k03.mp3","k03_s.mp3","k04.mp3","k04_s.mp3",
-    "k05.mp3","k05_s.mp3","k06.mp3","k06_s.mp3","k07.mp3","k07_s.mp3","k08.mp3","k08_s.mp3","k09.mp3","k09_s.mp3",
-    "l02_1.mp3","l02_1_s.mp3","l02_2.mp3","l02_2_s.mp3","l02_3.mp3","l02_3_s.mp3","l02_4.mp3","l02_4_s.mp3","l02_5.mp3","l02_5_s.mp3",
-    "l02_6.mp3","l02_6_s.mp3","l03_1.mp3","l03_1_s.mp3","l03_2.mp3","l03_2_s.mp3","l03_3.mp3","l03_3_s.mp3","l03_4.mp3","l03_4_s.mp3",
-    "l03_5.mp3","l03_5_s.mp3","l03_6.mp3","l03_6_s.mp3","l04_1.mp3","l04_1_s.mp3","l04_2.mp3","l04_2_s.mp3","l04_3.mp3","l04_3_s.mp3",
-    "l04_4.mp3","l04_4_s.mp3","l04_5.mp3","l04_5_s.mp3","l04_6.mp3","l04_6_s.mp3","l05_1.mp3","l05_1_s.mp3","l05_2.mp3","l05_2_s.mp3",
-    "l05_3.mp3","l05_3_s.mp3","l05_4.mp3","l05_4_s.mp3","l05_5.mp3","l05_5_s.mp3","l05_6.mp3","l05_6_s.mp3","l06_1.mp3","l06_1_s.mp3",
-    "l06_2.mp3","l06_2_s.mp3","l06_3.mp3","l06_3_s.mp3","l06_4.mp3","l06_4_s.mp3","l06_5.mp3","l06_5_s.mp3","l06_6.mp3","l06_6_s.mp3",
-    "l07_1.mp3","l07_1_s.mp3","l07_2.mp3","l07_2_s.mp3","l07_3.mp3","l07_3_s.mp3","l07_4.mp3","l07_4_s.mp3","l07_5.mp3","l07_5_s.mp3",
-    "l07_6.mp3","l07_6_s.mp3","l08_1.mp3","l08_1_s.mp3","l08_2.mp3","l08_2_s.mp3","l08_3.mp3","l08_3_s.mp3","l08_4.mp3","l08_4_s.mp3",
-    "l08_5.mp3","l08_5_s.mp3","l08_6.mp3","l08_6_s.mp3","l09_1.mp3","l09_1_s.mp3","l09_2.mp3","l09_2_s.mp3","l09_3.mp3","l09_3_s.mp3",
-    "l09_4.mp3","l09_4_s.mp3","l09_5.mp3","l09_5_s.mp3","l09_6.mp3","l09_6_s.mp3","l1.mp3","l10_1.mp3","l10_1_s.mp3","l10_2.mp3",
-    "l10_2_s.mp3","l10_3.mp3","l10_3_s.mp3","l10_4.mp3","l10_4_s.mp3","l10_5.mp3","l10_5_s.mp3","l10_6.mp3","l10_6_s.mp3","l11_1.mp3",
-    "l11_1_s.mp3","l11_2.mp3","l11_2_s.mp3","l11_3.mp3","l11_3_s.mp3","l11_4.mp3","l11_4_s.mp3","l11_5.mp3","l11_5_s.mp3","l11_6.mp3",
-    "l11_6_s.mp3","l12_1.mp3","l12_1_s.mp3","l12_2.mp3","l12_2_s.mp3","l12_3.mp3","l12_3_s.mp3","l12_4.mp3","l12_4_s.mp3","l12_5.mp3",
-    "l12_5_s.mp3","l12_6.mp3","l12_6_s.mp3","l13_1.mp3","l13_1_s.mp3","l13_2.mp3","l13_2_s.mp3","l13_3.mp3","l13_3_s.mp3","l13_4.mp3",
-    "l13_4_s.mp3","l13_5.mp3","l13_5_s.mp3","l13_6.mp3","l13_6_s.mp3","l14_1.mp3","l14_1_s.mp3","l14_2.mp3","l14_2_s.mp3","l14_3.mp3",
-    "l14_3_s.mp3","l14_4.mp3","l14_4_s.mp3","l14_5.mp3","l14_5_s.mp3","l14_6.mp3","l14_6_s.mp3","l15_1.mp3","l15_1_s.mp3","l15_2.mp3",
-    "l15_2_s.mp3","l15_3.mp3","l15_3_s.mp3","l15_4.mp3","l15_4_s.mp3","l15_5.mp3","l15_5_s.mp3","l15_6.mp3","l15_6_s.mp3","l16_1.mp3",
-    "l16_1_s.mp3","l16_2.mp3","l16_2_s.mp3","l16_3.mp3","l16_3_s.mp3","l16_4.mp3","l16_4_s.mp3","l16_5.mp3","l16_5_s.mp3","l16_6.mp3",
-    "l16_6_s.mp3","l17_1.mp3","l17_1_s.mp3","l17_2.mp3","l17_2_s.mp3","l17_3.mp3","l17_3_s.mp3","l17_4.mp3","l17_4_s.mp3","l17_5.mp3",
-    "l17_5_s.mp3","l17_6.mp3","l17_6_s.mp3","l18_1.mp3","l18_1_s.mp3","l18_2.mp3","l18_2_s.mp3","l18_3.mp3","l18_3_s.mp3","l18_4.mp3",
-    "l18_4_s.mp3","l18_5.mp3","l18_5_s.mp3","l18_6.mp3","l18_6_s.mp3","l19_1.mp3","l19_1_s.mp3","l19_2.mp3","l19_2_s.mp3","l19_3.mp3",
-    "l19_3_s.mp3","l19_4.mp3","l19_4_s.mp3","l19_5.mp3","l19_5_s.mp3","l19_6.mp3","l19_6_s.mp3","l1_s.mp3","l2.mp3","l20_1.mp3",
-    "l20_1_s.mp3","l20_2.mp3","l20_2_s.mp3","l20_3.mp3","l20_3_s.mp3","l20_4.mp3","l20_4_s.mp3","l20_5.mp3","l20_5_s.mp3","l20_6.mp3",
-    "l20_6_s.mp3","l21_1.mp3","l21_1_s.mp3","l21_2.mp3","l21_2_s.mp3","l21_3.mp3","l21_3_s.mp3","l21_4.mp3","l21_4_s.mp3","l21_5.mp3",
-    "l21_5_s.mp3","l21_6.mp3","l21_6_s.mp3","l22_1.mp3","l22_1_s.mp3","l22_2.mp3","l22_2_s.mp3","l22_3.mp3","l22_3_s.mp3","l22_4.mp3",
-    "l22_4_s.mp3","l22_5.mp3","l22_5_s.mp3","l22_6.mp3","l22_6_s.mp3","l23_1.mp3","l23_1_s.mp3","l23_2.mp3","l23_2_s.mp3","l23_3.mp3",
-    "l23_3_s.mp3","l23_4.mp3","l23_4_s.mp3","l23_5.mp3","l23_5_s.mp3","l23_6.mp3","l23_6_s.mp3","l24_1.mp3","l24_1_s.mp3","l24_2.mp3",
-    "l24_2_s.mp3","l24_3.mp3","l24_3_s.mp3","l24_4.mp3","l24_4_s.mp3","l24_5.mp3","l24_5_s.mp3","l24_6.mp3","l24_6_s.mp3","l25_1.mp3",
-    "l25_1_s.mp3","l25_2.mp3","l25_2_s.mp3","l25_3.mp3","l25_3_s.mp3","l25_4.mp3","l25_4_s.mp3","l25_5.mp3","l25_5_s.mp3","l25_6.mp3",
-    "l25_6_s.mp3","l26_1.mp3","l26_1_s.mp3","l26_2.mp3","l26_2_s.mp3","l26_3.mp3","l26_3_s.mp3","l26_4.mp3","l26_4_s.mp3","l26_5.mp3",
-    "l26_5_s.mp3","l26_6.mp3","l26_6_s.mp3","l27_1.mp3","l27_1_s.mp3","l27_2.mp3","l27_2_s.mp3","l27_3.mp3","l27_3_s.mp3","l27_4.mp3",
-    "l27_4_s.mp3","l27_5.mp3","l27_5_s.mp3","l27_6.mp3","l27_6_s.mp3","l28_1.mp3","l28_1_s.mp3","l28_2.mp3","l28_2_s.mp3","l28_3.mp3",
-    "l28_3_s.mp3","l28_4.mp3","l28_4_s.mp3","l28_5.mp3","l28_5_s.mp3","l28_6.mp3","l28_6_s.mp3","l29_1.mp3","l29_1_s.mp3","l29_2.mp3",
-    "l29_2_s.mp3","l29_3.mp3","l29_3_s.mp3","l29_4.mp3","l29_4_s.mp3","l29_5.mp3","l29_5_s.mp3","l29_6.mp3","l29_6_s.mp3","l2_s.mp3",
-    "l3.mp3","l30_1.mp3","l30_1_s.mp3","l30_2.mp3","l30_2_s.mp3","l30_3.mp3","l30_3_s.mp3","l30_4.mp3","l30_4_s.mp3","l30_5.mp3",
-    "l30_5_s.mp3","l30_6.mp3","l30_6_s.mp3","l3_s.mp3","l4.mp3","l4_s.mp3","l5.mp3","l5_s.mp3","l6.mp3","l6_s.mp3",
-    "l7.mp3","l7_s.mp3","lg01.mp3","lg01_s.mp3","lg02.mp3","lg02_s.mp3","lg03.mp3","lg03_s.mp3","lg04.mp3","lg04_s.mp3",
-    "lg05.mp3","lg05_s.mp3","lg06.mp3","lg06_s.mp3","lg07.mp3","lg07_s.mp3","lg08.mp3","lg08_s.mp3","m1.mp3","m1_s.mp3",
-    "m6.mp3","m6_s.mp3","mp01.mp3","mp01_s.mp3","mp02.mp3","mp02_s.mp3","mp03.mp3","mp03_s.mp3","mp04.mp3","mp04_s.mp3",
-    "mp05.mp3","mp05_s.mp3","mp06.mp3","mp06_s.mp3","op01.mp3","op01_s.mp3","op02.mp3","op02_s.mp3","op03.mp3","op03_s.mp3",
-    "op04.mp3","op04_s.mp3","p01.mp3","p01_cr.mp3","p01_cr_s.mp3","p01_s.mp3","p02.mp3","p02_cr.mp3","p02_cr_s.mp3","p02_s.mp3",
-    "p03.mp3","p03_cr.mp3","p03_cr_s.mp3","p03_s.mp3","p04.mp3","p04_cr.mp3","p04_cr_s.mp3","p04_s.mp3","p05.mp3","p05_cr.mp3",
-    "p05_cr_s.mp3","p05_s.mp3","p06.mp3","p06_cr.mp3","p06_cr_s.mp3","p06_s.mp3","p07.mp3","p07_cr.mp3","p07_cr_s.mp3","p07_s.mp3",
-    "p08.mp3","p08_cr.mp3","p08_cr_s.mp3","p08_s.mp3","p09.mp3","p09_cr.mp3","p09_cr_s.mp3","p09_s.mp3","p10.mp3","p10_cr.mp3",
-    "p10_cr_s.mp3","p10_s.mp3","p11.mp3","p11_cr.mp3","p11_cr_s.mp3","p11_s.mp3","p12.mp3","p12_cr.mp3","p12_cr_s.mp3","p12_s.mp3",
-    "p13.mp3","p13_cr.mp3","p13_cr_s.mp3","p13_s.mp3","p14.mp3","p14_cr.mp3","p14_cr_s.mp3","p14_s.mp3","r01.mp3","r01_s.mp3",
-    "r02.mp3","r02_s.mp3","r03.mp3","r03_s.mp3","r04.mp3","r04_s.mp3","r05.mp3","r05_s.mp3","s01.mp3","s01_s.mp3",
-    "s02.mp3","s02_s.mp3","s03.mp3","s03_s.mp3","s04.mp3","s04_s.mp3","s05.mp3","s05_s.mp3","s06.mp3","s06_s.mp3",
-    "s07.mp3","s07_s.mp3","s08.mp3","s08_s.mp3","s09.mp3","s09_s.mp3","s1.mp3","s10.mp3","s10_s.mp3","s11.mp3",
-    "s11_s.mp3","s12.mp3","s12_s.mp3","s13.mp3","s13_s.mp3","s14.mp3","s14_s.mp3","s15.mp3","s15_s.mp3","s1_s.mp3",
-    "sh01.mp3","sh01_s.mp3","sh02.mp3","sh02_s.mp3","sh03.mp3","sh03_s.mp3","v001.mp3","v001_s.mp3","v002.mp3","v002_s.mp3",
-    "v003.mp3","v003_s.mp3","v004.mp3","v004_s.mp3","v005.mp3","v005_s.mp3","v006.mp3","v006_s.mp3","v007.mp3","v007_s.mp3",
-    "v008.mp3","v008_s.mp3","v009.mp3","v009_s.mp3","v010.mp3","v010_s.mp3","v011.mp3","v011_s.mp3","v012.mp3","v012_s.mp3",
-    "v013.mp3","v013_s.mp3","v014.mp3","v014_s.mp3","v015.mp3","v015_s.mp3","v016.mp3","v016_s.mp3","v017.mp3","v017_s.mp3",
-    "v018.mp3","v018_s.mp3","v019.mp3","v019_s.mp3","v020.mp3","v020_s.mp3","v021.mp3","v021_s.mp3","v022.mp3","v022_s.mp3",
-    "v023.mp3","v023_s.mp3","v024.mp3","v024_s.mp3","v025.mp3","v025_s.mp3","v026.mp3","v026_s.mp3","v027.mp3","v027_s.mp3",
-    "v028.mp3","v028_s.mp3","v029.mp3","v029_s.mp3","v030.mp3","v030_s.mp3","v031.mp3","v031_s.mp3","v032.mp3","v032_s.mp3",
-    "v033.mp3","v033_s.mp3","v034.mp3","v034_s.mp3","v035.mp3","v035_s.mp3","v036.mp3","v036_s.mp3","v037.mp3","v037_s.mp3",
-    "v038.mp3","v038_s.mp3","v039.mp3","v039_s.mp3","v040.mp3","v040_s.mp3","v041.mp3","v041_s.mp3","v042.mp3","v042_s.mp3",
-    "v043.mp3","v043_s.mp3","v044.mp3","v044_s.mp3","v045.mp3","v045_s.mp3","v046.mp3","v046_s.mp3","v047.mp3","v047_s.mp3",
-    "v048.mp3","v048_s.mp3","v049.mp3","v049_s.mp3","v050.mp3","v050_s.mp3","v051.mp3","v051_s.mp3","v052.mp3","v052_s.mp3",
-    "v053.mp3","v053_s.mp3","v054.mp3","v054_s.mp3","v055.mp3","v055_s.mp3","v056.mp3","v056_s.mp3","v057.mp3","v057_s.mp3",
-    "v058.mp3","v058_s.mp3","v059.mp3","v059_s.mp3","v060.mp3","v060_s.mp3","v061.mp3","v061_s.mp3","v062.mp3","v062_s.mp3",
-    "v063.mp3","v063_s.mp3","v064.mp3","v064_s.mp3","v065.mp3","v065_s.mp3","v066.mp3","v066_s.mp3","v067.mp3","v067_s.mp3",
-    "v068.mp3","v068_s.mp3","v069.mp3","v069_s.mp3","v070.mp3","v070_s.mp3","v071.mp3","v071_s.mp3","v072.mp3","v072_s.mp3",
-    "v073.mp3","v073_s.mp3","v074.mp3","v074_s.mp3","v075.mp3","v075_s.mp3","v076.mp3","v076_s.mp3","v077.mp3","v077_s.mp3",
-    "v078.mp3","v078_s.mp3","v079.mp3","v079_s.mp3","v080.mp3","v080_s.mp3","v081.mp3","v081_s.mp3","v082.mp3","v082_s.mp3",
-    "v083.mp3","v083_s.mp3","v084.mp3","v084_s.mp3","v085.mp3","v085_s.mp3","v086.mp3","v086_s.mp3","v087.mp3","v087_s.mp3",
-    "v088.mp3","v088_s.mp3","v089.mp3","v089_s.mp3","v090.mp3","v090_s.mp3","v091.mp3","v091_s.mp3","v092.mp3","v092_s.mp3",
-    "v093.mp3","v093_s.mp3","v094.mp3","v094_s.mp3","v095.mp3","v095_s.mp3","v096.mp3","v096_s.mp3","v097.mp3","v097_s.mp3",
-    "v098.mp3","v098_s.mp3","v099.mp3","v099_s.mp3","v100.mp3","v100_s.mp3","v101.mp3","v101_s.mp3","v102.mp3","v102_s.mp3",
-    "v103.mp3","v103_s.mp3","v104.mp3","v104_s.mp3","v105.mp3","v105_s.mp3","v106.mp3","v106_s.mp3","v107.mp3","v107_s.mp3",
-    "v108.mp3","v108_s.mp3","v109.mp3","v109_s.mp3","v110.mp3","v110_s.mp3","v111.mp3","v111_s.mp3","v112.mp3","v112_s.mp3",
-    "v113.mp3","v113_s.mp3","v114.mp3","v114_s.mp3","v115.mp3","v115_s.mp3","v116.mp3","v116_s.mp3","v117.mp3","v117_s.mp3",
-    "v118.mp3","v118_s.mp3","v119.mp3","v119_s.mp3","v120.mp3","v120_s.mp3","v121.mp3","v121_s.mp3","v122.mp3","v122_s.mp3",
-    "v123.mp3","v123_s.mp3","v124.mp3","v124_s.mp3","v125.mp3","v125_s.mp3","v126.mp3","v126_s.mp3","v127.mp3","v127_s.mp3",
-    "v128.mp3","v128_s.mp3","v129.mp3","v129_s.mp3","v130.mp3","v130_s.mp3","v131.mp3","v131_s.mp3","v132.mp3","v132_s.mp3",
-    "v133.mp3","v133_s.mp3","v134.mp3","v134_s.mp3","v135.mp3","v135_s.mp3","v136.mp3","v136_s.mp3","v137.mp3","v137_s.mp3",
-    "v138.mp3","v138_s.mp3","v139.mp3","v139_s.mp3","v140.mp3","v140_s.mp3","v141.mp3","v141_s.mp3","v142.mp3","v142_s.mp3",
-    "v143.mp3","v143_s.mp3","v144.mp3","v144_s.mp3","v145.mp3","v145_s.mp3","v146.mp3","v146_s.mp3","v147.mp3","v147_s.mp3",
-    "v148.mp3","v148_s.mp3","v149.mp3","v149_s.mp3","v150.mp3","v150_s.mp3","v151.mp3","v151_s.mp3","v152.mp3","v152_s.mp3",
-    "v153.mp3","v153_s.mp3","v154.mp3","v154_s.mp3","v155.mp3","v155_s.mp3","v156.mp3","v156_s.mp3","v157.mp3","v157_s.mp3",
-    "v158.mp3","v158_s.mp3","v159.mp3","v159_s.mp3","v160.mp3","v160_s.mp3"
-  ];
+  // Live audio list is derived dynamically from window.UniLingo.BY (1,006 MP3s) in getAudioFiles()
+  const AUDIO_FILES = [];
 
   /* =========================================================================
    * 1. Tiny, Zero-Dependency QR Code SVG Generator (ISO/IEC 18004, EC Level M)
@@ -1085,6 +983,6 @@
       getShareUrl
     };
   } else if (typeof module !== 'undefined' && module.exports) {
-    module.exports = { makeQRSvg, encodeQRMatrix, AUDIO_FILES };
+    module.exports = { makeQRSvg, encodeQRMatrix, AUDIO_FILES, getAudioFiles };
   }
 })();

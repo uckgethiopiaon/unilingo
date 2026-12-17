@@ -1,4 +1,4 @@
-/* UniLingo Wave 3 · NLP Memory Anchors (VAK) + Focus.fm-Style Generative Brain Learning Music
+/* UniLingo Wave 3 · NLP Memory Anchors (VAK) + Generative Brain Learning Music
  * Zero external dependencies, bilingual PT + EN, 3 focus presets, auto-ducking on every Amharic audio clip.
  */
 (function () {

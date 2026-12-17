@@ -1,4 +1,4 @@
-/* UniLingo Wave 2 · Pulpit & Bible Principles (#biblia) + 80/20 Principle & Root Families (#8020) */
+/* UniLingo Wave 2 · Pulpit & Bible Principles (#biblia) + Core Grammar & Root Families (#8020) */
 (function () {
   "use strict";
 
@@ -39,7 +39,7 @@
 .w2p-hidden-resp{filter:blur(6px);user-select:none;transition:filter .2s}
 .w2p-hidden-resp.rev{filter:none}
 
-/* 80/20 Pareto Pattern Cards */
+/* Core Grammar Pattern Cards */
 .w2p-pat-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:6px}
 .w2p-rank{display:inline-flex;align-items:center;justify-content:center;min-width:34px;height:30px;padding:0 10px;border-radius:99px;background:var(--g);color:#fff;font-size:13px;font-weight:800}
 .w2p-cov-wrap{display:flex;align-items:center;gap:8px;flex:1;min-width:140px;max-width:260px}
@@ -156,7 +156,7 @@
     });
   }
 
-  /* ── Try-It-Now mini-drills for all 9 Pareto 80/20 patterns ────── */
+  /* ── Try-It-Now mini-drills for all 9 Core Grammar patterns ────── */
   const PARETO_DRILLS = {
     k01: {
       q_pt: "Na ordem SOV do amárico, onde fica o verbo em “Deus ama o mundo”?",
@@ -601,7 +601,7 @@
   }
 
   /* ══════════════════════════════════════════════════════════════════
-   * VIEW 2: window.UniLingoViews["8020"] — 80/20 Principle & Root Families
+   * VIEW 2: window.UniLingoViews["8020"] — Core Grammar & Root Families
    * ══════════════════════════════════════════════════════════════════ */
   function render8020() {
     injectStyles();
