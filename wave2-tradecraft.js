@@ -261,8 +261,10 @@
   function getOpDialogues() {
     return {
       op01: {
-        scene_pt: "Porta da Igreja · Domingo 10h (Novo Visitante)",
-        scene_en: "Church Door · Sunday 10am (New Visitor)",
+        scene_pt: "Porta da Igreja · Piassa & Museu da Vitória de Adwa (Adis Abeba)",
+        scene_en: "Church Door · Piassa & Adwa Victory Memorial Museum (Addis Ababa)",
+        landmark_pt: "📍 Adis Abeba · Piassa & Museu de Adwa: o coração histórico da capital, onde famílias se reúnem aos domingos após cruzar a cidade.",
+        landmark_en: "📍 Addis Ababa · Piassa & Adwa Museum: the historic heart of the capital where families gather on Sunday mornings.",
         turns: [
           {
             partner_id: "g01",
@@ -273,8 +275,8 @@
             q_pt: "Como você acolhe o visitante com calor etíope?",
             q_en: "How do you welcome the visitor warmly?",
             opts: [
-              { am: "እንኳን ደህና መጡ! ስምዎ ማን ነው?", tr: "inkwan dehna met'u! simwo man new?", pt: "Seja muito bem-vindo! Qual é o seu nome?", en: "Welcome! What is your name?", ok: true },
-              { am: "ደህና ይሁኑ!", tr: "dehna yihunu!", pt: "Tchau, fique bem!", en: "Goodbye, stay well!", ok: false },
+              { am: "እንኳን ደህና መጣህ! ስምህ ማን ነው?", tr: "inkwan dehna met'ah! simih man new?", pt: "Seja muito bem-vindo! Qual é o seu nome?", en: "Welcome! What is your name?", ok: true },
+              { am: "ደህና ሁን!", tr: "dehna hun!", pt: "Tchau, fique bem!", en: "Goodbye, stay well!", ok: false },
               { am: "አልገባኝም።", tr: "al-ge-ba-nyim.", pt: "Não entendi.", en: "I don't understand.", ok: false }
             ]
           },
@@ -288,7 +290,7 @@
             q_en: "What is the natural response after hearing their name?",
             opts: [
               { am: "ደስ ብሎኛል ዳዊት! እንዴት ነህ?", tr: "des bilognal Dawit! indet neh?", pt: "Prazer, Dawit! Como você está?", en: "Nice to meet you, Dawit! How are you?", ok: true },
-              { am: "ቀስ ብለው ይናገሩ።", tr: "q'es bilew yinageru.", pt: "Fale devagar.", en: "Speak slowly.", ok: false },
+              { am: "ቀስ ብላችሁ ተናገሩ።", tr: "q'es bilachihu tenageru.", pt: "Falem devagar.", en: "Speak slowly (plural).", ok: false },
               { am: "ደረሰኝ እፈልጋለሁ።", tr: "dereseny ifelligallehu.", pt: "Preciso de recibo.", en: "I need a receipt.", ok: false }
             ]
           },
@@ -309,20 +311,22 @@
         ]
       },
       op02: {
-        scene_pt: "Sala Pastoral · Apresentação e Aconselhamento 1-a-1",
-        scene_en: "Pastoral Room · Pastor Intro & 1-on-1 Counseling",
+        scene_pt: "Sala Pastoral · Bishoftu (Lagos de Cratera) & Adama",
+        scene_en: "Pastoral Room · Bishoftu Crater Lakes & Adama",
+        landmark_pt: "📍 Bishoftu & Adama: a 45–90 km de Adis pelo Vale do Rift — famílias viajam entre os lagos de Bishoftu e o comércio de Adama.",
+        landmark_en: "📍 Bishoftu & Adama: 45–90 km southeast along the Rift Valley — families move between Bishoftu's crater lakes and Adama's busy hub.",
         turns: [
           {
-            partner_id: "g05",
-            partner_am: "ጤና ይስጥልኝ ፓስተር፣ እንዴት ነዎት?",
-            partner_tr: "t'ena yist'ilign pastor, indet newot?",
-            partner_pt: "Olá pastor, como vai o senhor?",
+            partner_id: "g03",
+            partner_am: "ጤና ይስጥልኝ ፓስተር፣ እንዴት ነህ?",
+            partner_tr: "t'ena yist'ilign pastor, indet neh?",
+            partner_pt: "Olá pastor, como você está?",
             partner_en: "Hello pastor, how are you?",
             q_pt: "Responda com fé e pergunte pela família:",
             q_en: "Respond with faith and ask about their family:",
             opts: [
               { am: "እግዚአብሔር ይመስገን! ቤተሰብ እንዴት ነው? ምን ልርዳህ?", tr: "igziabher yimesgen! beteseb indet new? min lirdah?", pt: "Graças a Deus! Como está a família? Como posso ajudar?", en: "Thank God! How is the family? How can I help?", ok: true },
-              { am: "ስምዎ ማን ነው?", tr: "simwo man new?", pt: "Qual é o seu nome?", en: "What is your name?", ok: false },
+              { am: "ስምህ ማን ነው?", tr: "simih man new?", pt: "Qual é o seu nome?", en: "What is your name?", ok: false },
               { am: "ቻው!", tr: "chaw!", pt: "Tchau!", en: "Bye!", ok: false }
             ]
           },
@@ -357,14 +361,16 @@
         ]
       },
       op03: {
-        scene_pt: "Lotação (Minibus) e Vizinho Ortodoxo · Adis Abeba",
-        scene_en: "Minibus & Orthodox Neighbour · Addis Ababa",
+        scene_pt: "Lotação (Minibus) · Aeroporto de Bole → Hawassa (Lago Hawassa)",
+        scene_en: "Minibus Ride · Bole Airport → Hawassa (Lake Hawassa)",
+        landmark_pt: "📍 Bole → Hawassa: do movimentado bairro de Bole até a orla tranquila do Lago Hawassa, a conversa na lotação abre portas de amizade.",
+        landmark_en: "📍 Bole → Hawassa: from bustling Bole down to Lake Hawassa's lakeside promenade, a friendly minibus chat opens doors to friendship.",
         turns: [
           {
             partner_id: "g02",
-            partner_am: "ጤና ይስጥልኝ! ከየት አገር ነዎት?",
-            partner_tr: "t'ena yist'ilign! ke-yet ager newot?",
-            partner_pt: "Olá! De qual país o senhor é?",
+            partner_am: "ጤና ይስጥልኝ! ከየት አገር ነህ?",
+            partner_tr: "t'ena yist'ilign! ke-yet ager neh?",
+            partner_pt: "Olá! De qual país você é?",
             partner_en: "Hello! Which country are you from?",
             q_pt: "Use sua Lenda com simpatia na lotação:",
             q_en: "Deliver your Legend warmly in the minibus:",
@@ -378,8 +384,8 @@
             partner_id: "s05",
             partner_am: "ዛሬ የጾም ቀን ነው። ቡና ጠጡ!",
             partner_tr: "zare ye-ts'om q'en new. buna t'et'u!",
-            partner_pt: "Hoje é dia de jejum. Venha tomar um café!",
-            partner_en: "Today is a fasting day. Come drink coffee!",
+            partner_pt: "Hoje é dia de jejum. Venham tomar um café! (plural)",
+            partner_en: "Today is a fasting day. Come drink coffee! (plural)",
             q_pt: "Honre a fé do vizinho sem debater:",
             q_en: "Honor your neighbour's fast without debating:",
             opts: [
@@ -405,20 +411,22 @@
         ]
       },
       op04: {
-        scene_pt: "Mercado / Aluguel de Salão · Negociação Formal",
-        scene_en: "Market & Hall Rental · Formal Negotiation",
+        scene_pt: "Mercado & Aluguel · Arba Minch (40 Fontes) & Mercato",
+        scene_en: "Market & Hall Rental · Arba Minch (Forty Springs) & Mercato",
+        landmark_pt: "📍 Arba Minch (አርባ ምንጭ, '40 Fontes') & Mercato: entre os tecelões Dorze no sul e o grande Mercato em Adis, negociar com calma gera confiança.",
+        landmark_en: "📍 Arba Minch (አርባ ምንጭ, 'Forty Springs') & Mercato: from southern Dorze highland weavers to Addis's Mercato, calm Amharic builds trust.",
         turns: [
           {
             partner_id: "k09",
-            partner_am: "ሰላም! ምን ልረዳዎት?",
-            partner_tr: "selam! min liredawot?",
-            partner_pt: "Olá! Em que posso ajudar o senhor?",
-            partner_en: "Hello! How may I help you?",
-            q_pt: "Comece sempre pelo respeito antes do negócio:",
-            q_en: "Always open with polite rapport before business:",
+            partner_am: "ሰላም! ምን ልርዳችሁ?",
+            partner_tr: "selam! min lirdachihu?",
+            partner_pt: "Olá! Em que posso ajudar vocês?",
+            partner_en: "Hello! How may I help you all?",
+            q_pt: "Comece sempre com cordialidade antes do negócio:",
+            q_en: "Always open with warm rapport before business:",
             opts: [
-              { am: "ደህና ነዎት? ቀስ ብለን እንነጋገር።", tr: "dehna newot? q'es bilen innegager.", pt: "O senhor está bem? Vamos conversar com calma.", en: "Are you well (formal)? Let us talk calmly.", ok: true },
-              { am: "ስምህ ማን ነው?", tr: "simih man new?", pt: "Qual teu nome? (informal)", en: "What's your name? (informal)", ok: false },
+              { am: "ደህና ናችሁ? ቀስ ብለን እንነጋገር።", tr: "dehna nachihu? q'es bilen innegager.", pt: "Vocês estão bem? Vamos conversar com calma.", en: "Are you all well? Let us talk calmly.", ok: true },
+              { am: "ስምህ ማን ነው?", tr: "simih man new?", pt: "Qual é o seu nome? (para homem)", en: "What is your name? (to a man)", ok: false },
               { am: "ቻው!", tr: "chaw!", pt: "Tchau!", en: "Bye!", ok: false }
             ]
           },
@@ -428,7 +436,7 @@
             partner_tr: "ishi, sile kiray innegager.",
             partner_pt: "Certo, vamos falar sobre o aluguel.",
             partner_en: "Okay, let's talk about the rent.",
-            q_pt: "Identifique quem decide e peça recibo formal:",
+            q_pt: "Identifique quem decide e peça recibo:",
             q_en: "Identify the decision-maker and ask for a receipt:",
             opts: [
               { am: "ውሳኔውን የሚወስነው ማን ነው? ደረሰኝ እፈልጋለሁ።", tr: "wisanewin yemiwesinew man new? dereseny ifelligallehu.", pt: "Quem toma a decisão? Eu preciso de recibo.", en: "Who makes the decision? I need a receipt.", ok: true },
@@ -438,14 +446,14 @@
           },
           {
             partner_id: "g09",
-            partner_am: "እሺ ፓስተር፣ ደረሰኝ እሰጥዎታለሁ።",
-            partner_tr: "ishi pastor, dereseny iset'wotalehu.",
-            partner_pt: "Certo pastor, vou dar o recibo ao senhor.",
-            partner_en: "Okay pastor, I will give you a receipt.",
-            q_pt: "Encerre com a forma mais respeitosa de agradecimento:",
-            q_en: "Close with the most respectful Ethiopian thank-you:",
+            partner_am: "እሺ ፓስተር፣ ደረሰኝ እሰጣችኋለሁ።",
+            partner_tr: "ishi pastor, dereseny iset'achihwalehu.",
+            partner_pt: "Certo pastor, vou dar o recibo a vocês.",
+            partner_en: "Okay pastor, I will give you all a receipt.",
+            q_pt: "Encerre com um agradecimento caloroso:",
+            q_en: "Close with a warm Ethiopian thank-you:",
             opts: [
-              { am: "እግዚአብሔር ይስጥልኝ! መልካም ቀን!", tr: "igziabher yist'ilign! melkam q'en!", pt: "Deus lhe retribua! Tenha um bom dia!", en: "May God repay you! Have a good day!", ok: true },
+              { am: "እግዚአብሔር ይስጥልኝ! መልካም ቀን!", tr: "igziabher yist'ilign! melkam q'en!", pt: "Deus retribua! Tenha um bom dia!", en: "May God repay you! Have a good day!", ok: true },
               { am: "አይ!", tr: "ay!", pt: "Não!", en: "No!", ok: false },
               { am: "ለምን?", tr: "lemin?", pt: "Por quê?", en: "Why?", ok: false }
             ]
@@ -923,10 +931,11 @@ ${U.coach(
         let locked = false;
 
         simEl.innerHTML = `
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap">
           <span class="tag cat">${U.esc(pt ? dlg.scene_pt : dlg.scene_en)}</span>
           <span class="small mut"><b>${pt ? "Turno" : "Turn"} ${turnIdx + 1} / ${dlg.turns.length}</b></span>
         </div>
+        ${dlg.landmark_pt ? `<div class="small mut" style="background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:8px 11px;margin-bottom:10px">${U.esc(pt ? dlg.landmark_pt : dlg.landmark_en)}</div>` : ""}
         <div class="chat" style="margin-bottom:12px">
           <div class="msg A">
             <div class="who">${pt ? "Pessoa local diz:" : "Local says:"}</div>
@@ -961,7 +970,7 @@ ${U.coach(
               btn.classList.add("ok");
               if (firstTry) correctCount++;
               if (U.feedback) U.feedback(true, { el: btn });
-              fb.innerHTML = `<span style="color:var(--gd)">✓ ${pt ? "Perfeito! Resposta natural e respeitosa." : "Spot on! Natural and respectful response."}</span> <button class="btn" type="button" id="tc-turn-next">${pt ? "Próximo Turno →" : "Next Turn →"}</button>`;
+              fb.innerHTML = `<span style="color:var(--gd)">✓ ${pt ? "Perfeito! Resposta natural e acolhedora." : "Spot on! Natural and warm response."}</span> <button class="btn" type="button" id="tc-turn-next">${pt ? "Próximo Turno →" : "Next Turn →"}</button>`;
               fb.querySelector("#tc-turn-next").onclick = () => {
                 turnIdx++;
                 drawTurn();
@@ -1300,7 +1309,7 @@ ${U.coach(
         `- Palavras que ouvi e não entendi: ${entry.missed || "(não informado)"}`,
         entry.slips && entry.slips.length ? `- Pontos de atenção: ${entry.slips.join(", ")}` : "",
         `- 3 lacunas para treinar hoje à noite: ${entry.drills || "(gerar 3 frases)"}`,
-        "Por favor, me dê as frases naturais em amárico (Fidel + transliteração + pronúncia para brasileiro + forma respeitosa እርስዎ quando aplicável) e 3 mini-diálogos curtos para eu praticar em voz alta."
+        "Por favor, me dê as frases naturais em amárico (Fidel + transliteração + pronúncia para brasileiro + formas pessoal, masculino, feminino e plural) e 3 mini-diálogos curtos para eu praticar em voz alta."
       ]
         .filter(Boolean)
         .join("\n");
@@ -1312,7 +1321,7 @@ ${U.coach(
       `- Words I heard from natives & missed: ${entry.missed || "(none)"}`,
       entry.slips && entry.slips.length ? `- Slip areas: ${entry.slips.join(", ")}` : "",
       `- 3 gaps to drill aloud tonight: ${entry.drills || "(suggest 3 lines)"}`,
-      "Please give me natural Addis Ababa Amharic lines (Fidel + transliteration + pronunciation + polite እርስዎ form where appropriate) and 3 short roleplay drills to practice aloud."
+      "Please give me natural Addis Ababa Amharic lines (Fidel + transliteration + pronunciation + personal, male, female, and plural forms) and 3 short roleplay drills to practice aloud."
     ]
       .filter(Boolean)
       .join("\n");
@@ -1353,12 +1362,12 @@ ${U.coach(
     const logs = loadDebriefs();
 
     const contexts = pt
-      ? ["Culto / Igreja", "Rua / Vizinho", "Lotação / Minibus", "Mercado / Loja", "Visita Pastoral", "Outro"]
-      : ["Church / Service", "Street / Neighbour", "Minibus / Taxi", "Market / Shop", "Pastoral Visit", "Other"];
+      ? ["Igreja (Piassa / Adwa)", "Bole / Aeroporto", "Bishoftu & Adama", "Hawassa (Lago)", "Arba Minch (40 Fontes)", "Mercato / Mercado", "Outro"]
+      : ["Church (Piassa / Adwa)", "Bole / Airport", "Bishoftu & Adama", "Hawassa (Lakeside)", "Arba Minch (40 Springs)", "Mercato / Market", "Other"];
 
     const slipOpts = pt
-      ? ["Gênero (m/f)", "Formalidade (እርስዎ)", "Verbo no final (SOV)", "Ejetivos (ጠ/ቀ/ጸ/ጨ)"]
-      : ["Gender (m/f)", "Formality (irswo)", "Verb-final (SOV)", "Ejectives (t'/q'/ts'/ch')"];
+      ? ["Gênero (m/f)", "Plural (እናንተ)", "Verbo no final (SOV)", "Ejetivos (ጠ/ቀ/ጸ/ጨ)"]
+      : ["Gender (m/f)", "Plural (inante)", "Verb-final (SOV)", "Ejectives (t'/q'/ts'/ch')"];
 
     body.innerHTML = `
 ${U.coach(

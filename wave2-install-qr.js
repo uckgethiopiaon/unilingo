@@ -2,7 +2,7 @@
 (function () {
   'use strict';
 
-  const CACHE_NAME = 'unilingo-v12';
+  const CACHE_NAME = 'unilingo-v13';
   const SYNC_URL_KEY = 'unilingo-sync-url-v1';
   const DEFAULT_SYNC_URL = 'https://script.google.com/macros/s/AKfycbwHUxkI-1f460gRz49TSKoUqcxQFUL9CrzM-jq5Oq5rqzmWBS2HUeG56-CJp5SSOWPDUw/exec';
 

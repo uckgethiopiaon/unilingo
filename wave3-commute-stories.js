@@ -805,15 +805,17 @@
     {
       id: "st_bole",
       icon: "🚕",
-      title_pt: "1. Táxi do Aeroporto de Bole",
-      title_en: "1. Taxi from Bole Airport",
-      sub_pt: "Chegando a Adis Abeba: cumprimentos calorosos, sua apresentação e um pedido gentil.",
-      sub_en: "Arriving in Addis Ababa: warm greetings, introducing yourself, and a polite request.",
+      title_pt: "1. Táxi do Aeroporto de Bole → Piassa & Adwa",
+      title_en: "1. Taxi from Bole Airport → Piassa & Adwa",
+      landmark_pt: "📍 Adis Abeba · Aeroporto de Bole, Piassa & Museu da Vitória de Adwa",
+      landmark_en: "📍 Addis Ababa · Bole Airport, Piassa & Adwa Victory Memorial Museum",
+      sub_pt: "Chegando a Adis Abeba: de Bole até Piassa e o Museu de Adwa — cumprimentos, sua apresentação e ritmo calmo.",
+      sub_en: "Arriving in Addis Ababa: from Bole to Piassa and Adwa Museum — warm greetings, introducing yourself, and steady pacing.",
       steps: [
         {
           type: "narr",
-          pt: "Você desembarca no Aeroporto Internacional de Bole em Adis Abeba. Um motorista sorridente, Kebede, ajuda com a mala e abre a porta do táxi.",
-          en: "You land at Bole International Airport in Addis Ababa. A smiling driver, Kebede, loads your suitcase and opens the taxi door."
+          pt: "Você desembarca no Aeroporto Internacional de Bole em Adis Abeba rumo a Piassa, perto do grandioso Museu da Vitória de Adwa. Um motorista sorridente, Kebede, ajuda com a mala e abre a porta do táxi.",
+          en: "You land at Bole International Airport in Addis Ababa heading toward Piassa near the grand Adwa Victory Memorial Museum. A smiling driver, Kebede, loads your suitcase and opens the taxi door."
         },
         {
           type: "line",
@@ -821,10 +823,10 @@
           who_en: "Kebede (Driver)",
           you: false,
           audioId: "g17",
-          am: "እንኳን ደህና መጡ!",
-          tr: "inkwan dehna met'u!",
-          pt: "Seja muito bem-vindo!",
-          en: "Welcome!"
+          am: "እንኳን ደህና መጣችሁ!",
+          tr: "inkwan dehna met'achihu!",
+          pt: "Sejam muito bem-vindos!",
+          en: "Welcome (plural)!"
         },
         {
           type: "line",
@@ -842,16 +844,16 @@
           who_pt: "Kebede (Motorista)",
           who_en: "Kebede (Driver)",
           you: false,
-          audioId: "g05",
-          am: "እንዴት ነዎት?",
-          tr: "indet newot?",
-          pt: "Como vai o senhor?",
-          en: "How are you, sir?"
+          audioId: "g03",
+          am: "እንዴት ነህ?",
+          tr: "indet neh?",
+          pt: "Como você está? (para homem)",
+          en: "How are you? (to a man)"
         },
         {
           type: "check",
-          q_pt: "Kebede usou a forma respeitosa (ነዎት). Como você responde 'Estou bem, graças a Deus'?",
-          q_en: "Kebede used the polite form (newot). How do you reply 'I'm fine, thank God'?",
+          q_pt: "Kebede perguntou como você está (ነህ). Como você responde 'Estou bem, graças a Deus'?",
+          q_en: "Kebede asked how you are (neh). How do you reply 'I'm fine, thank God'?",
           opts: [
             { pt: "ደህና ነኝ፣ እግዚአብሔር ይመስገን", en: "ደህና ነኝ፣ እግዚአብሔር ይመስገን", ok: true },
             { pt: "ይቅርታ (Desculpe)", en: "ይቅርታ (Sorry)", ok: false },
@@ -893,10 +895,10 @@
         },
         {
           type: "check",
-          q_pt: "Kebede fica encantado e começa a falar rápido! O que você diz para pedir com educação que fale devagar?",
-          q_en: "Kebede lights up and starts speaking fast! What do you say to politely ask him to slow down?",
+          q_pt: "Kebede fica encantado e começa a falar rápido com você e seu amigo! O que você diz para pedir que falem devagar (plural)?",
+          q_en: "Kebede lights up and starts speaking fast to you and your teammate! What do you say to ask them to slow down (plural)?",
           opts: [
-            { pt: "ቀስ ብለው ይናገሩ (Por favor, fale devagar)", en: "ቀስ ብለው ይናገሩ (Please speak slowly)", ok: true },
+            { pt: "ቀስ ብላችሁ ተናገሩ (Falem devagar)", en: "ቀስ ብላችሁ ተናገሩ (Speak slowly, plural)", ok: true },
             { pt: "አብረን እንብላ (Vamos comer juntos)", en: "አብረን እንብላ (Let's eat together)", ok: false },
             { pt: "ቻው (Tchau)", en: "ቻው (Bye)", ok: false }
           ]
@@ -907,10 +909,10 @@
           who_en: "You",
           you: true,
           audioId: "k09",
-          am: "ደህና ነዎት? ቀስ ብለው ይናገሩ።",
-          tr: "deh-na ne-wot? q'es bi-lew yi-na-ge-ru.",
-          pt: "O senhor está bem? Por favor, fale devagar.",
-          en: "Are you well? Please speak slowly."
+          am: "ደህና ናችሁ? ቀስ ብላችሁ ተናገሩ።",
+          tr: "deh-na na-chi-hu? q'es bi-la-chi-hu te-na-ge-ru.",
+          pt: "Vocês estão bem? Falem devagar, por favor.",
+          en: "Are you all well? Please speak slowly."
         },
         {
           type: "line",
@@ -928,26 +930,28 @@
           who_pt: "Você (ao descer)",
           who_en: "You (stepping out)",
           you: true,
-          audioId: "g24",
-          am: "እግዚአብሔር ይባርክዎ!",
-          tr: "igzi'abher yibarkwo!",
-          pt: "Deus abençoe o senhor!",
-          en: "God bless you, sir!"
+          audioId: "g23",
+          am: "እግዚአብሔር ይባርክህ!",
+          tr: "igzi'abher yibarkih!",
+          pt: "Deus te abençoe! (para homem)",
+          en: "God bless you! (to a man)"
         }
       ]
     },
     {
       id: "st_buna",
       icon: "☕",
-      title_pt: "2. Cerimônia do Café (Buna)",
-      title_en: "2. Ethiopian Coffee Ceremony (Buna)",
-      sub_pt: "Aceitando um convite de café dos vizinhos, compartilhando injera e abençoando a casa.",
-      sub_en: "Accepting a neighbour's coffee invite, sharing injera, and blessing their home.",
+      title_pt: "2. Cerimônia do Café (Buna) · Bishoftu & Adama",
+      title_en: "2. Ethiopian Coffee Ceremony (Buna) · Bishoftu & Adama",
+      landmark_pt: "📍 Bishoftu (Lago Hora) & Estrada de Adama",
+      landmark_en: "📍 Bishoftu (Lake Hora) & Adama Rift Valley Road",
+      sub_pt: "Aceitando um convite de café perto dos lagos de cratera de Bishoftu rumo a Adama, compartilhando injera e abençoando a casa.",
+      sub_en: "Accepting a coffee invite near Bishoftu's crater lakes on the road to Adama, sharing injera, and blessing the home.",
       steps: [
         {
           type: "narr",
-          pt: "Domingo à tarde, o aroma de café torrado na brasa e incenso toma conta do quintal. Sua vizinha, Weyzero Tigist, chama você da porta.",
-          en: "Sunday afternoon, the scent of freshly roasted coffee and frankincense fills the courtyard. Your neighbour, Weyzero Tigist, waves from her doorway."
+          pt: "Domingo à tarde em Bishoftu, a caminho de Adama, perto do Lago Hora. O aroma de café torrado na brasa e incenso toma conta do quintal. Sua vizinha, Tigist, chama você e seus amigos da porta.",
+          en: "Sunday afternoon in Bishoftu on the road toward Adama, near Lake Hora. The scent of freshly roasted coffee and frankincense fills the courtyard. Your neighbour, Tigist, waves to you and your friends from the doorway."
         },
         {
           type: "line",
@@ -957,8 +961,8 @@
           audioId: "s05",
           am: "ቡና ጠጡ!",
           tr: "buna t'et'u!",
-          pt: "Venha tomar um café!",
-          en: "Come drink coffee!"
+          pt: "Venham tomar um café! (plural)",
+          en: "Come drink coffee! (plural)"
         },
         {
           type: "line",
@@ -998,10 +1002,10 @@
           who_en: "You",
           you: true,
           audioId: "lg08",
-          am: "ኢትዮጵያን በጣም እወዳለሁ። እርስዎስ?",
-          tr: "i-tyo-p'i-yan be-t'am i-we-da-le-hu. ir-swos?",
-          pt: "Eu amo muito a Etiópia. E a senhora?",
-          en: "I love Ethiopia very much. And you?"
+          am: "ኢትዮጵያን በጣም እወዳለሁ። እናንተስ?",
+          tr: "i-tyo-p'i-yan be-t'am i-we-da-le-hu. i-nan-tes?",
+          pt: "Eu amo muito a Etiópia. E vocês?",
+          en: "I love Ethiopia very much. And you all?"
         },
         {
           type: "line",
@@ -1043,23 +1047,25 @@
           audioId: "s12",
           am: "በሰላም ግቡ!",
           tr: "beselam gibu!",
-          pt: "Vá em paz / Chegue bem em casa!",
-          en: "Get home safely / Go in peace!"
+          pt: "Vão em paz / Cheguem bem em casa! (plural)",
+          en: "Get home safely / Go in peace! (plural)"
         }
       ]
     },
     {
       id: "st_visitor",
       icon: "⛪",
-      title_pt: "3. Recebendo um Visitante no Domingo",
-      title_en: "3. Welcoming a Sunday Visitor",
-      sub_pt: "Na porta da igreja antes do culto: acolhimento, palavra de ânimo e bênção final.",
-      sub_en: "At the church door before service: warm welcome, encouragement, and a closing blessing.",
+      title_pt: "3. Visitante de Domingo · Lago Hawassa",
+      title_en: "3. Welcoming a Sunday Visitor · Lake Hawassa",
+      landmark_pt: "📍 Hawassa · Orla do Lago Hawassa (Sul da Etiópia)",
+      landmark_en: "📍 Hawassa · Lake Hawassa Promenade (Southern Ethiopia)",
+      sub_pt: "Na porta da igreja em Hawassa antes do culto: acolhimento, palavra de ânimo e bênção final.",
+      sub_en: "At the church door in Hawassa before service: warm welcome, encouragement, and a closing blessing.",
       steps: [
         {
           type: "narr",
-          pt: "Domingo, 9h45 da manhã. Dawit chega pela primeira vez à igreja carregando preocupações da semana. Você o recebe na entrada.",
-          en: "Sunday, 9:45 a.m. Dawit arrives at church for the first time carrying a heavy week. You greet him warmly at the door."
+          pt: "Domingo, 9h45 da manhã em Hawassa, com a brisa fresca do Lago Hawassa. Dawit chega pela primeira vez à igreja carregando preocupações da semana. Você o recebe na entrada.",
+          en: "Sunday, 9:45 a.m. in Hawassa, with a cool breeze off Lake Hawassa. Dawit arrives at church for the first time carrying a heavy week. You greet him warmly at the door."
         },
         {
           type: "line",
@@ -1067,10 +1073,10 @@
           who_en: "You",
           you: true,
           audioId: "d1",
-          am: "ሰላም! እንኳን ደህና መጡ።",
-          tr: "selam! inkwan dehna met'u.",
-          pt: "Olá! Seja muito bem-vindo!",
-          en: "Hello! Welcome!"
+          am: "ሰላም! እንኳን ደህና መጣህ።",
+          tr: "selam! inkwan dehna met'ah.",
+          pt: "Olá! Seja muito bem-vindo! (para homem)",
+          en: "Hello! Welcome! (to a man)"
         },
         {
           type: "line",
@@ -1089,10 +1095,10 @@
           who_en: "You",
           you: true,
           audioId: "d5",
-          am: "እኔም ደህና ነኝ። ስሜ ሳሙኤል ነው። ስምዎ ማን ነው?",
-          tr: "inem dehna negn. sime Samu'el new. simwo man new?",
-          pt: "Eu também estou bem. Meu nome é Samuel. Qual é o nome do senhor?",
-          en: "I'm fine too. My name is Samuel. What is your name, sir?"
+          am: "እኔም ደህና ነኝ። ስሜ ሳሙኤል ነው። ስምህ ማን ነው?",
+          tr: "inem dehna negn. sime Samu'el new. simih man new?",
+          pt: "Eu também estou bem. Meu nome é Samuel. Qual é o seu nome? (para homem)",
+          en: "I'm fine too. My name is Samuel. What is your name? (to a man)"
         },
         {
           type: "line",
@@ -1174,15 +1180,17 @@
     {
       id: "st_mercato",
       icon: "🧺",
-      title_pt: "4. Negociando no Mercato",
-      title_en: "4. Bargaining in Mercato",
-      sub_pt: "No maior mercado a céu aberto da África: cortesia, negociação calma e recibo.",
-      sub_en: "In Africa's largest open-air market: courtesy, calm negotiation, and asking for a receipt.",
+      title_pt: "4. Mercado · Arba Minch (40 Fontes) & Mercato",
+      title_en: "4. Market Talk · Arba Minch (40 Springs) & Mercato",
+      landmark_pt: "📍 Arba Minch (አርባ ምንጭ · 40 Fontes & Montes Dorze) & Mercato",
+      landmark_en: "📍 Arba Minch (አርባ ምንጭ · Forty Springs & Dorze Highlands) & Mercato",
+      sub_pt: "De Arba Minch (terra das 40 fontes e tecelões Dorze) ao Mercato em Adis: cordialidade, negociação calma e recibo.",
+      sub_en: "From Arba Minch (land of Forty Springs and Dorze weavers) to Addis Mercato: warmth, calm negotiation, and asking for a receipt.",
       steps: [
         {
           type: "narr",
-          pt: "Você vai ao Mercato em Adis Abeba comprar cadeiras e som para o evento comunitário da igreja. Uma boa conversa começa sempre com respeito.",
-          en: "You visit Addis Ababa's bustling Mercato to buy chairs and audio supplies for a church outreach. Every good deal begins with warmth."
+          pt: "Você visita o mercado de Arba Minch (አርባ ምንጭ, '40 Fontes', famosa pelos lagos Abaya e Chamo e tecidos Dorze) e o Mercato em Adis para comprar cadeiras e som para o evento comunitário da igreja. Uma boa conversa começa sempre com calor humano.",
+          en: "You visit the market in Arba Minch (አርባ ምንጭ, 'Forty Springs', famous for Lakes Abaya and Chamo and Dorze weavers) and Addis Mercato to buy chairs and audio supplies for a church outreach. Every good deal begins with warmth."
         },
         {
           type: "line",
@@ -1201,10 +1209,10 @@
           who_en: "Shopkeeper (Ato Girma)",
           you: false,
           audioId: "s13",
-          am: "መልካም ቀን! እንኳን ደህና መጡ።",
-          tr: "melkam qen! inkwan dehna met'u.",
-          pt: "Bom dia! Seja bem-vindo.",
-          en: "Have a good day! Welcome."
+          am: "መልካም ቀን! እንኳን ደህና መጣችሁ።",
+          tr: "melkam qen! inkwan dehna met'achihu.",
+          pt: "Bom dia! Sejam bem-vindos.",
+          en: "Have a good day! Welcome (plural)."
         },
         {
           type: "check",
@@ -1222,10 +1230,10 @@
           who_en: "You",
           you: true,
           audioId: "op04",
-          am: "ደህና ነዎት? ውሳኔውን የሚወስነው ማን ነው? ቀስ ብለን እንነጋገር፤ ደረሰኝ እፈልጋለሁ።",
-          tr: "deh-na ne-wot? wi-sa-ne-win ye-mi-we-si-new man new? q'es bi-len in-ne-ga-ger; de-re-seny i-fe-li-ga-le-hu.",
-          pt: "O senhor está bem? Quem toma a decisão? Vamos conversar com calma; preciso de recibo.",
-          en: "Are you well? Who makes the decision? Let's talk calmly; I need a receipt."
+          am: "ደህና ናችሁ? ውሳኔውን የሚወስነው ማን ነው? ቀስ ብለን እንነጋገር፤ ደረሰኝ እፈልጋለሁ።",
+          tr: "deh-na na-chi-hu? wi-sa-ne-win ye-mi-we-si-new man new? q'es bi-len in-ne-ga-ger; de-re-seny i-fe-li-ga-le-hu.",
+          pt: "Vocês estão bem? Quem toma a decisão? Vamos conversar com calma; preciso de recibo.",
+          en: "Are you all well? Who makes the decision? Let's talk calmly; I need a receipt."
         },
         {
           type: "line",
@@ -1240,15 +1248,15 @@
         },
         {
           type: "narr",
-          pt: "Impressionado com seu amárico educado e calmo, Ato Girma dá um desconto generoso para a igreja e entrega o recibo carimbado.",
-          en: "Impressed by your calm, respectful Amharic, Ato Girma gives the church a generous discount and hands over the stamped receipt."
+          pt: "Impressionado com seu amárico calmo e claro, Ato Girma dá um desconto generoso para a igreja e entrega o recibo carimbado.",
+          en: "Impressed by your calm, clear Amharic, Ato Girma gives the church a generous discount and hands over the stamped receipt."
         },
         {
           type: "check",
-          q_pt: "Como você agradece e se despede educadamente de Ato Girma?",
-          q_en: "How do you thank Ato Girma and say a respectful goodbye?",
+          q_pt: "Como você agradece e se despede calorosamente de Ato Girma (para homem)?",
+          q_en: "How do you thank Ato Girma and say a warm goodbye (to a man)?",
           opts: [
-            { pt: "አመሰግናለሁ! ደህና ይሁኑ! (Obrigado! Fique bem, senhor!)", en: "አመሰግናለሁ! ደህና ይሁኑ! (Thank you! Stay well, sir!)", ok: true },
+            { pt: "አመሰግናለሁ! ደህና ሁን! (Obrigado! Fique bem!)", en: "አመሰግናለሁ! ደህና ሁን! (Thank you! Stay well!)", ok: true },
             { pt: "አይ! (Não!)", en: "አይ! (No!)", ok: false },
             { pt: "ለምን? (Por quê?)", en: "ለምን? (Why?)", ok: false }
           ]
@@ -1258,11 +1266,11 @@
           who_pt: "Você",
           who_en: "You",
           you: true,
-          audioId: "g21",
-          am: "ደህና ይሁኑ!",
-          tr: "dehna yihunu!",
-          pt: "Tchau, fique bem (respeitoso)!",
-          en: "Goodbye, stay well (polite)!"
+          audioId: "g20",
+          am: "ደህና ሁን!",
+          tr: "dehna hun!",
+          pt: "Tchau, fique bem! (para homem)",
+          en: "Goodbye, stay well! (to a man)"
         }
       ]
     }
@@ -1328,6 +1336,7 @@
           }</span>
             </div>
             <h3 style="margin:2px 0;font-size:17px">${U.esc(pt ? s.title_pt : s.title_en)}</h3>
+            ${s.landmark_pt ? `<div class="small" style="color:var(--gd);font-weight:700">${U.esc(pt ? s.landmark_pt : s.landmark_en)}</div>` : ""}
             <p class="small mut" style="margin:0;flex:1">${U.esc(pt ? s.sub_pt : s.sub_en)}</p>
             <span class="lvl-cta">${isDone ? (pt ? "Ler de novo →" : "Replay story →") : pt ? "Começar história →" : "Start story →"}</span>
           </button>`;

@@ -247,15 +247,15 @@
       exp_en: "Excellent! Tenesu (stand up), teq'emet'u (sit down), kifetu (open)."
     },
     k09: {
-      q_pt: "Ao cumprimentar um ancião ou mãe da igreja, qual forma respeitosa usar?",
-      q_en: "When greeting an elder or church mother, which respectful form should you use?",
+      q_pt: "Ao cumprimentar um grupo ou família na igreja, qual forma plural usar?",
+      q_en: "When greeting a group or family at church, which plural form should you use?",
       opts: [
-        { am: "ደህና ነዎት?", pt: "dehna newot? (formal)", en: "dehna newot? (formal)", ok: true },
-        { am: "ደህና ነህ?", pt: "dehna neh? (informal m.)", en: "dehna neh? (informal m.)", ok: false },
-        { am: "ቻው", pt: "chaw (amigos)", en: "chaw (friends)", ok: false }
+        { am: "ደህና ናችሁ?", pt: "dehna nachihu? (plural)", en: "dehna nachihu? (plural)", ok: true },
+        { am: "ደህና ነህ?", pt: "dehna neh? (para homem)", en: "dehna neh? (to a man)", ok: false },
+        { am: "ደህና ነሽ?", pt: "dehna nesh? (para mulher)", en: "dehna nesh? (to a woman)", ok: false }
       ],
-      exp_pt: "Respeito abre portas! ነዎት (newot) honra anciãos, líderes e visitantes.",
-      exp_en: "Respect opens doors! Newot honours elders, leaders, and visitors."
+      exp_pt: "Perfeito! ነህ (homem), ነሽ (mulher) e ናችሁ (plural) — as formas de diálogo do dia a dia.",
+      exp_en: "Spot on! Neh (to a man), nesh (to a woman), and nachihu (plural) — the core everyday forms."
     }
   };
 

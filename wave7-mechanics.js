@@ -55,7 +55,7 @@
       en: "Church Welcome",
       turns: [
         { p: "g01", choices: ["g01", "g11", "g22"], ans: "g01" },
-        { p: "g05", choices: ["g07", "g14", "g11"], ans: "g07" },
+        { p: "g04", choices: ["g07", "g14", "g11"], ans: "g07" },
         { p: "g16", choices: ["g14", "g19", "g22"], ans: "g14" },
         { p: "g18", choices: ["g09", "g11", "g15"], ans: "g09" },
         { p: "g24", choices: ["g08", "g10", "g22"], ans: "g08" },
@@ -88,7 +88,7 @@
   ];
 
   const FALLBACK_TRICKY_IDS = ["l03_1", "l03_2", "l03_3", "l03_4", "g02", "s02"];
-  const CORE_ESSENTIAL_IDS = ["g01", "g05", "g07", "g08", "g09"];
+  const CORE_ESSENTIAL_IDS = ["g01", "g03", "g07", "g08", "g09"];
 
   let echoRunToken = 0;
   let echoTimers = [];
@@ -1539,7 +1539,7 @@ html[data-easy="1"] .w7-peek-btn{min-height:50px;font-size:15px}
     pushIds(dueIds, pt ? "Revisão de Hoje" : "Scheduled");
     pushIds(missIds, pt ? "Para Reforçar" : "Needs Polish");
     if (!deck.length) {
-      pushIds(["g01", "g05", "g07", "g08", "g09", "s01", "s02", "s03"], pt ? "Essencial" : "Essential");
+      pushIds(["g01", "g03", "g04", "g06", "g07", "g08", "g09", "s01", "s02", "s03"], pt ? "Essencial" : "Essential");
     }
 
     preloadIds(deck.map((d) => d.item.id), true);

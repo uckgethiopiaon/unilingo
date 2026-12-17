@@ -34,7 +34,7 @@
     7: ["Verbos Ir e Vir", "Verbs 'To Go' & 'To Come'"],
     8: ["Verbos Querer e Fazer", "Verbs 'To Want' & 'To Do'"],
     9: ["Tempos Verbais e Negação", "Tenses & Negation"],
-    10: ["Gênero, Plural e Formal", "Gender, Plural & Polite"],
+    10: ["Gênero, Plural e Pessoal", "Gender, Plural & Personal"],
     11: ["8 Palavras de Pergunta", "8 Question Words"],
     12: ["Sufixos e Preposições", "Noun Tags & Prepositions"],
     13: ["Números e Birr", "Numbers & Birr"],
@@ -1219,7 +1219,8 @@
   const STARTER_IDS = [
     "g01",
     "g02",
-    "g05",
+    "g04",
+    "g06",
     "g07",
     "g08",
     "g09",

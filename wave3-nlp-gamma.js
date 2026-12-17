@@ -882,7 +882,7 @@
       visual = pt
         ? "Imagine uma Bíblia aberta iluminada no púlpito em Adis Abeba enquanto a igreja responde em uníssono."
         : "Picture an open Bible glowing on the pulpit in Addis Ababa as the congregation responds in unison.";
-    } else if (cat === "hospitality" || /ቡና|እንብላ|እንኳን|መጡ|ሰላም/.test(am)) {
+    } else if (cat === "hospitality" || /ቡና|እንብላ|እንኳን|መጣችሁ|ሰላም/.test(am)) {
       visual = pt
         ? "Visualize o vapor quente saindo de uma jebena de barro sendo servida com um sorriso caloroso na porta."
         : "Picture warm steam rising from a clay jebena coffee pot poured with a bright smile at the doorway.";
@@ -910,10 +910,14 @@
       kinesthetic = pt
         ? "Estale o polegar e o indicador juntos a cada consoante ejetiva (ጠ/ቀ/ጸ/ጨ) — estalo seco, sem sopro de ar."
         : "Snap thumb and index finger together on every ejective consonant (t'/q'/ts'/ch') — crisp pop, zero air puff.";
-    } else if (tag === "r" || /ነዎት|እባክዎ|እርስዎ|መጡ|ግቡ|ይሁኑ/.test(am)) {
+    } else if (tag === "pl" || /ናችሁ|መጣችሁ|ጠጡ|ግቡ/.test(am)) {
       kinesthetic = pt
-        ? "Faça uma leve inclinação de cabeça com a mão direita no peito para ancorar a forma respeitosa (-ዎ / -ዎት)."
-        : "Give a gentle head bow with your right hand over your heart to anchor the polite form (-wo / -wot).";
+        ? "Abra o braço em arco abrangendo todo o grupo ao falar a forma plural (-ችሁ / -ኡ)."
+        : "Sweep one open hand across the group to anchor the plural form (-chihu / -u).";
+    } else if (tag === "f" || tag === "m") {
+      kinesthetic = pt
+        ? "Olhe direto para a pessoa e toque levemente o peito no som final (-ሽ para mulher / -ህ para homem)."
+        : "Make warm eye contact and tap your chest lightly on the ending (-sh to a woman / -h to a man).";
     } else if (/^p\d+/.test(id) || cat === "faith") {
       kinesthetic = pt
         ? "Abra as duas palmas para o alto ao pronunciar a palavra-chave e sustente o ritmo até o verbo final."

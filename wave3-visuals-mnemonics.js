@@ -175,7 +175,7 @@
     }
   ];
 
-  const SHADOW_DECK = ["g01", "g02", "g05", "g07", "g08", "g09", "g14", "s01", "s02", "p01", "p13", "lg01"];
+  const SHADOW_DECK = ["g01", "g02", "g06", "g07", "g08", "g09", "g14", "s01", "s02", "p01", "p13", "lg01"];
 
   const state = {
     tab: "mnemonics", // "mnemonics" | "shadow"
