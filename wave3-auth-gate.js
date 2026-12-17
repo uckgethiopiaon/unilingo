@@ -23,7 +23,8 @@
     'unilingo-nlp-v1',
     'unilingo-gamma-v1',
     'unilingo-stories-v1',
-    'unilingo-mechanics-v1'
+    'unilingo-mechanics-v1',
+    'unilingo-dyk-v1'
   ];
 
   const DEFAULT_UNLOCKED_AVATAR = ['basic_shemma', 'none', 'hair_natural'];

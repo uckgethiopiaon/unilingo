@@ -372,7 +372,7 @@ pt:{
  play:"Ouvir",slow:"Devagar",rep:"Repetir 3×",gt:"Google Tradutor",fav:"Favorito",pron:"Pronúncia",syl:"Sílabas",
  next:"Próxima",prev:"Anterior",back:"Voltar",backHome:"← Início",cont2:"Continuar",shuffle:"Embaralhar",flipBtn:"Virar cartão",
  right:"Certo! አንበሳ!",wrong:"Quase. A resposta certa está em verde.",check:"Verificar",clear:"Limpar",again:"Tentar de novo",
- m:"para homem",f:"para mulher",pl:"para vários","m/f":"m / f",
+ p:"Pessoal",m:"Masculino",f:"Feminino",pl:"Plural","m/f":"Masculino · Feminino",
  listenQ:"Ouça e escolha o significado",listenQ2:"Ouça e escolha a escrita certa",meanQ:"O que significa?",writeQ:"Como se escreve em amárico?",
  whoAuQ:"Ouça o nome em amárico. Quem é este ícone etíope?",whoAmQ:"Quem é esta figura etíope?",bioQ:"Quem corresponde a esta história?",iceAuQ:"Ouça a frase quebra-gelo. O que ela diz?",
  step:"Parte",of:"de",score:"Você acertou",
@@ -432,7 +432,7 @@ en:{
  play:"Play",slow:"Slow",rep:"Repeat 3×",gt:"Google Translate",fav:"Favorite",pron:"Say it",syl:"Syllables",
  next:"Next",prev:"Prev",back:"Back",backHome:"← Home",cont2:"Continue",shuffle:"Shuffle",flipBtn:"Flip card",
  right:"Correct! አንበሳ!",wrong:"Almost. The right answer is in green.",check:"Check",clear:"Clear",again:"Try again",
- m:"to a man",f:"to a woman",pl:"to a group","m/f":"m / f",
+ p:"Personal",m:"Male",f:"Female",pl:"Plural","m/f":"Male · Female",
  listenQ:"Listen and choose the meaning",listenQ2:"Listen and choose the right spelling",meanQ:"What does it mean?",writeQ:"How is it written in Amharic?",
  whoAuQ:"Listen to the Amharic name. Who is this Ethiopian icon?",whoAmQ:"Who is this Ethiopian figure?",bioQ:"Who matches this story?",iceAuQ:"Listen to the Amharic icebreaker. What does it say?",
  step:"Part",of:"of",score:"You got",
@@ -573,7 +573,7 @@ function gain(n){
 function chips(){$("#xp span").textContent=S.xp+" XP";$("#streak span").textContent=S.streak;const e=$("#xp");e.classList.remove("pop");void e.offsetWidth;e.classList.add("pop")}
 function miss(id){if(!id)return;S.miss[id]=(S.miss[id]||0)+1;save()}
 function hit(id){if(id&&S.miss[id]){S.miss[id]--;if(S.miss[id]<=0)delete S.miss[id];save()}}
-const REG_TAGS=new Set(["m","f","pl","m/f"]);
+const REG_TAGS=new Set(["p","m","f","pl","m/f"]);
 const tagCls=s=>String(s||"").replace(/[^a-z0-9_-]/gi,"-").replace(/^-+|-+$/g,"")||"cat";
 const mean=x=>(x[S.lang]||x.en||x.am||"")+(REG_TAGS.has(x.tag)?" ("+t(x.tag)+")":"");
 const pron=x=>S.lang==="pt"?(x.ppt||x.tr||""):(x.pen||x.tr||"");
@@ -1445,6 +1445,10 @@ function route(){
    }catch(e){}
   }
  }
+ const enrichmentLesson=isLicao?Number(h.slice(6)):({"aula-1":1,"nivel-2":31,"nivel-3":32,"nivel-4":33})[cur];
+ if(enrichmentLesson&&isUnlocked(enrichmentLesson)&&window.UniLingoEnrichment){
+  app.insertAdjacentHTML("beforeend",window.UniLingoEnrichment.renderLesson(enrichmentLesson,S.lang));
+ }
  scheduleRenderNotify();
 }
 
@@ -1499,9 +1503,11 @@ if("serviceWorker" in navigator&&(location.protocol==="http:"||location.protocol
 <script src="wave3-nlp-gamma.js"></script>
 <script src="wave3-commute-stories.js"></script>
 <script src="wave3-visuals-mnemonics.js"></script>
+<script src="wave8-curriculum-context.js"></script>
 <script src="wave4-course33.js"></script>
 <script src="wave4-who-is-this.js"></script>
 <script src="wave5-vocab500.js"></script>
+<script src="wave8-culture-cards.js"></script>
 <script src="wave5-ethiopia-map.js"></script>
 <script src="wave7-mechanics.js"></script>
 <script>if(window.UniLingo&&window.UniLingo.route)window.UniLingo.route();</script>

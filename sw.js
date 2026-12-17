@@ -18,9 +18,11 @@ const CORE_ASSETS = [
   './wave3-commute-stories.js',
   './wave3-visuals-mnemonics.js',
   './wave3-auth-gate.js',
+  './wave8-curriculum-context.js',
   './wave4-course33.js',
   './wave4-who-is-this.js',
   './wave5-vocab500.js',
+  './wave8-culture-cards.js',
   './wave5-ethiopia-map.js',
   './wave7-mechanics.js',
   './icons/h01.jpg','./icons/h02.jpg','./icons/h03.jpg','./icons/h04.jpg',
@@ -54,7 +56,7 @@ self.addEventListener('install', (event) => {
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys()
-      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))))
+      .then((keys) => Promise.all(keys.filter((k) => /^unilingo-v\d+$/.test(k) && k !== CACHE_NAME).map((k) => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });
@@ -93,7 +95,17 @@ self.addEventListener('fetch', (event) => {
         }
         return res;
       })
-      .catch(() => caches.match(req).then((c) => c || caches.match('./index.html')))
+      .catch(async () => {
+        const cached = await caches.match(req);
+        if (cached) return cached;
+        if (req.mode === 'navigate') {
+          const shell = await caches.match('./index.html');
+          if (shell) return shell;
+        }
+        return new Response('Offline resource unavailable', {
+          status: 503, headers: { 'Content-Type': 'text/plain; charset=utf-8' }
+        });
+      })
   );
 });
 

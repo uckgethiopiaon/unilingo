@@ -292,7 +292,7 @@
       icon: "🏛️",
       keyword_am: "አዲስ አበባ",
       keyword_tr: "Adis Abeba",
-      audioId: "p02",
+      audioId: null,
       title_pt: "Museu Memorial da Vitória de Adwa",
       title_en: "Adwa Victory Memorial Museum",
       fact_pt: "Inaugurado em Piassa (2024), o grandioso Museu Memorial de Adwa celebra a vitória etíope de 1896 que preservou a soberania da Etiópia e inspirou toda a África. É hoje um ponto de orgulho no coração de Adis Abeba.",
@@ -403,7 +403,7 @@
       icon: "💧",
       keyword_am: "አርባ ምንጭ",
       keyword_tr: "Arba Minch",
-      audioId: "k07",
+      audioId: null,
       title_pt: "Arba Minch Significa 'Quarenta Fontes'",
       title_en: "Arba Minch Means 'Forty Springs'",
       fact_pt: "Em amárico, 'አርባ' (arba) é quarenta e 'ምንጭ' (minch) é nascente! Mais de 40 fontes de água cristalina brotam da floresta subterrânea dentro do Parque Nacional Nechisar.",
@@ -427,7 +427,7 @@
       icon: "🧶",
       keyword_am: "ቀስ በቀስ",
       keyword_tr: "Qes beqes",
-      audioId: "s02",
+      audioId: null,
       title_pt: "Tecelões Dorze e Casas de Bambu",
       title_en: "Dorze Weavers & Woven Bamboo Homes",
       fact_pt: "Acima de Arba Minch vivem os mestres tecelões Dorze, criadores dos tecidos de algodão 'shemma' e bordados 'tibeb' usados em toda a Etiópia. Suas casas altas de bambu trançado chegam a durar 60 anos.",
@@ -526,7 +526,7 @@
       icon: "🎨",
       keyword_am: "ቸር",
       keyword_tr: "Cher",
-      audioId: "p04",
+      audioId: null,
       title_pt: "O Teto Pintado de Debre Berhan Selassie",
       title_en: "The Painted Ceiling of Debre Berhan Selassie",
       fact_pt: "Em Gondar, o teto de Debre Berhan Selassie traz mais de cem rostos alados pintados no estilo iconográfico etíope tradicional, um dos ícones artísticos mais reconhecidos da nação.",
@@ -538,7 +538,7 @@
       icon: "🤝",
       keyword_am: "ሽምግልና",
       keyword_tr: "Shimgilna",
-      audioId: "p01",
+      audioId: "v119",
       title_pt: "Shimgilna: A Reconciliação pelos Anciãos",
       title_en: "Shimgilna: Community Peacebuilding",
       fact_pt: "Em toda a Etiópia, 'ሽምግልና' (shimgilna) é o conselho de anciãos que restaura a paz entre famílias e vizinhos. Entender essa cultura ajuda você a falar de reconciliação com enorme impacto.",
@@ -551,7 +551,7 @@
       icon: "⛰️",
       keyword_am: "በረከት",
       keyword_tr: "Bereket",
-      audioId: "r03",
+      audioId: null,
       title_pt: "Onze Santuários Esculpidos em Rocha Viva",
       title_en: "Eleven Sanctuaries Carved from Living Rock",
       fact_pt: "No século XII, em Lalibela (2.500 m de altitude), onze monumentos foram esculpidos de cima para baixo em um único bloco de tufo vulcânico rosado, ligados por túneis e trincheiras.",
@@ -563,7 +563,7 @@
       icon: "📜",
       keyword_am: "ርስት",
       keyword_tr: "Rist",
-      audioId: "r05",
+      audioId: "v118",
       title_pt: "Raízes de 3 Consoantes Multiplicam Seu Vocabulário",
       title_en: "3-Consonant Roots Multiply Your Vocabulary",
       fact_pt: "O amárico herda do Ge'ez o sistema semítico de raízes de 3 consoantes: aprenda ባ-ር-ክ (abençoar) e você reconhece ባረከ (abençoou), በረከት (bênção), ቡሩክ (bendito) e ተባረኩ (sejam abençoados).",
@@ -575,7 +575,7 @@
       icon: "🏔️",
       keyword_am: "ጸሎት",
       keyword_tr: "Ts'elot",
-      audioId: "r02",
+      audioId: null,
       title_pt: "Monte Asheton e os Planaltos de Lasta",
       title_en: "Mount Asheton & the Lasta Highlands",
       fact_pt: "Acima de Lalibela ergue-se o Monte Asheton a mais de 3.150 m. O ar rarefeito dos planaltos de Lasta é o mesmo onde nascem os grandes fundistas olímpicos da Etiópia.",
@@ -588,7 +588,7 @@
       icon: "🗿",
       keyword_am: "አክሱም",
       keyword_tr: "Axum",
-      audioId: "h01",
+      audioId: null,
       title_pt: "Estelas de Axum e o Calendário de 13 Meses",
       title_en: "Axum Stelae & the 13-Month Calendar",
       fact_pt: "Axum foi um dos quatro grandes impérios do mundo antigo e cunhou suas próprias moedas de ouro. Até hoje a Etiópia usa seu calendário de 13 meses — 12 meses de 30 dias mais Pagume (5 ou 6 dias).",
@@ -600,7 +600,7 @@
       icon: "🦁",
       keyword_am: "እግዚአብሔር ታማኝ ነው",
       keyword_tr: "Igziabher tamany new",
-      audioId: "p13_cr",
+      audioId: "l05_1",
       title_pt: "Montanhas Simien: O 'Teto da África'",
       title_en: "Simien Mountains: 'Roof of Africa'",
       fact_pt: "Com picos acima de 4.500 m (Ras Dashen chega a 4.550 m), as Montanhas Simien abrigam o babuíno gelada e o íbex walia, espécies que não existem em nenhum outro lugar do planeta.",
@@ -612,7 +612,7 @@
       icon: "📅",
       keyword_am: "እምነት",
       keyword_tr: "Imnet",
-      audioId: "r04",
+      audioId: null,
       title_pt: "O Relógio Etíope Começa ao Amanhecer",
       title_en: "The Ethiopian Clock Starts at Dawn",
       fact_pt: "Perto da linha do Equador, o sol nasce às 6h o ano inteiro. Por isso, na Etiópia, 7h da manhã é '1 hora' (አንድ ሰዓት) e 9h da manhã é '3 horas' (ሦስት ሰዓት)!",
@@ -621,11 +621,9 @@
   ];
 
   let selectedCityId = null;
-  let prevCityId = null;
   let pendingRide = null; // { fromId, toId }
   let activeChapter = null;
   let activeDykId = null;
-  let dykFlipped = false;
   let vehicleMode = (function () {
     try {
       const v = localStorage.getItem(VEH_KEY);
@@ -794,8 +792,9 @@ a.emap-serp-node:hover,button.emap-serp-node:not(.locked):hover{transform:transl
 .emap-serp-node.locked .emap-serp-sub{color:var(--mut)}
 .emap-serp-ttl{font-size:14px;font-weight:800;line-height:1.25;margin-top:1px}
 .emap-serp-meta{font-size:12px;color:var(--mut);margin-top:2px}
-.emap-serp-trail{position:absolute;left:50%;top:28px;bottom:28px;width:4px;transform:translateX(-50%);background:repeating-linear-gradient(to bottom,var(--line) 0 8px,transparent 8px 14px);z-index:0;border-radius:99px}
-.emap-serp-trail.done{background:var(--g)}
+.emap-serp-trail{position:absolute;inset:0;display:block;width:100%;height:100%;pointer-events:none;z-index:0}
+.emap-serp-trail path{fill:none;stroke:var(--line);stroke-width:7;stroke-linecap:round}
+.emap-serp-trail.done path{stroke:var(--g)}
 
 /* Did You Know? Cultural Flashcard Widget */
 .emap-dyk{background:var(--warm);border:2px solid var(--warm-line);border-radius:20px;padding:15px 16px;display:flex;flex-direction:column;gap:10px}
@@ -907,12 +906,8 @@ a.emap-serp-node:hover,button.emap-serp-node:not(.locked):hover{transform:transl
     </svg>`;
   }
 
-  function renderMapSVG(lessonByNum, curL, U) {
+  function renderMapSVG(states, U) {
     const pt = U.lang() === "pt";
-    const states = {};
-    CITIES.forEach((c) => {
-      states[c.id] = cityState(c, lessonByNum, curL, U);
-    });
 
     const routePaths = CITIES.slice(0, -1).map((from, i) => {
       const to = CITIES[i + 1];
@@ -1045,9 +1040,8 @@ a.emap-serp-node:hover,button.emap-serp-node:not(.locked):hover{transform:transl
     </svg>`;
   }
 
-  function renderSerpentinePanel(city, lessonByNum, curL, U) {
+  function renderSerpentinePanel(city, st, curL, U) {
     const pt = U.lang() === "pt";
-    const st = cityState(city, lessonByNum, curL, U);
     const done = U.state.done || {};
     const chap = CHAPTERS.find((ch) => ch.id === city.chapter) || CHAPTERS[0];
     const av = window.UniLingoAvatars;
@@ -1086,9 +1080,9 @@ a.emap-serp-node:hover,button.emap-serp-node:not(.locked):hover{transform:transl
       icon: "🃏",
       cls: st.unlocked ? "open" : "locked",
       dykCity: city.id,
-      sub: pt ? "Checkpoint Cultural · ያውቃሉ?" : "Cultural Review · Did You Know?",
+      sub: pt ? "Checkpoint Cultural · ያውቃሉ?" : "Culture stop · Did You Know?",
       title: pt ? `Explorar Curiosidades de ${city.name_pt}` : `Explore ${city.name_en} Culture Cards`,
-      meta: pt ? "3 cartões culturais com áudio (+2 XP)" : "3 landmark & culture cards with audio (+2 XP)"
+      meta: pt ? `${cityCultureCards(city.id).length} cartões culturais` : `${cityCultureCards(city.id).length} culture flashcards`
     });
 
     // Checkpoint 2: Mic Speaking Practice
@@ -1156,7 +1150,7 @@ a.emap-serp-node:hover,button.emap-serp-node:not(.locked):hover{transform:transl
       <p class="small mut" style="margin:-4px 2px 0;line-height:1.45">${esc(pt ? city.desc_pt : city.desc_en)}</p>
 
       <div class="emap-serp-path">
-        <div class="emap-serp-trail ${st.completed ? "done" : ""}" aria-hidden="true"></div>
+        <svg class="emap-serp-trail ${st.completed ? "done" : ""}" data-loop="${[2,4,6,8].includes(city.id) ? "yes" : "no"}" aria-hidden="true" focusable="false"><path/></svg>
         ${nodesHtml}
       </div>
 
@@ -1173,51 +1167,89 @@ a.emap-serp-node:hover,button.emap-serp-node:not(.locked):hover{transform:transl
     </aside>`;
   }
 
-  function renderDykWidget(cityId, U) {
-    const pt = U.lang() === "pt";
-    const doneList = loadDykDone();
-    let fact = DYK_FACTS.find((f) => f.id === activeDykId);
-    if (!fact) {
-      const cityFacts = DYK_FACTS.filter((f) => f.cityId === cityId);
-      fact = cityFacts[0] || DYK_FACTS[0];
-      activeDykId = fact.id;
-    }
-    const fCity = CITIES.find((c) => c.id === fact.cityId) || CITIES[0];
-    const isMastered = doneList.includes(fact.id);
 
-    return `<section class="emap-dyk" id="emap-dyk-box">
-      <div class="emap-dyk-top">
-        <div class="emap-dyk-kicker">
-          <span>✨ ${pt ? "Você Sabia?" : "Did You Know?"}</span>
-          <span class="am" style="font-size:14px">ያውቃሉ?</span>
-        </div>
-        <span class="tag ${isMastered ? "" : "cat"}">${esc(pt ? fCity.name_pt : fCity.name_en)} · ${doneList.length}/${DYK_FACTS.length}</span>
-      </div>
+  const cultureCardsByCity = Array.from({length: CITIES.length+1}, () => []);
+  for (const card of [...(window.UniLingoCultureCards || []), ...DYK_FACTS]) {
+    cultureCardsByCity[card.cityId]?.push(card);
+  }
 
-      <div class="emap-dyk-card" id="emap-dyk-flip" role="button" tabindex="0">
-        <div class="emap-dyk-kw">
-          <span class="am">${fact.icon} ${esc(fact.keyword_am)}</span>
-          <span class="tr">${esc(fact.keyword_tr)}</span>
-        </div>
-        <div class="emap-dyk-title">${esc(pt ? fact.title_pt : fact.title_en)}</div>
-        ${
-          dykFlipped
-            ? `<p class="emap-dyk-body">${esc(pt ? fact.fact_pt : fact.fact_en)}</p>`
-            : `<p class="emap-dyk-body">${esc(pt ? fact.fact_pt : fact.fact_en)}</p>
-               <div class="small mut" style="margin-top:6px;font-weight:700">${
-                 pt ? "💡 Dica: toque em 'Ouvir Palavra' ou sorteie outra cidade!" : "💡 Tip: tap 'Hear Keyword' or draw another Ethiopian fact!"
-               }</div>`
-        }
-      </div>
+  function cityCultureCards(id) {
+    return cultureCardsByCity[id] || [];
+  }
 
+  function cultureBody(cityId, U) {
+    const pt = U.lang() === "pt", deck = cityCultureCards(cityId), done = loadDykDone();
+    const i = Math.max(0, deck.findIndex(c => c.id === activeDykId));
+    const card = deck[i];
+    if (!card) return "";
+    activeDykId = card.id;
+    const city = CITIES.find(c => c.id === cityId), known = done.includes(card.id);
+    const legacy = card.id.startsWith("dyk");
+    const front = legacy ? (pt ? card.title_pt : card.title_en) : (pt ? card.qPt : card.qEn);
+    const back = legacy ? (pt ? card.fact_pt : card.fact_en) : (pt ? card.aPt : card.aEn);
+    const source = !legacy && card.url && /^https:\/\//i.test(card.url)
+      ? `<a class="ib" href="${esc(card.url)}" target="_blank" rel="noopener noreferrer">${pt ? "Fonte e contexto" : "Source and context"}</a>` : "";
+    const play = card.audioId ? `<button class="ib" type="button" data-culture-action="play">${pt ? "Ouvir palavra" : "Hear keyword"}</button>` : "";
+    const total = DYK_FACTS.length + (window.UniLingoCultureCards || []).length;
+    return `<div class="emap-dyk-top"><strong>${pt ? "Cartões culturais" : "Culture flashcards"} · ${total}</strong>
+      <span class="tag" aria-live="polite">${esc(pt ? city.name_pt : city.name_en)} · ${i+1}/${deck.length}</span></div>
+      <details class="emap-dyk-card"><summary>${esc(front)}</summary>
+        ${legacy ? `<p lang="am" class="am">${esc(card.keyword_am)}</p>` : ""}
+        <p class="emap-dyk-body">${esc(back)}</p>${source}
+      </details>
       <div class="emap-dyk-actions">
-        <button class="ib p" type="button" data-a="play" data-id="${fact.audioId}">🔊 ${pt ? "Ouvir Palavra" : "Hear Keyword"}</button>
-        <button class="ib" type="button" id="emap-dyk-rand">🎲 ${pt ? "Outro Fato" : "Another Fact"}</button>
-        <button class="ib" type="button" id="emap-dyk-xp" ${isMastered ? "disabled" : ""}>
-          ${isMastered ? (pt ? "✓ Lido (+2 XP)" : "✓ Read (+2 XP)") : pt ? "★ Marcar Lido (+2 XP)" : "★ Mark Read (+2 XP)"}
-        </button>
-      </div>
-    </section>`;
+        <button class="ib" type="button" data-culture-action="prev">${pt ? "Anterior" : "Previous"}</button>
+        <button class="ib" type="button" data-culture-action="next">${pt ? "Próximo" : "Next"}</button>
+        ${play}
+        <button class="ib" type="button" data-culture-action="done" ${known ? "disabled" : ""}>${known ? (pt ? "✓ Lido" : "✓ Read") : (pt ? "Marcar como lido" : "Mark read")}</button>
+      </div>`;
+  }
+
+  function renderDykWidget(cityId, U) {
+    return `<section class="emap-dyk" id="emap-dyk-box" data-culture-city="${cityId}">${cultureBody(cityId,U)}</section>`;
+  }
+
+  function bindCultureDeck(scope, U) {
+    const box = scope.querySelector("#emap-dyk-box");
+    if (!box) return;
+    const cityId = Number(box.dataset.cultureCity);
+    function draw(focus, revealed = false) {
+      box.innerHTML = cultureBody(cityId, U);
+      const disclosure = box.querySelector("details");
+      if (disclosure && revealed) disclosure.open = true;
+      if (focus) box.querySelector(focus)?.focus({preventScroll:true});
+    }
+    box.addEventListener("click", ev => {
+      const btn = ev.target.closest?.("[data-culture-action]");
+      if (!btn || btn.disabled) return;
+      const deck = cityCultureCards(cityId), i = deck.findIndex(c => c.id === activeDykId);
+      const card = deck[i];
+      if (!card) return;
+      const mode = btn.dataset.cultureAction;
+      if (mode === "prev" || mode === "next") {
+        activeDykId = deck[(i + (mode === "next" ? 1 : -1) + deck.length) % deck.length].id;
+        draw('[data-culture-action="'+mode+'"]');
+      } else if (mode === "play" && card.audioId) {
+        U.play(card.audioId, false, 1);
+      } else if (mode === "done") {
+        const details = box.querySelector("details");
+        if (details && !details.open) { details.open = true; details.querySelector("summary")?.focus(); return; }
+        if (saveDykDone(card.id)) {
+          if (card.id.startsWith("dyk")) U.gain(2);
+          draw('[data-culture-action="next"]', true);
+        }
+      }
+    });
+    scope.querySelectorAll("[data-dyk-jump]").forEach(btn => {
+      btn.onclick = () => {
+        const done = loadDykDone();
+        const first = cityCultureCards(cityId).find(c => !done.includes(c.id));
+        if (first) activeDykId = first.id;
+        draw("summary");
+        const reduced = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+        box.scrollIntoView?.({behavior: reduced ? "auto" : "smooth", block:"center"});
+      };
+    });
   }
 
   function renderHome() {
@@ -1228,6 +1260,7 @@ a.emap-serp-node:hover,button.emap-serp-node:not(.locked):hover{transform:transl
     const pt = U.lang() === "pt";
     const lessonByNum = buildLessonIndex(U);
     const curL = U.currentLesson();
+    const states = Object.fromEntries(CITIES.map(c => [c.id, cityState(c, lessonByNum, curL, U)]));
     const doneCount = typeof U.countCompleted33 === "function" ? U.countCompleted33() : 0;
     const pct = Math.round((doneCount / 33) * 100);
 
@@ -1258,7 +1291,7 @@ a.emap-serp-node:hover,button.emap-serp-node:not(.locked):hover{transform:transl
     }).join("");
 
     const stripHtml = CITIES.map((c) => {
-      const st = cityState(c, lessonByNum, curL, U);
+      const st = states[c.id];
       const cls = ["emap-pill", st.completed ? "done" : "", !st.unlocked ? "locked" : ""].filter(Boolean).join(" ");
       return `<button type="button" class="${cls}" data-map-city="${c.id}" aria-selected="${c.id === selectedCityId}">
         <span>${c.id}. ${esc(pt ? c.name_pt : c.name_en)}</span>
@@ -1342,7 +1375,7 @@ a.emap-serp-node:hover,button.emap-serp-node:not(.locked):hover{transform:transl
             <a class="ib" style="min-height:34px;padding:4px 10px;font-size:12px" href="#ferramentas">${U.t("nTools")} →</a>
           </div>
         </div>
-        <div class="emap-svg-box">${renderMapSVG(lessonByNum, curL, U)}</div>
+        <div class="emap-svg-box">${renderMapSVG(states, U)}</div>
         <div class="emap-legend">
           <div class="emap-leg-items">
             <span><i class="emap-leg-dot" style="background:#0b6b45"></i>${pt ? "Atual" : "Current"}</span>
@@ -1353,10 +1386,11 @@ a.emap-serp-node:hover,button.emap-serp-node:not(.locked):hover{transform:transl
         </div>
         <div class="emap-strip" role="tablist" aria-label="${pt ? "Cidades da Etiópia" : "Cities of Ethiopia"}">${stripHtml}</div>
         <div style="margin-top:14px">${renderDykWidget(selCity.id, U)}</div>
+        ${window.UniLingoEnrichment ? window.UniLingoEnrichment.render(selCity.id, U.lang(), {library: true}) : ""}
       </div>
 
       <div class="emap-side">
-        ${renderSerpentinePanel(selCity, lessonByNum, curL, U)}
+        ${renderSerpentinePanel(selCity, states[selCity.id], curL, U)}
         ${avCardHtml}
       </div>
     </div>
@@ -1368,10 +1402,64 @@ a.emap-serp-node:hover,button.emap-serp-node:not(.locked):hover{transform:transl
     </nav>`;
   }
 
+
+  let trailObserver, trailPanel;
+  window.addEventListener?.("unilingo:render", () => {
+    if (trailPanel && !trailPanel.isConnected) {
+      trailObserver?.disconnect();
+      trailPanel = null;
+    }
+  });
+  function lessonTrailD(points, width, loop) {
+    if (points.length < 2) return "";
+    const curve = (a, b) => {
+      const dy = (b[1] - a[1]) * .54;
+      return ["C", a[0], a[1]+dy, b[0], b[1]-dy, b[0], b[1]].join(" ");
+    };
+    let d = "M " + points[0].join(" ");
+    points.slice(1).forEach((b, i) => {
+      const a = points[i], dy = b[1]-a[1];
+      if (loop && i === points.length-2 && dy >= 64) {
+        const mid = (a[0]+b[0])/2;
+        const wing = mid > width/2 ? Math.min(a[0],b[0])-40 : Math.max(a[0],b[0])+40;
+        const c = [Math.max(10, Math.min(width-10,wing)), a[1]+dy*.52];
+        d += " " + curve(a,c) + " " + curve(c,b);
+      } else d += " " + curve(a,b);
+    });
+    return d;
+  }
+
+  function initLessonTrail(scope) {
+    trailObserver?.disconnect();
+    const svg = scope.querySelector(".emap-serp-trail");
+    trailPanel = svg;
+    if (!svg) return;
+    const rows = Array.from(svg.parentElement.querySelectorAll(".emap-oct-wrap"));
+    const path = svg.querySelector("path");
+    const draw = () => {
+      if (!svg.isConnected || !path || rows.length < 2) return;
+      const box = svg.getBoundingClientRect();
+      if (!box.width || !box.height) return;
+      const centers = rows.map(row => {
+        const r = row.getBoundingClientRect();
+        return [r.left+r.width/2-box.left, r.top+r.height/2-box.top];
+      });
+      svg.setAttribute("viewBox", "0 0 "+box.width+" "+box.height);
+      path.setAttribute("d",lessonTrailD(centers,box.width,svg.dataset.loop==="yes"));
+    };
+    draw();
+    if (typeof ResizeObserver === "function") {
+      trailObserver = new ResizeObserver(draw);
+      trailObserver.observe(svg.parentElement);
+      rows.forEach(row => trailObserver.observe(row.closest(".emap-serp-row") || row));
+    }
+  }
+
   function initHome(root) {
     const U = window.UniLingo;
     if (!U) return;
     const scope = root || document;
+    initLessonTrail(scope);
     const pt = U.lang() === "pt";
 
     const animateRide = (fromId, toId) => {
@@ -1418,7 +1506,6 @@ a.emap-serp-node:hover,button.emap-serp-node:not(.locked):hover{transform:transl
       const c = CITIES.find((x) => x.id === n);
       if (!c) return;
       const fromId = selectedCityId || 1;
-      prevCityId = fromId;
       selectedCityId = n;
       activeChapter = c.chapter;
       if (fromId !== n) {
@@ -1432,7 +1519,7 @@ a.emap-serp-node:hover,button.emap-serp-node:not(.locked):hover{transform:transl
           U.toast(pt ? `Entre! ${vehLabel} → ${cname} (${c.am})!` : `Hop in! ${vehLabel} → ${cname} (${c.am})!`);
         }
       }
-      const cityFacts = DYK_FACTS.filter((f) => f.cityId === n);
+      const cityFacts = cityCultureCards(n);
       if (cityFacts.length && !cityFacts.some((f) => f.id === activeDykId)) {
         activeDykId = cityFacts[0].id;
       }
@@ -1500,57 +1587,7 @@ a.emap-serp-node:hover,button.emap-serp-node:not(.locked):hover{transform:transl
       };
     });
 
-    // Cultural Review Checkpoint -> jump to Did You Know? card for that city
-    scope.querySelectorAll("[data-dyk-jump]").forEach((btn) => {
-      btn.onclick = () => {
-        const cid = Number(btn.dataset.dykJump) || selectedCityId || 1;
-        const pool = DYK_FACTS.filter((f) => f.cityId === cid);
-        if (pool.length) {
-          const others = pool.filter((f) => f.id !== activeDykId);
-          const pick = others.length ? others[Math.floor(Math.random() * others.length)] : pool[0];
-          activeDykId = pick.id;
-        }
-        dykFlipped = true;
-        U.route();
-        setTimeout(() => {
-          const box = document.getElementById("emap-dyk-box");
-          if (box && box.scrollIntoView) box.scrollIntoView({ behavior: "smooth", block: "center" });
-        }, 60);
-      };
-    });
-
-    const randBtn = scope.querySelector("#emap-dyk-rand");
-    if (randBtn) {
-      randBtn.onclick = () => {
-        const others = DYK_FACTS.filter((f) => f.id !== activeDykId);
-        const pick = others[Math.floor(Math.random() * others.length)] || DYK_FACTS[0];
-        activeDykId = pick.id;
-        dykFlipped = false;
-        U.route();
-      };
-    }
-
-    const xpBtn = scope.querySelector("#emap-dyk-xp");
-    if (xpBtn) {
-      xpBtn.onclick = () => {
-        if (!activeDykId) return;
-        const added = saveDykDone(activeDykId);
-        if (added) {
-          U.gain(2);
-          U.toast(pt ? "+2 XP · Curiosidade cultural salva!" : "+2 XP · Cultural fact mastered!");
-        }
-        U.route();
-      };
-    }
-
-    const flipCard = scope.querySelector("#emap-dyk-flip");
-    if (flipCard) {
-      flipCard.onclick = () => {
-        dykFlipped = !dykFlipped;
-        const fact = DYK_FACTS.find((f) => f.id === activeDykId);
-        if (fact && U.play) U.play(fact.audioId, false, 1);
-      };
-    }
+    bindCultureDeck(scope, U);
 
     const fab = scope.querySelector("#emap-fab-top");
     if (fab) {
@@ -1564,6 +1601,9 @@ a.emap-serp-node:hover,button.emap-serp-node:not(.locked):hover{transform:transl
     CITIES,
     CHAPTERS,
     STOP_META,
-    DYK_FACTS
+    DYK_FACTS,
+    lessonTrailD,
+    cityCultureCards,
+    renderDykWidget
   };
 })();
