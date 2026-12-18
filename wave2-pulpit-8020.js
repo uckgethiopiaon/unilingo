@@ -281,8 +281,8 @@
 
     const title = pt ? "Púlpito & Princípios Bíblicos" : "Pulpit & Bible Principles";
     const sub = pt
-      ? "14 versículos e declarações de púlpito (Bíblia Amárica 1954), raízes semíticas, pontes culturais etíopes e coro com a igreja."
-      : "14 pulpit verses & declarations (1954 Amharic Bible), Semitic root links, Ethiopian cultural bridges, and congregation call-and-response.";
+      ? "14 versículos e declarações de púlpito em amárico, raízes semíticas, pontes culturais etíopes e coro com a igreja."
+      : "14 pulpit verses & declarations in Amharic, Semitic root links, Ethiopian cultural bridges, and congregation call-and-response.";
 
     return `<div class="w2p-wrap">
       <section class="lhero">
@@ -322,7 +322,8 @@
     const cardTitle = pt ? item.theme_pt : item.theme_en;
     const pron = pt ? item.ppt : item.pen;
     const nkjv = pt ? item.nkjv_pt : item.nkjv_en;
-    const note1954 = pt ? item.amharic_1954_note_pt : item.amharic_1954_note_en;
+    const originalNote = pt ? item.amharic_1954_note_pt : item.amharic_1954_note_en;
+    const note1954 = (originalNote || "").replace(/^(?:Bíblia Amárica de 1954(?: \(E\.C\.\))?|1954 Amharic Bible)(?:\s*[:—]\s*|\.\s*)/i, "");
     const bridge = pt ? item.cultural_bridge_pt : item.cultural_bridge_en;
     const cue = pt ? item.pulpit_cue_pt : item.pulpit_cue_en;
     const rl = item.root_link;

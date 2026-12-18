@@ -1,10 +1,11 @@
 /* UniLingo PWA: versioned app shell; preserve previously downloaded media. */
-const CACHE_NAME = 'unilingo-v15';
+const CACHE_NAME = 'unilingo-v16';
 const APP_SCOPE = self.registration.scope;
 const INDEX_URL = new URL('index.html', APP_SCOPE).href;
 
 const CORE_ASSETS = [
   './index.html',
+  './legal-credits.html',
   './manifest.json',
   './mascot-anbessa.jpg',
   './icon-192.png',
@@ -60,13 +61,13 @@ const SHELL_ASSETS = CORE_ASSETS.filter(asset =>
 );
 // Recovery must never repopulate an evicted cache with a different release.
 const SHELL_INTEGRITY = {
-  "./index.html": "sha256-y2KWisZOEd01l3VU3qT8z6PoCwkdA1R1I+PLpCwagYg=",
+  "./index.html": "sha256-fFEzNKC5WQHASVT+X0pKndST/PSr/SRPcuIjR6lM/vU=",
   "./manifest.json": "sha256-GKQNwOmS2AeJg0B1/NdSZqWUJ0NQh2Sku9akhck1PzE=",
   "./mascot-anbessa.jpg": "sha256-Zt7wvw6SGRy2q5DccJ7MH5IxMuMKt8+chGRQHAIYPW4=",
   "./icon-192.png": "sha256-MYf811ED/4+9ikkocSxX9+VyypkY5p9FKg97y1+fZg4=",
   "./icon-512.png": "sha256-N9lNF56vI5A7L7Zo7LHktBKJFebb5rHI9bdMi2vsBbQ=",
   "./wave6-rewards-avatars.js": "sha256-CEx8cpOxGAzWoADOwREnu/WFbGsJF2H0mbZUDU57aIQ=",
-  "./wave2-pulpit-8020.js": "sha256-gMZn23kD1IMp0WXkiV5828Moe6MV6lC2+lzVhI2lUlQ=",
+  "./wave2-pulpit-8020.js": "sha256-NLKhdyHvs5/4GKt9oBM2pNwu82k2iV+T1SZy48XI1LM=",
   "./wave2-tradecraft.js": "sha256-9CQ+ui0eMSzll9KZv8hjuSx7/GF/2MfbK7zJJAT4WBE=",
   "./wave2-fidel-draw.js": "sha256-F+BYsvSzOWOIR8tt3oSwq9q1ZQAAIdoS/1a+1IX1gbY=",
   "./wave2-team-league.js": "sha256-KfGg/6e6kV/63wTGUB+AK8o8FcP1DXspap78hwZ4Ad0=",
@@ -76,19 +77,20 @@ const SHELL_INTEGRITY = {
   "./wave9-local-mic.js": "sha256-W2iwHGFh/m1qw8p9+F9XYpdgqaYbVVsl5PgXHf2uMDA=",
   "./wave3-visuals-mnemonics.js": "sha256-yvlUsAu2fwFCDpf9fcwbTl3sNBuIBaoroUHCO3u56eE=",
   "./wave3-auth-gate.js": "sha256-0wVKUqehmEe4BSU5uZL2j1eo9qhtQpAk6mI8XnRAhR4=",
-  "./wave8-curriculum-context.js": "sha256-nGRIi1WWxYS8c25ufjCcwvPN5fu/oQ46Esp5AgWev+g=",
+  "./wave8-curriculum-context.js": "sha256-ZaukY7k8ATBHTSjps95dstH9eTJNxZ/+mzM/XTHA/Fc=",
   "./wave4-course33.js": "sha256-7pAFOUfEa8SDiHOC+kTScnsPrV2U7BRGS5WaQp7LHek=",
   "./wave4-who-is-this.js": "sha256-MUy8scGEo2vZjCnk9Ai1U3Q9A5N8r771FA49jG0uwzk=",
   "./wave5-vocab500.js": "sha256-84/DlFCXYnG83X566/KSoTBnFceVtwGkpQgp63F4ULg=",
-  "./wave8-culture-cards.js": "sha256-uekm69UnKrTjBOfUxKGuVpSlkFcy5VQDJGLLocvJCsk=",
-  "./wave10-city-arrivals.js": "sha256-7B0ugHjjiikIZ9cJ/FCASPVCe5fV3Ahgt79R82mPClA=",
+  "./wave8-culture-cards.js": "sha256-y+oxxQaLf+ZxpprDA07TMUnkkEgL9gYJLfXRM1HinXI=",
+  "./wave10-city-arrivals.js": "sha256-XPjbBnkLyhyMnL4M3eHVJg6GQfMk8L/2iHnHQzHsAIs=",
   "./wave5-ethiopia-map.js": "sha256-HsCDbi5nPwnJkDcmEmlNpAcrLwQSEIRrhyFYF2hPA8w=",
   "./wave7-mechanics.js": "sha256-+IEMgP6dp2/DVU/ReN2KEgKbHIkdi/xlwUwSfvHmffU=",
   "./wave9-mistake-clinic.js": "sha256-HcX9IuffODsDQHacTC8dp7Vph8kpuznmyqV9ij/4XmA=",
-  "./wave9-city-missions.js": "sha256-eLFnl9IbLeDiQYes7HwUnC6zKNVZUpBzzR5/nuJ4BFE=",
+  "./wave9-city-missions.js": "sha256-8DPCskgMPSNA8BGTn4hjHPcPqSNNvxEic6rj9s4ivAg=",
   "./wave9-phrasebook.js": "sha256-Zd6g1OoUO+7EiutK1srjW8jk4WJnzeTJYwK6IMfCeFo=",
-  "./wave11-pastor-level3.js": "sha256-8exM77seLGqOaz7i0zhiK+JC79GRXDTdABxH9h0EDwM=",
-  "./wave12-flashquest.js": "sha256-Y0HGlOJdBDKZS8R+I6Qcy5APKINtu1toFtENIGiBRsc="
+  "./wave11-pastor-level3.js": "sha256-fq+EWeJTT/01Ft+HYlzbHxq/kEh8JFHnDfF26ZTSCJ4=",
+  "./wave12-flashquest.js": "sha256-Y0HGlOJdBDKZS8R+I6Qcy5APKINtu1toFtENIGiBRsc=",
+  "./legal-credits.html": "sha256-h18MIRvImEmEOYILJYgffQk9igKyqQlaMIHSfarjHcY="
 };
 const SHELL_PATHS = new Map(SHELL_ASSETS.map(asset => {
   const url = new URL(asset, APP_SCOPE);

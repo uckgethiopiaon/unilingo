@@ -2,81 +2,37 @@
 (function () {
  const PHOTOS={
   "addis": {
-    "src": "arrival-photos/addis.jpg",
-    "author": "ምቅ37382",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-    "source": "https://commons.wikimedia.org/wiki/File:Addis_abeba_meskele_square.jpg"
+    "src": "arrival-photos/addis.jpg"
   },
   "bishoftu": {
-    "src": "arrival-photos/bishoftu.jpg",
-    "author": "Nina R",
-    "license": "CC BY 2.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
-    "source": "https://commons.wikimedia.org/wiki/File:Bishoftu_Lake%2C_Ethiopia_%2851644767671%29.jpg"
+    "src": "arrival-photos/bishoftu.jpg"
   },
   "adama": {
-    "src": "arrival-photos/adama.jpg",
-    "author": "Mjr74",
-    "license": "CC BY 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
-    "source": "https://commons.wikimedia.org/wiki/File:Tokuma_Avenue%2C_sunset%2C_September_2022.jpg"
+    "src": "arrival-photos/adama.jpg"
   },
   "hawassa": {
-    "src": "arrival-photos/hawassa.jpg",
-    "author": "Mjr74",
-    "license": "CC BY 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
-    "source": "https://commons.wikimedia.org/wiki/File:Lake_Hawassa%2C_January_2017.jpg"
+    "src": "arrival-photos/hawassa.jpg"
   },
   "arba": {
-    "src": "arrival-photos/arba.jpg",
-    "author": "Bernard Gagnon",
-    "license": "CC BY-SA 3.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
-    "source": "https://commons.wikimedia.org/wiki/File:Nechisar_National_Park_01.jpg"
+    "src": "arrival-photos/arba.jpg"
   },
   "harar": {
-    "src": "arrival-photos/harar.jpg",
-    "author": "Elias Tesfaye (Shagiz Adonay)",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-    "source": "https://commons.wikimedia.org/wiki/File:Harar_Gate.jpg"
+    "src": "arrival-photos/harar.jpg"
   },
   "dire": {
-    "src": "arrival-photos/dire.jpg",
-    "author": "Ninara31",
-    "license": "CC BY 2.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
-    "source": "https://commons.wikimedia.org/wiki/File:Dire_Dawa%2C_Ethiopia_-_52026462169.jpg"
+    "src": "arrival-photos/dire.jpg"
   },
   "bahir": {
-    "src": "./arrival-photos/bahir.jpg",
-    "author": "Radosław Botev",
-    "license": "CC BY 3.0 Poland",
-    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/pl/",
-    "source": "https://commons.wikimedia.org/wiki/File:Lake_Tana_in_Bahir_Dar.jpg"
+    "src": "./arrival-photos/bahir.jpg"
   },
   "gondar": {
-    "src": "./arrival-photos/gondar.jpg",
-    "author": "O.Mustafin",
-    "license": "CC0 1.0",
-    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-    "source": "https://commons.wikimedia.org/wiki/File:FasilGhebbi1.jpg"
+    "src": "./arrival-photos/gondar.jpg"
   },
   "lalibela": {
-    "src": "./arrival-photos/lalibela.jpg",
-    "author": "Erik (uploader identified on Commons)",
-    "license": "CC0 1.0",
-    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-    "source": "https://commons.wikimedia.org/wiki/File:Bet_Gyorgis_Lalibela.jpg"
+    "src": "./arrival-photos/lalibela.jpg"
   },
   "aksum": {
-    "src": "./arrival-photos/aksum.jpg",
-    "author": "O.Mustafin",
-    "license": "CC0 1.0",
-    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-    "source": "https://commons.wikimedia.org/wiki/File:NothernStelaeField.jpg"
+    "src": "./arrival-photos/aksum.jpg"
   }
 };
 
@@ -251,7 +207,7 @@
     ".ul-arrival-montage{display:grid;grid-template-columns:1.55fr 1fr;align-items:stretch;min-width:0;background:var(--arr-panel,#3b5151);gap:3px;isolation:isolate}",
     ".ul-arrival-art,.ul-arrival-photo{position:relative;min-width:0;margin:0;overflow:hidden;height:clamp(112px,18vw,190px)}.ul-arrival-art svg,.ul-arrival-photo img{display:block;width:100%;height:100%}.ul-arrival-art svg{object-fit:cover}.ul-arrival-photo img{object-fit:contain;background:var(--arr-panel,#3b5151)}",
     ".ul-arrival-tag{position:absolute;top:5px;left:5px;z-index:1;font-size:9px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;background:#142820dd;color:#fff;padding:3px 5px;border-radius:5px}",
-    ".ul-arrival-foot{font-size:12px;line-height:1.4}.ul-arrival-foot p{margin:0 0 4px}.ul-arrival-credit{font-size:10px;color:var(--mut,#546857);overflow-wrap:anywhere}.ul-arrival-credit a{color:inherit;text-decoration:underline}",
+    ".ul-arrival-foot{font-size:12px;line-height:1.4}.ul-arrival-foot p{margin:0 0 4px}",
     ".ul-arrival [data-arrival-replay]{min-height:36px}.ul-arrival-marker{pointer-events:none}.ul-arrival-art g,.ul-arrival-art path,.ul-arrival-art circle{transform-box:fill-box;transform-origin:center}",
     "@media(max-width:460px){.ul-arrival-art,.ul-arrival-photo{height:clamp(105px,27vw,145px)}.ul-arrival-montage{grid-template-columns:1.28fr 1fr}}",
     ".ul-arrival.run .ul-arrival-photo img{animation:ulArrivalPhoto 850ms ease-out both}.ul-arrival.run .arr-light{animation:ulArrivalLight 1450ms ease-out both}.ul-arrival.run .arr-lamps{animation:ulArrivalLamps 1300ms ease-out both}",
@@ -294,7 +250,7 @@
       (keys.length>1?'<div class="ul-arrival-picks" role="group" aria-label="'+(pt?"Escolher cidade":"Choose city scene")+'">'+keys.map(k=>'<button type="button" class="ib" data-arrival-pick="'+k+'" aria-pressed="'+(k===key)+'">'+enc(pt?S[k].pt:S[k].city)+'</button>').join("")+'</div>':"")+
       '<div class="ul-arrival-montage" style="--arr-panel:'+s.land+'"><figure class="ul-arrival-art" aria-label="'+enc(pt?s.titlePt:s.title)+'"><span class="ul-arrival-tag">'+(pt?"Ilustração":"Cartoon")+'</span>'+artwork(key)+'</figure>'+
       '<figure class="ul-arrival-photo"><span class="ul-arrival-tag">'+(pt?"Foto real":"Real photo")+'</span><img src="'+enc(pic.src)+'" alt="'+enc(lbl)+'" decoding="async" loading="eager"></figure></div>'+
-      '<footer class="ul-arrival-foot"><p>'+enc(pt?s.featurePt:s.feature)+'</p><p class="ul-arrival-credit">'+enc(lbl)+' · '+enc(pic.author)+' · <a target="_blank" rel="noopener noreferrer" href="'+enc(pic.licenseUrl)+'">'+enc(pic.license)+'</a> · <a target="_blank" rel="noopener noreferrer" href="'+enc(pic.source)+'">'+(pt?"Fonte da foto":"Photo source")+'</a> · '+(pt?"Imagem redimensionada":"Image resized")+'</p></footer>';
+      '<footer class="ul-arrival-foot"><p>'+enc(pt?s.featurePt:s.feature)+'</p></footer>';
   }
   function render(id,lang){
     const keys=GROUPS[id];

@@ -381,7 +381,7 @@ body .ul-acc-list{max-height:50dvh}
 </header>
 <main id="app"><p role="status" style="padding:40px 0">Abrindo o UniLingo… / Opening UniLingo…</p></main>
 <script src="wave3-auth-gate.js"></script>
-<footer id="foot"></footer>
+<footer id="foot"><span id="foot-copy"></span> · <a id="legal-link" href="./legal-credits.html">Créditos legais / Legal credits</a></footer>
 <div class="toast" id="toast"></div>
 <div class="dlg" id="dlg"><div><p id="dlgt"></p><div class="lnav"><button class="btn o" id="dlgn"></button><button class="btn" id="dlgy"></button></div></div></div>
 <script>
@@ -405,7 +405,7 @@ pt:{
  toolsTitle:"Ferramentas de Fluência e Ministério",toolsSub:"Todos os módulos extras — Púlpito Bíblico, Gramática Essencial, CIA/Mossad Tradecraft, Desenhar Fidel, Áudio Livre, Histórias, Lacunas e Quiz dos Ícones.",
  lesson:"Nível",soon:"Em preparação",locked:"Passe na avaliação anterior",doneL:"Concluído",openL:"Abrir agora →",
  l1Title:"Nível 1 · O Fidel e Cumprimentos",l1Sub:"As 7 ordens do Fidel, 23 cumprimentos essenciais, diálogo na igreja e avaliação.",
- w2BibliaT:"Púlpito e Princípios Bíblicos",w2BibliaS:"14 versículos da Bíblia Amárica 1954, raízes, pontes culturais etíopes e coro pastor-igreja.",
+ w2BibliaT:"Púlpito e Princípios Bíblicos",w2BibliaS:"14 versículos em amárico, raízes, pontes culturais etíopes e coro pastor-igreja.",
  w28020T:"Gramática Essencial e Raízes",w28020S:"Os 9 padrões que destravam a fala e a leitura em amárico (SOV, ነው/አለ, negação, -ኡ) + 5 famílias de raízes.",
  w2TradeT:"Tradecraft · CIA / Mossad / Ulpan",w2TradeS:"8 métodos de fluência nativa, Lenda 60s, 4 operações de campo, shadowing, ejetivos e debrief.",
  w2DrawT:"Caligrafia Fidel",w2DrawS:"Trace com dedo ou mouse 12 letras essenciais e ejetivas nas 7 ordens, com guia e modo memória.",
@@ -465,7 +465,7 @@ en:{
  toolsTitle:"Fluency & Ministry Tools",toolsSub:"All specialized training labs — Pulpit Bible, Core Grammar, CIA/Mossad Tradecraft, Fidel Tracing, Commute Audio, Mini-Stories, Cloze, Mnemonics & Icon Quiz.",
  lesson:"Level",soon:"Coming next",locked:"Pass the previous test",doneL:"Completed",openL:"Open now →",
  l1Title:"Level 1 · Fidel & Greetings",l1Sub:"The 7 Fidel orders, 23 essential greetings, church dialogue, and short test.",
- w2BibliaT:"Pulpit & Bible Principles",w2BibliaS:"14 verses from the 1954 Amharic Bible, root word links, cultural bridges & congregation call-and-response.",
+ w2BibliaT:"Pulpit & Bible Principles",w2BibliaS:"14 Bible verses in Amharic, root word links, cultural bridges & congregation call-and-response.",
  w28020T:"Core Grammar & Root Families",w28020S:"9 ranked grammar patterns covering most of Amharic (SOV, new/alle, negation, -u) + 5 root families.",
  w2TradeT:"Tradecraft · CIA / Mossad / Ulpan",w2TradeS:"8 native-fluency methods, 60s Legend builder, 4 field ops, shadowing, ejective ear trainer & debrief log.",
  w2DrawT:"Fidel Tracing Studio",w2DrawS:"Trace 12 core & ejective Fidel letters across all 7 orders by touch or mouse, with ghost guide & memory test.",
@@ -1156,7 +1156,7 @@ function toolsHub(){
   {num:33,doneKey:33,href:"#nivel-4",am:"ዛሬ",color:"#0e7e52",title:S.lang==="pt"?DATA.levels[2].title_pt:DATA.levels[2].title_en,sub:S.lang==="pt"?DATA.levels[2].subtitle_pt:DATA.levels[2].subtitle_en,meta:[t("iconsMeta"),`${t("tabCards")} · Quiz`]}
  ];
  const w2mods=[
-  {badge:"PRO",href:"#biblia",am:"ቃል",color:"#0b6b45",title:t("w2BibliaT"),sub:t("w2BibliaS"),meta:[t("bibliaMeta"),"1954 Bible · Coro"]},
+  {badge:"PRO",href:"#biblia",am:"ቃል",color:"#0b6b45",title:t("w2BibliaT"),sub:t("w2BibliaS"),meta:[t("bibliaMeta"),"Amárico · Coro"]},
   {badge:"CORE",href:"#8020",am:"ሥር",color:"#d99b00",title:t("w28020T"),sub:t("w28020S"),meta:[t("paretoMeta"),"SOV · Roots"]},
   {badge:"LAB",href:"#tradecraft",am:"ዘዴ",color:"#d7263d",title:t("w2TradeT"),sub:t("w2TradeS"),meta:[t("tradeMeta"),"Legend · Ops · AAR"]},
   {badge:"DRAW",href:"#desenhar",am:"ፊደል",color:"#0e7e52",title:t("w2DrawT"),sub:t("w2DrawS"),meta:[t("drawMeta"),"Touch & Mouse"]},
@@ -1505,7 +1505,8 @@ function route(){
  document.querySelectorAll("#nav a").forEach(a=>{a.textContent=t(a.dataset.k);const isCur=a.getAttribute("href")==="#"+navCur;a.toggleAttribute("aria-current",isCur);if(isCur)a.setAttribute("aria-current","page")});
  $("#inst-lbl").textContent=t("installBtn");
  $("#lpt").setAttribute("aria-pressed",S.lang==="pt");$("#len").setAttribute("aria-pressed",S.lang==="en");document.documentElement.lang=S.lang==="pt"?"pt-BR":"en";
- $("#foot").textContent=t("footer")+" · phone-r15";
+ $("#foot-copy").textContent=t("footer")+" · phone-r16";
+ $("#legal-link").textContent=S.lang==="pt"?"Créditos legais":"Legal credits";
  $("#mobile-more").textContent=S.lang==="en"?"More":"Mais";
  if(window.UniLingoBoot&&!window.UniLingoBoot.request(cur,h,app))return;
  if(cur==="aula-1"){app.innerHTML=lesson();secInit(S.sec||0,app);

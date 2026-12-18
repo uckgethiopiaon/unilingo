@@ -71,7 +71,6 @@
   function render(){
     const m=chosen(cityId), audio=U.BY[m[3]], card=culture(m[6]), pt=U.lang()==="pt", s=get(cityId);
     const showHeading=(flag,en,br)=>esc(lt(en,br))+(flag?' <span aria-label="'+esc(lt("complete","concluído"))+'">✓</span>':"");
-    const source=card&&typeof card.url==="string"&&/^https:\/\//i.test(card.url)?'<p><a href="'+esc(card.url)+'" target="_blank" rel="noopener noreferrer">'+esc(lt("Read the source","Leia a fonte"))+'</a></p>':"";
     return '<div id="city-mission"><header class="box"><h2>'+esc(lt("City missions","Missões por cidade"))+'</h2><p>'+
       esc(lt("Practice three skills to earn a city badge. Badges are separate from XP and do not lock lessons.","Pratique três habilidades e ganhe um selo da cidade. Os selos não somam XP nem bloqueiam lições."))+
       '</p><p><strong data-mission-total>'+count()+'/9 '+esc(lt("badges","selos"))+'</strong></p><label>'+
@@ -90,7 +89,7 @@
       '<button class="ib" type="button" data-mission-do="self">'+esc(lt("I practiced aloud","Pratiquei em voz alta"))+'</button></p><span data-mission-preview></span>':"")+
       '<p data-mission-feedback="speak" aria-live="polite"></p></section>'+
       '<section class="box"><h3>'+showHeading(s.culture,"3. Make the practical choice","3. Escolha o que fazer")+'</h3>'+
-      (card?'<p>'+esc(pt?card.qPt:card.qEn)+'</p><p>'+choices([pt?card.aPt:card.aEn,...m[pt?8:7]],0,"culture")+'</p>'+source:'<p>'+esc(lt("This reading is unavailable.","Esta leitura não está disponível."))+'</p>')+
+      (card?'<p>'+esc(pt?card.qPt:card.qEn)+'</p><p>'+choices([pt?card.aPt:card.aEn,...m[pt?8:7]],0,"culture")+'</p>':'<p>'+esc(lt("This practice card is unavailable.","Este cartão não está disponível."))+'</p>')+
       '<p data-mission-feedback="culture" aria-live="polite"></p></section><p><a class="ib" href="#inicio">'+esc(lt("Back to map","Voltar ao mapa"))+'</a></p></div>';
   }
   function init(root) {
