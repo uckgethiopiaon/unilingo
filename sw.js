@@ -1,5 +1,5 @@
 /* UniLingo PWA: versioned app shell; preserve previously downloaded media. */
-const CACHE_NAME = 'unilingo-v14';
+const CACHE_NAME = 'unilingo-v15';
 const APP_SCOPE = self.registration.scope;
 const INDEX_URL = new URL('index.html', APP_SCOPE).href;
 
@@ -60,7 +60,7 @@ const SHELL_ASSETS = CORE_ASSETS.filter(asset =>
 );
 // Recovery must never repopulate an evicted cache with a different release.
 const SHELL_INTEGRITY = {
-  "./index.html": "sha256-97l5ZJpbrzBqmJgx3JpwNbX+Q1xCLPH3/N1AeLJT1Yw=",
+  "./index.html": "sha256-y2KWisZOEd01l3VU3qT8z6PoCwkdA1R1I+PLpCwagYg=",
   "./manifest.json": "sha256-GKQNwOmS2AeJg0B1/NdSZqWUJ0NQh2Sku9akhck1PzE=",
   "./mascot-anbessa.jpg": "sha256-Zt7wvw6SGRy2q5DccJ7MH5IxMuMKt8+chGRQHAIYPW4=",
   "./icon-192.png": "sha256-MYf811ED/4+9ikkocSxX9+VyypkY5p9FKg97y1+fZg4=",
@@ -71,7 +71,7 @@ const SHELL_INTEGRITY = {
   "./wave2-fidel-draw.js": "sha256-F+BYsvSzOWOIR8tt3oSwq9q1ZQAAIdoS/1a+1IX1gbY=",
   "./wave2-team-league.js": "sha256-KfGg/6e6kV/63wTGUB+AK8o8FcP1DXspap78hwZ4Ad0=",
   "./wave2-install-qr.js": "sha256-4t2fEpsjy4w0EsiaJCOF/wuFqrZZpxju5U6GXa2LWeY=",
-  "./wave3-nlp-gamma.js": "sha256-MNIi6hWRGJQDOYTS9xQmyrr8HtpSp+IF+9HhkK8N7gw=",
+  "./wave3-nlp-gamma.js": "sha256-HSvFM3tUoSi8F7S0sYrect4ggSXpCy0XWlNIQNXf9Ic=",
   "./wave3-commute-stories.js": "sha256-4jbuIhYef6a79go8pxo8ch9Pk+aginTxmOvMwYbRMZI=",
   "./wave9-local-mic.js": "sha256-W2iwHGFh/m1qw8p9+F9XYpdgqaYbVVsl5PgXHf2uMDA=",
   "./wave3-visuals-mnemonics.js": "sha256-yvlUsAu2fwFCDpf9fcwbTl3sNBuIBaoroUHCO3u56eE=",
@@ -82,7 +82,7 @@ const SHELL_INTEGRITY = {
   "./wave5-vocab500.js": "sha256-84/DlFCXYnG83X566/KSoTBnFceVtwGkpQgp63F4ULg=",
   "./wave8-culture-cards.js": "sha256-uekm69UnKrTjBOfUxKGuVpSlkFcy5VQDJGLLocvJCsk=",
   "./wave10-city-arrivals.js": "sha256-7B0ugHjjiikIZ9cJ/FCASPVCe5fV3Ahgt79R82mPClA=",
-  "./wave5-ethiopia-map.js": "sha256-E2vGUvP0+TSvkl2YKrvtABsNLY/AaSNQD3DZRPHyHLw=",
+  "./wave5-ethiopia-map.js": "sha256-HsCDbi5nPwnJkDcmEmlNpAcrLwQSEIRrhyFYF2hPA8w=",
   "./wave7-mechanics.js": "sha256-+IEMgP6dp2/DVU/ReN2KEgKbHIkdi/xlwUwSfvHmffU=",
   "./wave9-mistake-clinic.js": "sha256-HcX9IuffODsDQHacTC8dp7Vph8kpuznmyqV9ij/4XmA=",
   "./wave9-city-missions.js": "sha256-eLFnl9IbLeDiQYes7HwUnC6zKNVZUpBzzR5/nuJ4BFE=",

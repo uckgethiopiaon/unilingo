@@ -1505,7 +1505,7 @@ function route(){
  document.querySelectorAll("#nav a").forEach(a=>{a.textContent=t(a.dataset.k);const isCur=a.getAttribute("href")==="#"+navCur;a.toggleAttribute("aria-current",isCur);if(isCur)a.setAttribute("aria-current","page")});
  $("#inst-lbl").textContent=t("installBtn");
  $("#lpt").setAttribute("aria-pressed",S.lang==="pt");$("#len").setAttribute("aria-pressed",S.lang==="en");document.documentElement.lang=S.lang==="pt"?"pt-BR":"en";
- $("#foot").textContent=t("footer")+" · phone-r14";
+ $("#foot").textContent=t("footer")+" · phone-r15";
  $("#mobile-more").textContent=S.lang==="en"?"More":"Mais";
  if(window.UniLingoBoot&&!window.UniLingoBoot.request(cur,h,app))return;
  if(cur==="aula-1"){app.innerHTML=lesson();secInit(S.sec||0,app);
