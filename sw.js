@@ -1,8 +1,9 @@
-/* UniLingo PWA Service Worker — offline-first caching for app shell, Wave 2–7 modules (33 lessons + 502-item vault + rewards/avatars + interactive mechanics), mascot, 24 portraits & 1,004 neural audio MP3s */
-const CACHE_NAME = 'unilingo-v13';
+/* UniLingo PWA: versioned app shell; preserve previously downloaded media. */
+const CACHE_NAME = 'unilingo-v14';
+const APP_SCOPE = self.registration.scope;
+const INDEX_URL = new URL('index.html', APP_SCOPE).href;
 
 const CORE_ASSETS = [
-  './',
   './index.html',
   './manifest.json',
   './mascot-anbessa.jpg',
@@ -51,79 +52,154 @@ const CORE_ASSETS = [
   './icons/c09.jpg','./icons/c10.jpg','./icons/c11.jpg','./icons/c12.jpg'
 ];
 
-const STARTUP_ASSETS = ['./','./index.html','./manifest.json','./wave3-auth-gate.js','./wave4-course33.js','./wave8-culture-cards.js','./wave5-ethiopia-map.js'];
+// All first-party app code moves together. Do not precache the audio library
+// or city photos on install; these are independently reusable across releases.
+const SHELL_ASSETS = CORE_ASSETS.filter(asset =>
+  /\.(?:html|json|js|css)$/.test(asset) ||
+  asset === './mascot-anbessa.jpg' || asset === './icon-192.png' || asset === './icon-512.png'
+);
+// Recovery must never repopulate an evicted cache with a different release.
+const SHELL_INTEGRITY = {
+  "./index.html": "sha256-97l5ZJpbrzBqmJgx3JpwNbX+Q1xCLPH3/N1AeLJT1Yw=",
+  "./manifest.json": "sha256-GKQNwOmS2AeJg0B1/NdSZqWUJ0NQh2Sku9akhck1PzE=",
+  "./mascot-anbessa.jpg": "sha256-Zt7wvw6SGRy2q5DccJ7MH5IxMuMKt8+chGRQHAIYPW4=",
+  "./icon-192.png": "sha256-MYf811ED/4+9ikkocSxX9+VyypkY5p9FKg97y1+fZg4=",
+  "./icon-512.png": "sha256-N9lNF56vI5A7L7Zo7LHktBKJFebb5rHI9bdMi2vsBbQ=",
+  "./wave6-rewards-avatars.js": "sha256-CEx8cpOxGAzWoADOwREnu/WFbGsJF2H0mbZUDU57aIQ=",
+  "./wave2-pulpit-8020.js": "sha256-gMZn23kD1IMp0WXkiV5828Moe6MV6lC2+lzVhI2lUlQ=",
+  "./wave2-tradecraft.js": "sha256-9CQ+ui0eMSzll9KZv8hjuSx7/GF/2MfbK7zJJAT4WBE=",
+  "./wave2-fidel-draw.js": "sha256-F+BYsvSzOWOIR8tt3oSwq9q1ZQAAIdoS/1a+1IX1gbY=",
+  "./wave2-team-league.js": "sha256-KfGg/6e6kV/63wTGUB+AK8o8FcP1DXspap78hwZ4Ad0=",
+  "./wave2-install-qr.js": "sha256-4t2fEpsjy4w0EsiaJCOF/wuFqrZZpxju5U6GXa2LWeY=",
+  "./wave3-nlp-gamma.js": "sha256-MNIi6hWRGJQDOYTS9xQmyrr8HtpSp+IF+9HhkK8N7gw=",
+  "./wave3-commute-stories.js": "sha256-4jbuIhYef6a79go8pxo8ch9Pk+aginTxmOvMwYbRMZI=",
+  "./wave9-local-mic.js": "sha256-W2iwHGFh/m1qw8p9+F9XYpdgqaYbVVsl5PgXHf2uMDA=",
+  "./wave3-visuals-mnemonics.js": "sha256-yvlUsAu2fwFCDpf9fcwbTl3sNBuIBaoroUHCO3u56eE=",
+  "./wave3-auth-gate.js": "sha256-0wVKUqehmEe4BSU5uZL2j1eo9qhtQpAk6mI8XnRAhR4=",
+  "./wave8-curriculum-context.js": "sha256-nGRIi1WWxYS8c25ufjCcwvPN5fu/oQ46Esp5AgWev+g=",
+  "./wave4-course33.js": "sha256-7pAFOUfEa8SDiHOC+kTScnsPrV2U7BRGS5WaQp7LHek=",
+  "./wave4-who-is-this.js": "sha256-MUy8scGEo2vZjCnk9Ai1U3Q9A5N8r771FA49jG0uwzk=",
+  "./wave5-vocab500.js": "sha256-84/DlFCXYnG83X566/KSoTBnFceVtwGkpQgp63F4ULg=",
+  "./wave8-culture-cards.js": "sha256-uekm69UnKrTjBOfUxKGuVpSlkFcy5VQDJGLLocvJCsk=",
+  "./wave10-city-arrivals.js": "sha256-7B0ugHjjiikIZ9cJ/FCASPVCe5fV3Ahgt79R82mPClA=",
+  "./wave5-ethiopia-map.js": "sha256-E2vGUvP0+TSvkl2YKrvtABsNLY/AaSNQD3DZRPHyHLw=",
+  "./wave7-mechanics.js": "sha256-+IEMgP6dp2/DVU/ReN2KEgKbHIkdi/xlwUwSfvHmffU=",
+  "./wave9-mistake-clinic.js": "sha256-HcX9IuffODsDQHacTC8dp7Vph8kpuznmyqV9ij/4XmA=",
+  "./wave9-city-missions.js": "sha256-eLFnl9IbLeDiQYes7HwUnC6zKNVZUpBzzR5/nuJ4BFE=",
+  "./wave9-phrasebook.js": "sha256-Zd6g1OoUO+7EiutK1srjW8jk4WJnzeTJYwK6IMfCeFo=",
+  "./wave11-pastor-level3.js": "sha256-8exM77seLGqOaz7i0zhiK+JC79GRXDTdABxH9h0EDwM=",
+  "./wave12-flashquest.js": "sha256-Y0HGlOJdBDKZS8R+I6Qcy5APKINtu1toFtENIGiBRsc="
+};
+const SHELL_PATHS = new Map(SHELL_ASSETS.map(asset => {
+  const url = new URL(asset, APP_SCOPE);
+  return [url.pathname, url.href];
+}));
+const OPTIONAL_ASSETS = CORE_ASSETS.filter(asset => !SHELL_ASSETS.includes(asset));
+const MEDIA_PATTERN = /\.(?:mp3|jpg|jpeg|png|svg|ico|webp)$/i;
+const AUDIO_PATTERN = /\/audio\/[^/]+\.mp3$/i;
 let optionalWarm;
-async function warmAssets(assets, parallel, onlyMissing=false) {
-  const cache=await caches.open(CACHE_NAME);
+let legacyCacheNames;
+
+function scopedURL(value) {
+  try {
+    const url = new URL(value, APP_SCOPE);
+    return url.href.startsWith(APP_SCOPE) ? url : null;
+  } catch (_) { return null; }
+}
+
+async function matchMedia(cache, key) {
+  const current = await cache.match(key);
+  if (current) return current;
+  // The existing offline installer can create or populate v13 after this worker starts.
+  const installedAudio = await caches.match(key,{cacheName:"unilingo-v13"});
+  if (installedAudio) return installedAudio;
+  legacyCacheNames ??= caches.keys().then(names => names
+    .filter(name => name !== CACHE_NAME && name !== "unilingo-v13" && /^unilingo-v\d+$/.test(name))
+    .sort((a,b) => Number(b.slice(10)) - Number(a.slice(10))));
+  for (const name of await legacyCacheNames) {
+    const cached = await caches.match(key, {cacheName:name});
+    if (cached) return cached;
+  }
+}
+
+async function warmAssets(assets) {
+  const cache = await caches.open(CACHE_NAME);
   let cursor=0;
-  async function worker(){
-    while(cursor<assets.length){
-      const asset=assets[cursor++];
-      if(onlyMissing&&await cache.match(asset))continue;
-      const controller=new AbortController();
-      const timer=setTimeout(()=>controller.abort(),6000);
-      try{
-        const res=await fetch(asset,{cache:'no-cache',signal:controller.signal});
-        if(res.ok)await cache.put(asset,res);
-      }catch(_){}finally{clearTimeout(timer);}
+  async function worker() {
+    while (cursor < assets.length) {
+      const key = new URL(assets[cursor++], APP_SCOPE).href;
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 6000);
+      try {
+        if (await matchMedia(cache,key)) continue;
+        const response = await fetch(key,{cache:'no-cache',signal:controller.signal});
+        if (response.ok && response.status === 200) await cache.put(key,response);
+      } catch (_) {} finally { clearTimeout(timer); }
     }
   }
-  await Promise.all(Array.from({length:parallel},worker));
+  await Promise.all([worker(),worker()]);
 }
-self.addEventListener('install',event=>{
-  event.waitUntil(warmAssets(STARTUP_ASSETS,4).then(async()=>{const c=await caches.open(CACHE_NAME);if(!(await c.match('./index.html'))||!(await c.match('./wave3-auth-gate.js')))throw new Error('Startup assets unavailable');await self.skipWaiting();}));
-});
 
-self.addEventListener('activate', (event) => {
+let shellRecovery;
+function fillShell() {
+  return caches.open(CACHE_NAME).then(cache => cache.addAll(
+    SHELL_ASSETS.map(asset => new Request(new URL(asset,APP_SCOPE),
+      {cache:'reload',integrity:SHELL_INTEGRITY[asset]}))
+  ));
+}
+self.addEventListener('install', event => {
+  // An unavailable or mismatched file must not replace an older shell.
+  // Wait for existing app windows to close naturally.
+  event.waitUntil(fillShell());
+});
+async function matchShell(key) {
+  const query={cacheName:CACHE_NAME};
+  const found=await caches.match(key,query);
+  if (found) return found;
+  try {
+    shellRecovery ??= fillShell().finally(()=>{shellRecovery=undefined;});
+    await shellRecovery;
+    return await caches.match(key,query);
+  } catch (_) { return null; }
+}
+
+self.addEventListener('activate', event => {
+  // A just-installed first worker can control the page; a waiting update has
+  // no remaining clients of the older worker when it activates normally.
   event.waitUntil(self.clients.claim());
 });
 
-self.addEventListener('fetch', (event) => {
+function offline() {
+  return new Response('Offline resource unavailable',{
+    status:503, headers:{'Content-Type':'text/plain; charset=utf-8'}
+  });
+}
+
+self.addEventListener('fetch', event => {
   const req = event.request;
   if (req.method !== 'GET') return;
-
-  const url = new URL(req.url);
-  if (url.origin !== self.location.origin) return;
-
-  // Audio & images: cache-first, lazily populate cache on first play/load
-  if (url.pathname.includes('/audio/') || /\.(mp3|jpg|jpeg|png|svg|ico|webp)$/i.test(url.pathname)) {
-    event.respondWith(
-      caches.match(req).then((cached) => {
-        if (cached) return cached;
-        return fetch(req).then((res) => {
-          if (res && res.ok && res.status === 200) {
-            const copy = res.clone();
-            caches.open(CACHE_NAME).then((c) => c.put(req, copy));
-          }
-          return res;
-        });
-      })
-    );
+  const url = scopedURL(req.url);
+  if (!url) return;
+  const navigation = req.mode === 'navigate' &&
+    (url.pathname === new URL(APP_SCOPE).pathname || url.pathname === new URL(INDEX_URL).pathname);
+  const shellKey = navigation ? INDEX_URL : SHELL_PATHS.get(url.pathname);
+  if (shellKey) {
+    event.respondWith(matchShell(shellKey).then(res => res || offline()));
     return;
   }
-
-  // Serve a cached shell on a slow connection while fetching a fresh copy.
-  const network=fetch(req);
-  const networkCached=network.then(async res=>{
-    if(res.ok&&res.status===200){
-      const cache=await caches.open(CACHE_NAME);
-      try{await cache.put(req,res.clone());}catch(_){}
+  if (!MEDIA_PATTERN.test(url.pathname)) return;
+  const work = (async () => {
+    const cache = await caches.open(CACHE_NAME);
+    const cached = await matchMedia(cache,req);
+    if (cached) return {response:cached};
+    const response = await fetch(req);
+    if (response.ok && response.status === 200) {
+      return {response, stored:cache.put(req,response.clone()).catch(()=>{})};
     }
-    return res;
-  });
-  event.waitUntil(networkCached.then(()=>{},()=>{}));
-  event.respondWith((async()=>{
-    const fallback=await caches.match(req) ||
-      (req.mode==='navigate' && (await caches.match('./index.html')));
-    if(fallback){
-      let deadline;
-      try{return await Promise.race([networkCached.catch(()=>fallback),new Promise(resolve=>{deadline=setTimeout(()=>resolve(fallback),1200);})]);}
-      finally{clearTimeout(deadline);}
-    }
-    return network.catch(()=>new Response('Offline resource unavailable',{
-      status:503,headers:{'Content-Type':'text/plain; charset=utf-8'}
-    }));
-  })());
+    return {response};
+  })();
+  event.respondWith(work.then(({response}) => response, () => offline()));
+  event.waitUntil(work.then(({stored}) => stored, () => {}));
 });
 
 self.addEventListener('message', (event) => {
@@ -131,28 +207,27 @@ self.addEventListener('message', (event) => {
   if (!data || typeof data !== 'object') return;
 
   if(data.type==='WARM_OFFLINE_APP'){
-    if(!optionalWarm)optionalWarm=warmAssets(CORE_ASSETS.filter(a=>!STARTUP_ASSETS.includes(a)),2,true);
+    if(!optionalWarm)optionalWarm=warmAssets(OPTIONAL_ASSETS).finally(()=>{optionalWarm=undefined;});
     event.waitUntil(optionalWarm);
-    return;
-  }
-  if (data.type === 'SKIP_WAITING') {
-    self.skipWaiting();
     return;
   }
 
   if (data.type === 'CACHE_ALL_AUDIO' && Array.isArray(data.urls)) {
-    const urls = data.urls;
+    const urls = [...new Set(data.urls.map(value =>
+      typeof value === 'string' ? scopedURL(value) : null
+    ).filter(url => url && AUDIO_PATTERN.test(url.pathname)).map(url => url.href))];
     const total = urls.length;
     event.waitUntil((async () => {
       const cache = await caches.open(CACHE_NAME);
       let done = 0;
-      const concurrency = 6;
+      let attempted = 0;
+      const concurrency = 3;
       let idx = 0;
 
       const notify = async () => {
         const clients = await self.clients.matchAll({ includeUncontrolled: true });
         for (const client of clients) {
-          client.postMessage({ type: 'AUDIO_CACHE_PROGRESS', done, total });
+          client.postMessage({ type: 'AUDIO_CACHE_PROGRESS', done, total, failed:attempted-done, complete:attempted===total });
         }
       };
 
@@ -160,24 +235,27 @@ self.addEventListener('message', (event) => {
         while (idx < total) {
           const current = urls[idx++];
           try {
-            const existing = await cache.match(current);
-            if (!existing) {
+            const existing = await matchMedia(cache,current);
+            if (existing) done++;
+            else {
               const res = await fetch(current);
-              if (res && res.ok) {
+              if (res.ok && res.status === 200) {
                 await cache.put(current, res);
+                done++;
               }
             }
           } catch (_) {
             // Continue caching remaining audio files
           }
-          done++;
-          if (done % 10 === 0 || done === total) {
+          attempted++;
+          if (attempted % 10 === 0 || attempted === total) {
             await notify();
           }
         }
       };
 
-      await Promise.all(Array.from({ length: concurrency }, worker));
+      if (!total) await notify();
+      else await Promise.all(Array.from({ length: concurrency }, worker));
     })());
   }
 });

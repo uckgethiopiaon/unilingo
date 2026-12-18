@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>UniLingo — Amárico / Amharic</title>
 <meta name="theme-color" content="#0b6b45">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -301,6 +301,55 @@ footer{max-width:1240px;margin:auto;padding:24px max(14px,3.5vw);color:var(--mut
  .path-anbessa{width:38px;height:38px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* Portrait layout: keep the app's browser and installed surfaces on the same CSS. */
+:root{--ul-safe-top:env(safe-area-inset-top,0px);--ul-safe-right:env(safe-area-inset-right,0px);--ul-safe-bottom:env(safe-area-inset-bottom,0px);--ul-safe-left:env(safe-area-inset-left,0px);--ul-header-offset:76px}
+html{scroll-padding-top:var(--ul-header-offset)}
+body>header{padding-top:var(--ul-safe-top)}
+body>header .bar, #nav, main, footer{padding-left:max(14px,3.5vw,var(--ul-safe-left));padding-right:max(14px,3.5vw,var(--ul-safe-right))}
+main{padding-bottom:calc(80px + var(--ul-safe-bottom))}
+footer{padding-bottom:calc(24px + var(--ul-safe-bottom))}
+#mobile-more{display:none}
+#header-utilities{display:contents}
+#dlg,body #ul-auth-gate,body #ul-acc-modal,body .ul-inst-backdrop{
+ padding:max(14px,var(--ul-safe-top)) max(14px,var(--ul-safe-right)) max(14px,var(--ul-safe-bottom)) max(14px,var(--ul-safe-left));
+ align-items:start;align-items:safe center;overflow-y:auto;overscroll-behavior-y:contain
+}
+#dlg>div{width:min(100%,420px);max-height:calc(100vh - max(14px,var(--ul-safe-top)) - max(14px,var(--ul-safe-bottom)));max-height:calc(100dvh - max(14px,var(--ul-safe-top)) - max(14px,var(--ul-safe-bottom)));overflow:auto}
+body .ul-inst-backdrop .ul-inst-card{max-height:calc(100dvh - max(14px,var(--ul-safe-top)) - max(14px,var(--ul-safe-bottom)))}
+body .ul-acc-list{max-height:50dvh}
+#toast{bottom:calc(20px + var(--ul-safe-bottom));pointer-events:none}
+@media(max-width:760px){#app:has(.emap-mob-dock)~#toast{bottom:calc(78px + var(--ul-safe-bottom))}}
+@media(max-width:520px){
+ body>header .tibeb{height:7px}
+ body>header .bar{position:relative;flex-wrap:nowrap;gap:6px;padding:4px max(10px,var(--ul-safe-right)) 4px max(10px,var(--ul-safe-left))}
+ body>header .logo{font-size:18px;white-space:nowrap}
+ body>header .logo .mascot-av{height:34px;width:34px}
+ body>header .seg{flex:none}
+ body>header .seg button{min-height:44px;min-width:38px;padding:6px 7px}
+ #mobile-more{display:inline-flex;flex:none;min-height:44px;min-width:44px;padding:4px 7px;font-weight:800}
+ #header-utilities{display:none;position:absolute;z-index:2;top:100%;right:max(10px,var(--ul-safe-right));left:max(10px,var(--ul-safe-left));padding:9px;background:var(--bg);border:2px solid var(--line);border-radius:14px;box-shadow:0 12px 28px #0003}
+ #mobile-more[aria-expanded=true]+#header-utilities{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+ #header-utilities :is(a,button){min-height:44px!important;min-width:44px!important;justify-content:center}
+ #header-utilities .inst-btn span{display:inline}
+ #nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1px;padding:0 max(4px,var(--ul-safe-right)) 0 max(4px,var(--ul-safe-left))}
+ #nav a{min-height:44px;display:grid;align-content:center;text-align:center;white-space:normal;overflow-wrap:anywhere;padding:3px 2px;font-size:clamp(10px,2.9vw,13px);line-height:1.2}
+ #app .ib[data-a],#app .step,.ul-acc-x,.ul-inst-close{min-height:44px!important;min-width:44px!important}
+ .flash,.flash.rich.front{min-height:min(250px,70vh);padding:14px}
+ .flash .am,.flash .tr,.flash .pr,.flash .mn,.flash-hint,.opts .opt{max-width:100%;overflow-wrap:anywhere}
+ .flash:not(.ice-box) .am{font-size:clamp(28px,8.5vw,36px)}
+ .opts{grid-template-columns:minmax(0,1fr)}
+ .opts .opt{min-height:44px}
+ :is(#ul-auth-gate,#ul-acc-modal) input,#app :is(input:not([type=checkbox]):not([type=radio]),select,textarea){font-size:16px!important}
+ .ul-auth-lang button{min-height:38px}
+ body .ul-auth-card{padding:16px 13px}
+ body .ul-auth-av{width:62px;height:62px;margin:4px auto 9px}
+}
+@media(max-width:360px){
+ body>header .logo{font-size:16px;gap:5px}
+ body>header .logo .mascot-av{height:31px;width:31px}
+}
+
 @keyframes pop{50%{transform:scale(1.06)}}
 .pop{animation:pop .35s}
 </style>
@@ -311,13 +360,16 @@ footer{max-width:1240px;margin:auto;padding:24px max(14px,3.5vw);color:var(--mut
  <div class="bar">
   <a class="logo" href="#inicio"><img class="mascot-av" src="mascot-anbessa.jpg" alt="Anbessa" width="38" height="38"><span>Uni<b>Lingo</b></span></a>
   <span class="sp"></span>
-  <span class="chip" id="streak" title="Sequência"><svg viewBox="0 0 24 24"><path fill="#f28c05" d="M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-4 2-5 0 2 1 3 2 3 0-4-1-6 1-9z"/></svg><span>0</span></span>
+  <div class="seg" role="group" aria-label="Idioma / Language"><button id="lpt" aria-pressed="true">PT</button><button id="len" aria-pressed="false">EN</button></div>
+  <button id="mobile-more" class="ib" type="button" aria-controls="header-utilities" aria-expanded="false">Mais</button>
+  <div id="header-utilities">
   <span class="chip" id="xp"><svg viewBox="0 0 24 24"><path fill="#f2b705" d="M12 2l3 7h7l-5.5 4.5L18.5 21 12 16.5 5.5 21l2-7.5L2 9h7z"/></svg><span>0 XP</span></span>
+  <span class="chip" id="streak" title="Sequência"><svg viewBox="0 0 24 24"><path fill="#f28c05" d="M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-4 2-5 0 2 1 3 2 3 0-4-1-6 1-9z"/></svg><span>0</span></span>
   <a href="#avatar" class="chip ul-av-chip" id="ul-av-chip" title="Meu Avatar e Moedas" aria-label="Avatar"><span class="ul-av-mini"></span><span class="ul-coin-dot"><span data-w6-coins>0</span></span></a>
   <button class="inst-btn" id="install-btn" type="button" aria-label="Instalar App / Phone QR" title="Instalar no Celular ou PC (QR)"><svg viewBox="0 0 24 24"><path d="M3 3h7v7H3V3zm2 2v3h3V5H5zm9-2h7v7h-7V3zm2 2v3h3V5h-3zM3 14h7v7H3v-7zm2 2v3h3v-3H5zm11-2h2v2h-2v-2zm-2 2h2v2h-2v-2zm4 0h3v2h-3v-2zm-4 2h3v3h-3v-3zm5 1h2v2h-2v-2zm-3-5h2v2h-2v-2z"/></svg><span id="inst-lbl">Instalar</span></button>
-  <div class="seg" role="group" aria-label="Idioma / Language"><button id="lpt" aria-pressed="true">PT</button><button id="len" aria-pressed="false">EN</button></div>
   <button class="ib" id="easy-btn" type="button" aria-label="Texto Grande / Easy Read" title="Texto Grande (Aa)" aria-pressed="false" style="min-height:38px;min-width:38px;padding:6px 9px;font-weight:800">Aa</button>
   <button class="ib" id="thm" type="button" aria-label="Tema / Theme" title="Claro / Escuro" style="min-height:38px;min-width:38px;padding:6px">☀</button>
+  </div>
  </div>
  <nav id="nav">
   <a href="#inicio" data-k="nPath">Mapa</a>
@@ -817,7 +869,7 @@ async function playSeq(ids){
  try{
   for(const id of ids){
    if(my!==tok)return;
-   const el=document.querySelector('[data-line="'+id+'"]');if(el)el.scrollIntoView({block:"nearest",behavior:"smooth"});
+   const el=document.querySelector('[data-line="'+id+'"]');if(el)el.scrollIntoView({block:"nearest",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
    const x=BY[id]||{id,am:"",tts:""};
    const v=amVoice();let ok=false;
    if(S.voice==="auto"&&v&&(x.tts||x.am)){ok=await speakOnce(x.tts||x.am,v,false);if(!ok&&my===tok)ok=await fileOnce(id,false,my)}
@@ -1244,7 +1296,7 @@ function level2Init(){
      <button class="btn o" type="button" id="l2n">${t("next")} →</button>
     </div>`;
    const doFlip=()=>{flipped=!flipped;draw();if(flipped)runPlay(x.id,false,1)};
-   const fc=$("#l2fc");fc.onclick=e=>{if(e.target.closest("[data-a],a,button"))return;doFlip()};fc.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();doFlip()}};
+   const fc=$("#l2fc");fc.onclick=e=>{if(e.target.closest("[data-a],a,button")||(!isUnflippedCard(e.target)&&e.target.closest(".am-w")))return;doFlip()};fc.onkeydown=e=>{if(e.target===fc&&(e.key==="Enter"||e.key===" ")){e.preventDefault();doFlip()}};
    $("#l2fl").onclick=doFlip;$("#l2sh").onclick=()=>{deck=sh(DATA.sayings);k=0;flipped=false;draw()};
    $("#l2p").onclick=()=>{k=(k-1+deck.length)%deck.length;flipped=false;draw()};$("#l2n").onclick=()=>{k=(k+1)%deck.length;flipped=false;draw()};
    $("#l2no").onclick=()=>{miss(x.id);fb(false,{id:x.id,silentVisual:true});k=(k+1)%deck.length;flipped=false;draw()};$("#l2ok").onclick=()=>{hit(x.id);gain(2);fb(true,{id:x.id,xp:2,silentVisual:true});k=(k+1)%deck.length;flipped=false;draw()};
@@ -1306,7 +1358,7 @@ function iconLevelInit(num,historyPart=0){
      <button class="btn o" type="button" id="in">${t("next")} →</button>
     </div>`;
    const doFlip=()=>{flipped=!flipped;draw();if(flipped)runPlay(ice.id,false,1)};
-   const fc=$("#ifc");fc.onclick=e=>{if(e.target.closest("[data-a],a,button"))return;doFlip()};fc.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();doFlip()}};
+   const fc=$("#ifc");fc.onclick=e=>{if(e.target.closest("[data-a],a,button")||(!isUnflippedCard(e.target)&&e.target.closest(".am-w")))return;doFlip()};fc.onkeydown=e=>{if(e.target===fc&&(e.key==="Enter"||e.key===" ")){e.preventDefault();doFlip()}};
    $("#ifl").onclick=doFlip;$("#ish").onclick=()=>{deck=sh(list);k=0;flipped=false;draw()};
    body.querySelectorAll("[data-rk]").forEach(b=>b.onclick=()=>{k=+b.dataset.rk;flipped=false;draw()});
    $("#ip").onclick=()=>{k=(k-1+deck.length)%deck.length;flipped=false;draw()};$("#in").onclick=()=>{k=(k+1)%deck.length;flipped=false;draw()};
@@ -1383,7 +1435,7 @@ function practiceInit(){
  $("#app").querySelectorAll("[data-dk]").forEach(b=>b.onclick=()=>{S.pDeck=b.dataset.dk;save();route()});
  const pl=practicePool(dk);
  if(m==="cards"){let deck=sh(pl.cards),k=0,f=false;const d=()=>{const x=deck[k%deck.length];el.innerHTML=`<p class="mut small">${k%deck.length+1} / ${deck.length}</p><div class="flash" id="fc" role="button" tabindex="0">${f?card(x).replace('class="it "','class="it" style="background:none;border:0"'):`<div><div class="am">${x.am}</div><p class="mut">${t("flip")}</p></div>`}</div><div class="lnav"><button class="btn o" type="button" id="fn">${t("notyet")}</button><button class="btn" type="button" id="fy">${t("know")}</button></div>`;
-  el.querySelector("#fc").onclick=e=>{if(e.target.closest("[data-a],a"))return;f=!f;d();if(f)runPlay(x.id,false,1)};el.querySelector("#fn").onclick=()=>{miss(x.id);fb(false,{id:x.id,silentVisual:true});f=false;k++;d()};el.querySelector("#fy").onclick=()=>{hit(x.id);gain(1);fb(true,{id:x.id,xp:1,coins:1,silentVisual:true});f=false;k++;d()}};d()}
+  el.querySelector("#fc").onclick=e=>{if(e.target.closest("[data-a],a,button")||(f&&e.target.closest(".am-w")))return;f=!f;d();if(f)runPlay(x.id,false,1)};el.querySelector("#fn").onclick=()=>{miss(x.id);fb(false,{id:x.id,silentVisual:true});f=false;k++;d()};el.querySelector("#fy").onclick=()=>{hit(x.id);gain(1);fb(true,{id:x.id,xp:1,coins:1,silentVisual:true});f=false;k++;d()}};d()}
  else if(m==="match"){const r=()=>matchGame(el,sh(pl.quiz),()=>{gain(3);setTimeout(()=>{el.insertAdjacentHTML("beforeend",`<button class="btn" type="button" id="mr">${t("again")}</button>`);el.querySelector("#mr").onclick=r},300)});r()}
  else if(m==="listen"){const r=()=>quiz(el,sh(pl.quiz).slice(0,10).map((x,k)=>mk(x,k%2?"au2am":"au2mn",pl.quiz)),(s,n)=>{el.innerHTML=`<div class="tip"><b>${t("score")} ${s}/${n}</b> <button class="btn" type="button" id="lr">${t("again")}</button></div>`;el.querySelector("#lr").onclick=r});r()}
  else if(m==="speak"){el.innerHTML=`<p class="mut small">${S.lang==="pt"?"Use o microfone para gravar e comparar sua fala.":"Use the mic to record and compare your speech."}</p><a class="ib p" href="#fala-1">${S.lang==="pt"?"Abrir prática de fala":"Open speaking practice"}</a><div class="grid">${sh(pl.cards).slice(0,8).map(x=>card(x)).join("")}</div>`}
@@ -1453,7 +1505,8 @@ function route(){
  document.querySelectorAll("#nav a").forEach(a=>{a.textContent=t(a.dataset.k);const isCur=a.getAttribute("href")==="#"+navCur;a.toggleAttribute("aria-current",isCur);if(isCur)a.setAttribute("aria-current","page")});
  $("#inst-lbl").textContent=t("installBtn");
  $("#lpt").setAttribute("aria-pressed",S.lang==="pt");$("#len").setAttribute("aria-pressed",S.lang==="en");document.documentElement.lang=S.lang==="pt"?"pt-BR":"en";
- $("#foot").textContent=t("footer");
+ $("#foot").textContent=t("footer")+" · phone-r14";
+ $("#mobile-more").textContent=S.lang==="en"?"More":"Mais";
  if(window.UniLingoBoot&&!window.UniLingoBoot.request(cur,h,app))return;
  if(cur==="aula-1"){app.innerHTML=lesson();secInit(S.sec||0,app);
   app.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{S.sec=+b.dataset.go;save();route();scrollTo(0,0)});
@@ -1514,6 +1567,28 @@ function scheduleRenderNotify(){
  }
 }
 
+{
+ const more=$("#mobile-more"), util=$("#header-utilities"), hdr=document.querySelector("body>header");
+ const closeMore=(focus=false)=>{
+  if(more.getAttribute("aria-expanded")!=="true")return;
+  more.setAttribute("aria-expanded","false");
+  if(focus)more.focus({preventScroll:true});
+ };
+ more.onclick=()=>more.setAttribute("aria-expanded",String(more.getAttribute("aria-expanded")!=="true"));
+ document.addEventListener("click",e=>{if(!more.contains(e.target)&&!util.contains(e.target))closeMore()});
+ document.addEventListener("focusin",e=>{if(!more.contains(e.target)&&!util.contains(e.target))closeMore()});
+ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&(more.contains(e.target)||util.contains(e.target)))closeMore(true)});
+ util.addEventListener("click",e=>{if(e.target.closest("a"))closeMore()});
+ window.addEventListener("hashchange",()=>closeMore());
+ matchMedia("(max-width:520px)").addEventListener?.("change",()=>closeMore());
+ let lastHeight=0;
+ const measureHeader=()=>{
+  const h=Math.ceil(hdr.getBoundingClientRect().height);
+  if(h>0&&h!==lastHeight){lastHeight=h;document.documentElement.style.setProperty("--ul-header-offset",h+"px")}
+ };
+ if(typeof ResizeObserver==="function")new ResizeObserver(measureHeader).observe(hdr);
+ measureHeader();
+}
 $("#lpt").onclick=()=>{S.lang="pt";save();route()};
 $("#len").onclick=()=>{S.lang="en";save();route()};
 $("#easy-btn").onclick=()=>{S.easyRead=!S.easyRead;save();applyEasyRead();toast(S.easyRead?t("easyOn"):t("easyOff"))};
@@ -1536,7 +1611,7 @@ window.UniLingo={
 
 applyTheme();applyEasyRead();applyReadingAid();chips();
 if("serviceWorker" in navigator&&(location.protocol==="http:"||location.protocol==="https:")){
- navigator.serviceWorker.register("./sw.js").catch(()=>{});
+ navigator.serviceWorker.register("./sw.js",{updateViaCache:"none"}).catch(()=>{});
 }
 }
 </script>

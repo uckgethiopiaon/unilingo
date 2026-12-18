@@ -754,6 +754,11 @@
 .emap-leg-dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px;vertical-align:middle}
 .emap-strip{display:flex;gap:6px;overflow-x:auto;padding:10px 2px 2px;scrollbar-width:thin}
 .emap-pill{flex:none;display:inline-flex;align-items:center;gap:5px;padding:6px 11px;border-radius:99px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap}
+@media(max-width:680px){
+.emap-pill,.emap-veh-btn,.emap-mob-dock a{min-height:44px}
+.emap-fab-top{margin-bottom:env(safe-area-inset-bottom,0px);margin-right:env(safe-area-inset-right,0px)}
+}
+@media(prefers-reduced-motion:reduce){.emap-pulse{animation:none!important}}
 .emap-pill[aria-selected=true]{background:var(--g);color:#fff;border-color:var(--g)}
 .emap-pill.done{border-color:var(--gold)}
 .emap-pill.locked{opacity:.66}
@@ -974,8 +979,8 @@ a.emap-serp-node:hover,button.emap-serp-node:not(.locked):hover{transform:transl
         ${selRing}
         <circle class="emap-hit-ring" cx="${c.x}" cy="${c.y}" r="19" fill="transparent" opacity="0"/>
         ${marker || `<circle cx="${c.x}" cy="${c.y}" r="12" fill="${fill}" stroke="${stroke}" stroke-width="2.4"/>${iconInside}`}
-        <g pointer-events="none">
-          <rect class="emap-lbl-bg" x="${geom.bx}" y="${geom.by}" width="${geom.w}" height="${geom.h}" rx="7"/>
+        <g>
+          <rect pointer-events="all" class="emap-lbl-bg" x="${geom.bx}" y="${geom.by}" width="${geom.w}" height="${geom.h}" rx="7"/>
           <text class="emap-lbl-name" x="${geom.tx}" y="${geom.by + 12.5}" text-anchor="middle">${esc(geom.title)}</text>
           <text class="emap-lbl-am" x="${geom.tx}" y="${geom.by + 24}" text-anchor="middle">${c.am}</text>
         </g>
@@ -1399,17 +1404,20 @@ a.emap-serp-node:hover,button.emap-serp-node:not(.locked):hover{transform:transl
     <nav class="emap-mob-dock" aria-label="${pt ? "Atalhos rápidos" : "Quick dock"}">
       <a href="#inicio" class="active"><span>🗺️</span><span>${pt ? "Aprender" : "Learn"}</span></a>
       <a href="#revisar"><span>🔁</span><span>${pt ? "Revisar" : "Review"}</span></a>
-      <a href="#equipe"><span>👤</span><span>${pt ? "Perfil" : "Profile"}</span></a>
+      <a href="#avatar"><span>👤</span><span>${pt ? "Perfil" : "Profile"}</span></a>
     </nav>`;
   }
 
 
-  let trailObserver, trailPanel;
+  let trailObserver, trailPanel, trailFrame = 0;
+  function stopLessonTrail() {
+    trailObserver?.disconnect();
+    trailObserver = trailPanel = null;
+    if (trailFrame) window.cancelAnimationFrame(trailFrame);
+    trailFrame = 0;
+  }
   window.addEventListener?.("unilingo:render", () => {
-    if (trailPanel && !trailPanel.isConnected) {
-      trailObserver?.disconnect();
-      trailPanel = null;
-    }
+    if (trailPanel && !trailPanel.isConnected) stopLessonTrail();
   });
   function lessonTrailD(points, width, loop) {
     if (points.length < 2) return "";
@@ -1431,7 +1439,7 @@ a.emap-serp-node:hover,button.emap-serp-node:not(.locked):hover{transform:transl
   }
 
   function initLessonTrail(scope) {
-    trailObserver?.disconnect();
+    stopLessonTrail();
     const svg = scope.querySelector(".emap-serp-trail");
     trailPanel = svg;
     if (!svg) return;
@@ -1445,12 +1453,17 @@ a.emap-serp-node:hover,button.emap-serp-node:not(.locked):hover{transform:transl
         const r = row.getBoundingClientRect();
         return [r.left+r.width/2-box.left, r.top+r.height/2-box.top];
       });
-      svg.setAttribute("viewBox", "0 0 "+box.width+" "+box.height);
-      path.setAttribute("d",lessonTrailD(centers,box.width,svg.dataset.loop==="yes"));
+      const viewBox = "0 0 "+box.width+" "+box.height;
+      const next = lessonTrailD(centers,box.width,svg.dataset.loop==="yes");
+      if (svg.getAttribute("viewBox") !== viewBox) svg.setAttribute("viewBox",viewBox);
+      if (path.getAttribute("d") !== next) path.setAttribute("d",next);
     };
-    draw();
+    const schedule = () => {
+      if (!trailFrame) trailFrame = window.requestAnimationFrame(() => { trailFrame = 0; draw(); });
+    };
+    schedule();
     if (typeof ResizeObserver === "function") {
-      trailObserver = new ResizeObserver(draw);
+      trailObserver = new ResizeObserver(schedule);
       trailObserver.observe(svg.parentElement);
       rows.forEach(row => trailObserver.observe(row.closest(".emap-serp-row") || row));
     }
@@ -1481,6 +1494,7 @@ a.emap-serp-node:hover,button.emap-serp-node:not(.locked):hover{transform:transl
       const dur = 1050;
       const t0 = performance.now();
       const step = (now) => {
+        if (!rider.isConnected) { rideRaf = 0; return; }
         const p = Math.min(1, (now - t0) / dur);
         const e = p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
         const inv = 1 - e;
@@ -1503,11 +1517,27 @@ a.emap-serp-node:hover,button.emap-serp-node:not(.locked):hover{transform:transl
       animateRide(pr.fromId, pr.toId);
     }
 
+    const repaintMap = () => {
+      const strips = [".emap-strip", ".emap-chap-tabs"];
+      const positions = strips.map(sel=>scope.querySelector(sel)?.scrollLeft ?? 0);
+      const focused = document.activeElement;
+      const focusAttr = ["data-map-city","data-veh","data-chap","data-city-nav","data-hop-ride"]
+        .find(attr => focused?.hasAttribute(attr) && scope.contains(focused));
+      const focusValue = focusAttr ? focused.getAttribute(focusAttr) : "";
+      const tag = focused?.localName;
+      U.route();
+      strips.forEach((sel,i)=>{const strip=scope.querySelector(sel);if(strip)strip.scrollLeft=positions[i];});
+      if (focusAttr) {
+        const equivalent=Array.from(scope.querySelectorAll("["+focusAttr+"]")).find(el=>el.localName===tag&&el.getAttribute(focusAttr)===focusValue);
+        equivalent?.focus({preventScroll:true});
+      }
+    };
     const selectCity = (cid, announceRide) => {
       const n = Math.max(1, Math.min(CITIES.length, Number(cid) || 1));
       const c = CITIES.find((x) => x.id === n);
       if (!c) return;
       const fromId = selectedCityId || 1;
+      if (fromId === n && activeChapter === c.chapter) return;
       selectedCityId = n;
       activeChapter = c.chapter;
       if (fromId !== n) {
@@ -1525,13 +1555,14 @@ a.emap-serp-node:hover,button.emap-serp-node:not(.locked):hover{transform:transl
       if (cityFacts.length && !cityFacts.some((f) => f.id === activeDykId)) {
         activeDykId = cityFacts[0].id;
       }
-      U.route();
+      repaintMap();
     };
 
     scope.querySelectorAll("[data-veh]").forEach((btn) => {
       btn.addEventListener("click", () => {
+        if (vehicleMode === btn.dataset.veh) return;
         setVehicleMode(btn.dataset.veh);
-        U.route();
+        repaintMap();
       });
     });
 
@@ -1542,19 +1573,19 @@ a.emap-serp-node:hover,button.emap-serp-node:not(.locked):hover{transform:transl
     scope.querySelectorAll("[data-chap]").forEach((btn) => {
       btn.addEventListener("click", () => {
         const ch = CHAPTERS.find((x) => x.id === btn.dataset.chap);
-        if (!ch) return;
+        if (!ch || activeChapter === ch.id) return;
         activeChapter = ch.id;
         if (!ch.cities.includes(selectedCityId)) {
           selectCity(ch.cities[0], true);
           return;
         }
-        U.route();
+        repaintMap();
       });
     });
 
     scope.querySelectorAll("[data-map-city]").forEach((el) => {
       el.addEventListener("click", () => selectCity(el.dataset.mapCity, true));
-      el.addEventListener("keydown", (e) => {
+      if (el.namespaceURI === "http://www.w3.org/2000/svg") el.addEventListener("keydown", (e) => {
         if (e.key === "Enter" || e.key === " ") {
           e.preventDefault();
           const id = Number(el.dataset.mapCity);
@@ -1597,7 +1628,7 @@ a.emap-serp-node:hover,button.emap-serp-node:not(.locked):hover{transform:transl
 
     const fab = scope.querySelector("#emap-fab-top");
     if (fab) {
-      fab.onclick = () => window.scrollTo({ top: 0, behavior: "smooth" });
+      fab.onclick = () => window.scrollTo({top:0,behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
     }
   }
 

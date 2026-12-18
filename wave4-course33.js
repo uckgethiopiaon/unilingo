@@ -506,11 +506,12 @@
         };
         const fc = body.querySelector("#c33fc");
         fc.onclick = (e) => {
-          if (e.target.closest("[data-a],a,button,details,summary")) return;
+          if (e.target.closest("[data-a],a,button,details,summary") ||
+              (flipped && e.target.closest(".am-w"))) return;
           doFlip();
         };
         fc.onkeydown = (e) => {
-          if (e.key === "Enter" || e.key === " ") {
+          if (e.target === fc && (e.key === "Enter" || e.key === " ")) {
             e.preventDefault();
             doFlip();
           }
