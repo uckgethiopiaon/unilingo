@@ -650,14 +650,24 @@ const lvlSub=n=>{
 const runPlay=(id,sl,tm,b)=>((window.UniLingo&&window.UniLingo.play)||play)(id,sl,tm,b);
 const fb=(ok,o)=>{try{if(window.UniLingo&&typeof window.UniLingo.feedback==="function")window.UniLingo.feedback(ok,o)}catch(e){}};
 
-const isUnlocked=n=>!!(S.unlockAll||n<=1||S.done[n-1]||S.done[n]);
-const currentLesson=()=>{for(let n=1;n<=33;n++)if(!S.done[n])return n;return 33};
+const courseOrder=Object.freeze([1,2,32,3,4,5,6,7,8,9,10,11,31,12,13,14,15,16,17,18,19,20,33,21,22,23,24,25,26,27,28,29,30]);
+const displayLevel=n=>courseOrder.indexOf(Number(n))+1;
+const previousLessonId=n=>courseOrder[displayLevel(n)-2];
+const nextLessonId=n=>displayLevel(n)>0?courseOrder[displayLevel(n)]:undefined;
+function oldOpen(){
+ if(!Array.isArray(S.preCheckpointUnlocked)){
+   S.preCheckpointUnlocked=courseOrder.filter(n=>n>1&&!S.done[n]&&!!S.done[n-1]);
+ }
+ return S.preCheckpointUnlocked;
+}
+const isUnlocked=n=>{n=Number(n);const legacy=oldOpen();return displayLevel(n)>0&&!!(S.unlockAll||n===1||S.done[n]||S.done[previousLessonId(n)]||legacy.includes(n));};
+const currentLesson=()=>courseOrder.find(n=>!S.done[n]&&isUnlocked(n))||courseOrder.at(-1);
 const lessonHref=n=>n===1?"#aula-1":n===31?"#nivel-2":n===32?"#nivel-3":n===33?"#nivel-4":"#licao-"+n;
 function lockedView(num){
- const pt=S.lang==="pt",cur=currentLesson();
- return levelBanner(num,`${num} / 33`,lvlTitle(num),pt?"Lição bloqueada na Trilha Guiada":"Lesson locked on Guided Path")+
-  coach(pt?`Anbessa diz: conclua a <b>Lição ${num-1}</b> primeiro para destravar esta etapa — ou ative o <b>Modo Livre</b> se quiser explorar qualquer lição agora.`:`Anbessa says: finish <b>Lesson ${num-1}</b> first to unlock this stage — or toggle <b>Free Explore</b> to jump straight in.`,"l05_6")+
-  `<div class="box" style="text-align:center;padding:28px 18px"><div style="font-size:44px">🔒</div><h3>${pt?`Lição ${num} bloqueada`:`Lesson ${num} locked`}</h3><p class="mut">${pt?`Você está na Lição ${cur} da Trilha Guiada.`:`You are currently on Lesson ${cur} of your Guided Path.`}</p><div class="ctl" style="justify-content:center;margin-top:14px"><a class="btn y" href="${lessonHref(cur)}">${pt?`Ir para Lição ${cur}`:`Go to Lesson ${cur}`} →</a><button class="btn o" type="button" id="unlock-free-btn">${pt?"Ativar Modo Livre (Abrir Todas)":"Enable Free Explore (Unlock All)"}</button></div></div>`;
+ const pt=S.lang==="pt",cur=currentLesson(),level=displayLevel(num),prev=displayLevel(previousLessonId(num)),resume=displayLevel(cur);
+ return levelBanner(num,`${level} / 33`,lvlTitle(num),pt?"Lição bloqueada na Trilha Guiada":"Lesson locked on Guided Path")+
+  coach(pt?`Anbessa diz: conclua a <b>Lição ${prev}</b> primeiro para destravar esta etapa — ou ative o <b>Modo Livre</b> se quiser explorar qualquer lição agora.`:`Anbessa says: finish <b>Lesson ${prev}</b> first to unlock this stage — or toggle <b>Free Explore</b> to jump straight in.`,"l05_6")+
+  `<div class="box" style="text-align:center;padding:28px 18px"><div style="font-size:44px">🔒</div><h3>${pt?`Lição ${level} bloqueada`:`Lesson ${level} locked`}</h3><p class="mut">${pt?`Você está na Lição ${resume} da Trilha Guiada.`:`You are currently on Lesson ${resume} of your Guided Path.`}</p><div class="ctl" style="justify-content:center;margin-top:14px"><a class="btn y" href="${lessonHref(cur)}">${pt?`Ir para Lição ${resume}`:`Go to Lesson ${resume}`} →</a><button class="btn o" type="button" id="unlock-free-btn">${pt?"Ativar Modo Livre (Abrir Todas)":"Enable Free Explore (Unlock All)"}</button></div></div>`;
 }
 function initLockedView(root){
  const b=(root||document).querySelector("#unlock-free-btn");
@@ -1217,14 +1227,33 @@ function secBody(i){const D=DATA;
  case 9:return `<p>${L2(TX.test)}</p><div id="tq"></div>`;
  case 10:return `<p class="mut">${t("daily")}</p>${L2(TX.chal).map((c,k)=>`<label class="chk"><input type="checkbox" id="ch${k}" ${S.daily[today()+"-"+k]?"checked":""}><span>${c}</span></label>`).join("")}`;
  case 11:return `<div class="box">${L2(TX.sum)}</div><div class="grid">${["g01","g06","g07","g08","g09","g14"].map(id=>card(BY[id])).join("")}</div>`}}
+const specialPuzzleWords={
+  1:{mid:[["ሰላም","Hello","Olá"],["አማርኛ","Amharic","Amárico"],["ፊደል","Fidel","Fidel"]],end:[["አመሰግናለሁ","Thank you","Obrigado(a)"]]},
+  31:{mid:[["እንቁላል","Egg","Ovo"],["አንበሳ","Lion","Leão"],["ቡና","Coffee","Café"]],end:[["መድኃኒት","Medicine","Remédio"]]},
+  33:{mid:[["ሙዚቃ","Music","Música"],["ሯጭ","Runner","Corredor(a)"],["ዘፋኝ","Singer","Cantor(a)"]],end:[["ይወደዳል","Is loved","É amado"]]}
+};
+const specialPuzzle=()=>window.UniLingoPuzzleFlow;
+function specialNext(id){
+ const next=window.UniLingo?.nextLessonId?.(id)??({1:2,31:32,32:33}[id]);
+ if(!next||!isUnlocked(next))return '';
+ const n=window.UniLingo?.displayLevel?.(next)??next;
+ return '<a class="btn y" href="'+lessonHref(next)+'">'+(S.lang==="pt"?"Próxima lição: ":"Next lesson: ")+n+' →</a>';
+}
+function renderSpecialMid(body,id){
+ const click=body.querySelector("[data-special-mid]");
+ if(click)click.onclick=()=>specialPuzzle().midpoint(body,id,route,specialPuzzleWords[id].mid);
+}
+function specialMidButton(){
+ return '<p><button type="button" class="btn y" data-special-mid>'+ (S.lang==="pt"?"Abrir caça-palavras":"Open Fidel Word Hunt") +' →</button></p>';
+}
 function secInit(i,root){
  if(i===0)quiz(root.querySelector("#w1"),[{p:S.lang==="pt"?"Em que direção se lê o amárico?":"Which way do you read Amharic?",o:[{h:S.lang==="pt"?"Da esquerda para a direita":"Left to right",ok:true},{h:S.lang==="pt"?"Da direita para a esquerda":"Right to left",ok:false},{h:S.lang==="pt"?"De cima para baixo":"Top to bottom",ok:false}]},{p:S.lang==="pt"?"Quantas formas tem cada letra-base?":"How many forms does each base letter have?",o:[{h:"5",ok:false},{h:"7",ok:true},{h:"10",ok:false}]}],(s,n)=>{root.querySelector("#w1").innerHTML=`<div class="tip" style="margin:0;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap"><b>${t("score")} ${s}/${n} · አንበሳ!</b><button class="btn y" type="button" id="w1go">${t("cont2")} →</button></div>`;root.querySelector("#w1go").onclick=()=>{const seen=S.seen[1]||(S.seen[1]=[]);if(!seen.includes(0)){seen.push(0);gain(5)}S.sec=1;save();route();scrollTo(0,0)}});
  if(i===5)root.querySelector("#pall").onclick=()=>playSeq(DATA.dialogue.map(x=>x.id));
  if(i===6)quiz(root.querySelector("#lq"),sh(POOL).slice(0,5).map((x,k)=>mk(x,k%2?"au2am":"au2mn")),(s,n)=>{root.querySelector("#lq").innerHTML=`<div class="tip"><b>${t("score")} ${s}/${n}</b></div>`});
  if(i===7)root.querySelectorAll("[data-pr]").forEach(b=>b.onclick=()=>{const id=b.dataset.id,ok=b.dataset.pr==="1",cardEl=b.closest(".it");if(ok){if(cardEl&&cardEl.dataset.prDone==="1")return;if(cardEl)cardEl.dataset.prDone="1";hit(id);gain(1);fb(true,{id,xp:1,coins:1,el:b})}else{miss(id);fb(false,{id,el:b})}b.parentNode.querySelectorAll("[data-pr]").forEach(z=>z.classList.toggle("on",z===b))});
  if(i===8){matchGame(root.querySelector("#mg"),sh(POOL),()=>gain(3));builder(root.querySelector("#b1"),"ስሜ ሳሙኤል ነው",BY.g14[S.lang],"g14");builder(root.querySelector("#b2"),"ደህና ነኝ፣ እግዚአብሔር ይመስገን።",S.lang==="pt"?"Estou bem, graças a Deus.":"I’m fine, thank God.","g08")}
- if(i===9){const el=root.querySelector("#tq");const qs=[{id:"l4",p:S.lang==="pt"?"Qual é a 4ª forma (som “a”) de ለ?":"Which is the 4th form (“a” sound) of ለ?",o:sh(["ላ","ሊ","ሎ","ሌ"]).map(a=>({h:`<span class="am">${a}</span>`,ok:a==="ላ"}))},{id:"g04",p:S.lang==="pt"?"Você quer perguntar “Como vai?” a uma <b>mulher</b>:":"You want to ask a <b>woman</b> “How are you?”:",o:sh(["g04","g03","g06","g07"]).map(a=>({h:`<span class="am">${BY[a].am}</span>`,ok:a==="g04"}))},mk(BY.g09,"am2mn"),mk(BY.g07,"au2mn"),mk(BY.g14,"mn2am"),mk(BY.g08,"au2am"),{id:"g06",p:S.lang==="pt"?"Uma família inteira chega ao culto. Como perguntar “Como vão vocês?” (plural):":"A whole family arrives at church. How do you ask “How are you all?” (plural):",o:sh(["g06","g03","g04","g07"]).map(a=>({h:`<span class="am">${BY[a].am}</span>`,ok:a==="g06"}))},mk(BY.g02,"am2mn")];
-  quiz(el,qs,(s,n)=>{const ok=s>=6;if(ok){const prev=S.done[1];S.done[1]={date:today(),score:Math.max(s,prev?prev.score:0)};gain(20)}save();el.innerHTML=`${coach(`<b>${t("score")} ${s}/${n}</b> — ${ok?t("pass"):t("fail")}`,"g08")}<div class="lnav"><button class="btn ${ok?"o":""}" type="button" id="tagain">${t("again")}</button>${ok?`<a class="btn y" href="#licao-2">${S.lang==="pt"?"Próximo destino: Lição 2":"Next stop: Lesson 2"} →</a>`:""}</div>`;el.querySelector("#tagain").onclick=()=>secInit(9,root)})}
+ if(i===9){const el=root.querySelector("#tq"),account=S;const qs=[{id:"l4",p:S.lang==="pt"?"Qual é a 4ª forma (som “a”) de ለ?":"Which is the 4th form (“a” sound) of ለ?",o:sh(["ላ","ሊ","ሎ","ሌ"]).map(a=>({h:`<span class="am">${a}</span>`,ok:a==="ላ"}))},{id:"g04",p:S.lang==="pt"?"Você quer perguntar “Como vai?” a uma <b>mulher</b>:":"You want to ask a <b>woman</b> “How are you?”:",o:sh(["g04","g03","g06","g07"]).map(a=>({h:`<span class="am">${BY[a].am}</span>`,ok:a==="g04"}))},mk(BY.g09,"am2mn"),mk(BY.g07,"au2mn"),mk(BY.g14,"mn2am"),mk(BY.g08,"au2am"),{id:"g06",p:S.lang==="pt"?"Uma família inteira chega ao culto. Como perguntar “Como vão vocês?” (plural):":"A whole family arrives at church. How do you ask “How are you all?” (plural):",o:sh(["g06","g03","g04","g07"]).map(a=>({h:`<span class="am">${BY[a].am}</span>`,ok:a==="g06"}))},mk(BY.g02,"am2mn")];
+  quiz(el,qs,(s,n)=>{if(S!==account||!el.isConnected)return;const ok=s>=6;const flow=specialPuzzle();if(ok&&flow?.applies(1)){if(flow.record(1,s,n,20,specialPuzzleWords[1].end)){el.innerHTML=coach('<b>'+t("score")+' '+s+'/'+n+'</b> · '+(S.lang==="pt"?"Continue até o pergaminho final.":"Continue to the final Scroll Lock."),"g08");}return;}if(ok){const prev=S.done[1];S.done[1]={date:today(),score:Math.max(s,prev?prev.score:0)};gain(20)}save();el.innerHTML=`${coach(`<b>${t("score")} ${s}/${n}</b> — ${ok?t("pass"):t("fail")}`,"g08")}<div class="lnav"><button class="btn ${ok?"o":""}" type="button" id="tagain">${t("again")}</button>${ok?`<a class="btn y" href="#licao-2">${S.lang==="pt"?"Próximo destino: Lição 2":"Next stop: Lesson 2"} →</a>`:""}</div>`;el.querySelector("#tagain").onclick=()=>secInit(9,root)})}
  if(i===10)L2(TX.chal).forEach((c,k)=>{const b=root.querySelector("#ch"+k);b.onchange=()=>{S.daily[today()+"-"+k]=b.checked;if(b.checked)gain(5);save()}})}
 function lesson(){const i=Math.min(Math.max(S.sec||0,0),11);const seen=S.seen[1]||[];const pct=Math.round(seen.length/12*100);
  return `<div class="steps" aria-label="${t("step")}">${SEC[S.lang].map((s,k)=>`<button type="button" class="${k===i?"cur":seen.includes(k)?"seen":""}" data-go="${k}" aria-label="${k+1}. ${s}" title="${s}">${k+1}</button>`).join("")}</div><div class="prog"><i style="width:${Math.max(pct,2)}%"></i></div>
@@ -1250,7 +1279,7 @@ function levelBanner(num,metaText,customTitle,customSub){
 
 /* LEVEL 2 / LESSON 31: Everyday Sayings & Icebreakers */
 function level2(){
- const tab=S.l2tab||"study";
+ const tab=specialPuzzle()?.midNeeded(31)?"study":S.l2tab||"study";
  return levelBanner(31,t("sayingsMeta"),S.lang==="pt"?DATA.levels[0].title_pt:DATA.levels[0].title_en,S.lang==="pt"?DATA.levels[0].subtitle_pt:DATA.levels[0].subtitle_en)+
  `<div class="ltabs" role="tablist">
    <button class="ltab" type="button" data-l2tab="study" aria-pressed="${tab==="study"}">${t("tabStudy")} (${DATA.sayings.length})</button>
@@ -1259,18 +1288,20 @@ function level2(){
   </div><div id="l2body"></div>`;
 }
 function level2Init(){
- const app=$("#app"),body=$("#l2body");
- app.querySelectorAll("[data-l2tab]").forEach(b=>b.onclick=()=>{S.l2tab=b.dataset.l2tab;save();route()});
- const tab=S.l2tab||"study";
+ const app=$("#app"),body=$("#l2body"),account=S,flow=specialPuzzle(),mid=flow?.midNeeded(31);
+ if(flow?.pending(31)&&flow.finish(body,31))return;
+ app.querySelectorAll("[data-l2tab]").forEach(b=>{b.disabled=!!(mid&&b.dataset.l2tab!=="study");b.onclick=()=>{S.l2tab=b.dataset.l2tab;save();route()}});
+ const tab=mid?"study":S.l2tab||"study";
  if(tab==="study"){
   const cats=["all","faith","proverb","hospitality","encouragement"];
   const catNames={all:t("catAll"),faith:t("catFaith"),proverb:t("catProverb"),hospitality:t("catHosp"),encouragement:t("catEnc")};
   const draw=()=>{
-   const cur=S.l2cat||"all";
-   const list=cur==="all"?DATA.sayings:DATA.sayings.filter(x=>x.category===cur);
+   const cur=S.l2cat||"all", bank=mid?DATA.sayings.slice(0,Math.ceil(DATA.sayings.length/2)):DATA.sayings;
+   const list=cur==="all"?bank:bank.filter(x=>x.category===cur);
    body.innerHTML=coach(t("coachL2"),"s02")+
-    `<div class="ftags">${cats.map(c=>{const cnt=c==="all"?DATA.sayings.length:DATA.sayings.filter(x=>x.category===c).length;return `<button class="ftag" type="button" data-cat="${c}" aria-pressed="${cur===c}">${esc(catNames[c])} (${cnt})</button>`}).join("")}</div>
-     <div class="grid wide">${list.map(x=>sayingCard(x)).join("")}</div>`;
+    `<div class="ftags">${cats.map(c=>{const cnt=c==="all"?bank.length:bank.filter(x=>x.category===c).length;return `<button class="ftag" type="button" data-cat="${c}" aria-pressed="${cur===c}">${esc(catNames[c])} (${cnt})</button>`}).join("")}</div>
+     <div class="grid wide">${list.map(x=>sayingCard(x)).join("")}</div>`+(mid?specialMidButton():"");
+   if(mid)renderSpecialMid(body,31);
    body.querySelectorAll("[data-cat]").forEach(b=>b.onclick=()=>{S.l2cat=b.dataset.cat;save();draw()});
   };draw();
  }else if(tab==="cards"){
@@ -1306,8 +1337,9 @@ function level2Init(){
    const sample=sh(DATA.sayings).slice(0,8);
    const modes=["au2mn","am2mn","au2am","mn2am","au2mn","am2mn","au2am","mn2am"];
    quiz(body,sample.map((x,idx)=>mk(x,modes[idx],DATA.sayings)),(s,n)=>{
-    const ok=s>=6;if(ok){const prev=S.done[31];S.done[31]={date:today(),score:Math.max(s,prev?prev.score:0),total:8};gain(20);save()}
-    body.innerHTML=`${coach(`<b>${t("score")} ${s}/${n}</b> — ${ok?t("passL"):t("fail")}`,ok?"s01":"s15")}<div class="lnav"><button class="btn ${ok?"o":""}" type="button" id="l2retry">${t("again")}</button><a class="btn y" href="#nivel-3">${t("goL3")}</a></div>`;
+    if(S!==account||!body.isConnected)return;
+    const ok=s>=6;if(ok&&flow?.applies(31)){if(flow.record(31,s,n,20,specialPuzzleWords[31].end))flow.finish(body,31);return;}if(ok){const prev=S.done[31];S.done[31]={date:today(),score:Math.max(s,prev?prev.score:0),total:8};gain(20);save()}
+    body.innerHTML=`${coach(`<b>${t("score")} ${s}/${n}</b> — ${ok?t("passL"):t("fail")}`,ok?"s01":"s15")}<div class="lnav"><button class="btn ${ok?"o":""}" type="button" id="l2retry">${t("again")}</button>${specialNext(31)}</div>`;
     $("#l2retry").onclick=startQuiz;
    });
   };startQuiz();
@@ -1317,7 +1349,7 @@ function level2Init(){
 /* LEVELS 3 & 4 / LESSONS 32 & 33: Cultural Icons */
 function historicalSet(part){return DATA.icons_hist.slice((part-1)*6,part*6);}
 function iconLevel(num,historyPart=0){
- const tabKey=historyPart?"hist"+historyPart+"Tab":num===3?"l3tab":"l4tab",tab=S[tabKey]||"cards",list=historyPart?historicalSet(historyPart):num===3?DATA.icons_hist:DATA.icons_now;
+ const tabKey=historyPart?"hist"+historyPart+"Tab":num===3?"l3tab":"l4tab",tab=!historyPart&&num===4&&specialPuzzle()?.midNeeded(33)?"study":S[tabKey]||"cards",list=historyPart?historicalSet(historyPart):num===3?DATA.icons_hist:DATA.icons_now;
  const doneId=num===3?32:33,lv=DATA.levels[num-2];
  const hTitle=S.lang==="pt"?"Patrimônio etíope · "+historyPart+" de 2":"Ethiopian Heritage · "+historyPart+" of 2";
  const hSub=S.lang==="pt"?"Ouça, reconheça e diga. Seis figuras do nível iniciante.":"Listen, recognize, and say it. Six figures at the beginner level.";
@@ -1329,10 +1361,13 @@ function iconLevel(num,historyPart=0){
   </div><div id="ibody"></div>`;
 }
 function iconLevelInit(num,historyPart=0){
- const app=$("#app"),body=$("#ibody"),tabKey=historyPart?"hist"+historyPart+"Tab":num===3?"l3tab":"l4tab";
- const list=historyPart?historicalSet(historyPart):num===3?DATA.icons_hist:DATA.icons_now,iceList=historyPart?list.map(x=>x.icebreaker):num===3?ICE_HIST:ICE_NOW;
- app.querySelectorAll("[data-itab]").forEach(b=>b.onclick=()=>{S[tabKey]=b.dataset.itab;save();route()});
- const tab=S[tabKey]||"cards";
+ const app=$("#app"),body=$("#ibody"),account=S,tabKey=historyPart?"hist"+historyPart+"Tab":num===3?"l3tab":"l4tab";
+ const full=historyPart?historicalSet(historyPart):num===3?DATA.icons_hist:DATA.icons_now;
+ const flow=!historyPart&&num===4?specialPuzzle():null,mid=flow?.midNeeded(33);
+ const list=mid?full.slice(0,Math.ceil(full.length/2)):full,iceList=historyPart?list.map(x=>x.icebreaker):num===3?ICE_HIST:ICE_NOW;
+ if(flow?.pending(33)&&flow.finish(body,33))return;
+ app.querySelectorAll("[data-itab]").forEach(b=>{b.disabled=!!(mid&&b.dataset.itab!=="study");b.onclick=()=>{S[tabKey]=b.dataset.itab;save();route()}});
+ const tab=mid?"study":S[tabKey]||"cards";
  if(tab==="cards"){
   let deck=list.slice(),k=0,flipped=false;
   const draw=()=>{
@@ -1370,7 +1405,8 @@ function iconLevelInit(num,historyPart=0){
    const items=roleFilter==="all"?list:list.filter(x=>roleOf(x)===roleFilter);
    body.innerHTML=coach(num===3?t("coachL3"):t("coachL4"),list[0].id)+
     `<div class="ftags">${roles.map(r=>{const cnt=r==="all"?list.length:list.filter(x=>roleOf(x)===r).length;return `<button class="ftag" type="button" data-rf="${esc(r)}" aria-pressed="${roleFilter===r}">${esc(r==="all"?t("catAll"):r)} (${cnt})</button>`}).join("")}</div>
-     <div class="grid wide">${items.map(x=>iconCard(x)).join("")}</div>`;
+     <div class="grid wide">${items.map(x=>iconCard(x)).join("")}</div>`+(mid?specialMidButton():"");
+   if(mid)renderSpecialMid(body,33);
    body.querySelectorAll("[data-rf]").forEach(b=>b.onclick=()=>{roleFilter=b.dataset.rf;draw()});
   };draw();
  }else{
@@ -1384,10 +1420,11 @@ function iconLevelInit(num,historyPart=0){
     return{id:x.id,p:`${t("whoAmQ")}<div class="am">${x.am}</div>`,o:opts(x,y=>y[S.lang],4,list).map(y=>({h:esc(y[S.lang]),ok:y.id===x.id}))};
    });
    quiz(body,qs,(s,n)=>{
+    if(S!==account||!body.isConnected)return;
     const doneId=num===3?32:33;
-    const ok=s>=Math.ceil(n*.75);if(ok&&!historyPart){const prev=S.done[doneId];S.done[doneId]={date:today(),score:Math.max(s,prev?prev.score:0),total:n};gain(20);save()}
+    const ok=s>=Math.ceil(n*.75);if(ok&&flow?.applies(33)){if(flow.record(33,s,n,20,specialPuzzleWords[33].end))flow.finish(body,33);return;}if(ok&&!historyPart){const prev=S.done[doneId];S.done[doneId]={date:today(),score:Math.max(s,prev?prev.score:0),total:n};gain(20);save()}
     if(historyPart){body.innerHTML=`<p class="tip">${t("score")} ${s}/${n} · ${S.lang==="pt"?"Revisão opcional":"Optional review"}</p><button type="button" class="btn" id="iretry">${t("again")}</button>`;$("#iretry").onclick=startQuiz;return;}
-    body.innerHTML=`${coach(`<b>${t("score")} ${s}/${n}</b> — ${ok?t("passL"):t("fail")}`,picks[0].id)}<div class="lnav"><button class="btn ${ok?"o":""}" type="button" id="iretry">${t("again")}</button><a class="btn y" href="${num===3?"#nivel-4":"#biblia"}">${num===3?t("goL4"):t("goBiblia")}</a></div>`;
+    body.innerHTML=`${coach(`<b>${t("score")} ${s}/${n}</b> — ${ok?t("passL"):t("fail")}`,picks[0].id)}<div class="lnav"><button class="btn ${ok?"o":""}" type="button" id="iretry">${t("again")}</button>${num===4?specialNext(33):""}<a class="btn o" href="${num===3?"#nivel-4":"#biblia"}">${num===3?t("goL4"):t("goBiblia")}</a></div>`;
     $("#iretry").onclick=startQuiz;
    },{reviewOnly:Boolean(historyPart)});
   };startQuiz();
@@ -1489,7 +1526,7 @@ function reviewInit(){const s=$("#vsel");s.value=S.voice||"file";s.onchange=()=>
  $("#set-unlock").onclick=()=>{S.unlockAll=!S.unlockAll;save();toast(S.unlockAll?t("unlockAllOn"):t("unlockAllOff"));route()};
  const sfxBtn=$("#set-sfx");if(sfxBtn){sfxBtn.onclick=()=>{if(window.UniLingoRewards&&window.UniLingoRewards.toggleMute)window.UniLingoRewards.toggleMute()};if(window.UniLingoRewards&&window.UniLingoRewards.syncHeader)window.UniLingoRewards.syncHeader()}
  $("#set-inst").onclick=()=>document.getElementById("install-btn")?.click();
- $("#set-cache").onclick=()=>{if(typeof window.UniLingoCacheAllAudio==="function")window.UniLingoCacheAllAudio();else toast("PWA offline cache ready")};
+ $("#set-cache").onclick=async()=>{const ready=await window.UniLingoBoot?.install();if(ready&&typeof window.UniLingoCacheAllAudio==="function")await window.UniLingoCacheAllAudio();else toast(S.lang==="pt"?"Não foi possível preparar o conteúdo offline.":"Couldn’t prepare the offline content.");};
  $("#rs").onclick=()=>{$("#dlgt").textContent=t("resetQ");$("#dlgy").textContent=t("yes");$("#dlgn").textContent=t("no");$("#dlg").style.display="grid";$("#dlgy").onclick=()=>{const lang=S.lang,theme=S.theme,easyRead=!!S.easyRead,sfxMuted=!!(S.rewards&&S.rewards.sfxMuted);S={lang,theme,xp:0,streak:0,last:"",done:{},seen:{},fav:[],miss:{},voice:"file",sec:0,daily:{},l2tab:"study",l2cat:"all",l3tab:"cards",l4tab:"cards",pDeck:"all",act:{},unlockAll:false,easyRead,readingAid:"full",rewards:{_init:true,coins:0,combo:0,bestCombo:0,correctCount:0,wrongCount:0,sfxMuted}};try{localStorage.removeItem("unilingo-mechanics-v1")}catch(e){}if(window.UniLingoRewards&&window.UniLingoRewards.resetRewards)window.UniLingoRewards.resetRewards(true);if(window.UniLingoAvatars&&window.UniLingoAvatars.reset)window.UniLingoAvatars.reset();save();applyEasyRead();applyReadingAid();$("#dlg").style.display="none";chips();route();try{window.dispatchEvent(new CustomEvent("unilingo:account-changed"))}catch(e){}};$("#dlgn").onclick=()=>$("#dlg").style.display="none"}}
 
 /* ROUTER */
@@ -1505,13 +1542,27 @@ function route(){
  document.querySelectorAll("#nav a").forEach(a=>{a.textContent=t(a.dataset.k);const isCur=a.getAttribute("href")==="#"+navCur;a.toggleAttribute("aria-current",isCur);if(isCur)a.setAttribute("aria-current","page")});
  $("#inst-lbl").textContent=t("installBtn");
  $("#lpt").setAttribute("aria-pressed",S.lang==="pt");$("#len").setAttribute("aria-pressed",S.lang==="en");document.documentElement.lang=S.lang==="pt"?"pt-BR":"en";
- $("#foot-copy").textContent=t("footer")+" · phone-r16";
+ $("#foot-copy").textContent=t("footer")+" · phone-r17";
  $("#legal-link").textContent=S.lang==="pt"?"Créditos legais":"Legal credits";
  $("#mobile-more").textContent=S.lang==="en"?"More":"Mais";
+ oldOpen();
+ const gateId=isLicao?Number(h.slice(6)):({"aula-1":1,"nivel-2":31,"nivel-3":32,"nivel-4":33})[cur];
+ if(gateId&&isUnlocked(gateId)&&window.UniLingoPuzzleFlow?.openingNeeded(gateId)){
+   app.replaceChildren(document.createElement("section"));
+   window.UniLingoPuzzleFlow.opening(app.firstElementChild,gateId,()=>{route();window.scrollTo(0,0);});
+   return;
+ }
  if(window.UniLingoBoot&&!window.UniLingoBoot.request(cur,h,app))return;
- if(cur==="aula-1"){app.innerHTML=lesson();secInit(S.sec||0,app);
+ if(cur==="aula-1"){
+  const flow=specialPuzzle(), i=Math.min(Math.max(S.sec||0,0),11);
+  if(i>=6&&flow?.midNeeded(1)){app.innerHTML='<div id="special-checkpoint"></div>';flow.midpoint(app.querySelector("#special-checkpoint"),1,()=>{S.sec=6;save();route();scrollTo(0,0)},specialPuzzleWords[1].mid);return;}
+  if(i===11&&S.n1ScrollRequested&&flow?.pending(1)){app.innerHTML='<div id="special-checkpoint"></div>';flow.finish(app.querySelector("#special-checkpoint"),1);return;}
+  app.innerHTML=lesson();secInit(i,app);
   app.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{S.sec=+b.dataset.go;save();route();scrollTo(0,0)});
-  $("#secnext").onclick=()=>{const i=S.sec||0;const s=S.seen[1]||(S.seen[1]=[]);if(!s.includes(i)){s.push(i);gain(5)}if(i<11){S.sec=i+1;save();route();scrollTo(0,0)}else{save();location.hash="#inicio"}}}
+  $("#secnext").onclick=()=>{const i=S.sec||0;const s=S.seen[1]||(S.seen[1]=[]);if(!s.includes(i)){s.push(i);gain(5)}if(i<11){S.sec=i+1;save();route();scrollTo(0,0)}else if(flow?.applies(1)){
+   if(flow.pending(1)){S.n1ScrollRequested=true;S.sec=11;save();app.innerHTML='<div id="special-checkpoint"></div>';flow.finish(app.querySelector("#special-checkpoint"),1);scrollTo(0,0);}
+   else{S.sec=9;save();route();scrollTo(0,0);}
+  }else{save();location.hash="#inicio"}}}
  else if(cur==="nivel-2"){if(!isUnlocked(31)){app.innerHTML=lockedView(31);initLockedView(app)}else{app.innerHTML=level2();level2Init()}}
  else if(cur==="historia-1"||cur==="historia-2"){const part=Number(cur.slice(-1));if(part===2&&!isUnlocked(31)){app.innerHTML=lockedView(31);initLockedView(app)}else{app.innerHTML=iconLevel(3,part);iconLevelInit(3,part)}}
  else if(cur==="nivel-3"){if(!isUnlocked(32)){app.innerHTML=lockedView(32);initLockedView(app)}else{const p=window.UniLingoPastor3;app.innerHTML=p?p.render():`<p>${S.lang==="pt"?"Nível pastoral indisponível. Atualize quando estiver online.":"Pastor Level unavailable. Refresh when online."}</p>`;p?.init(app)}}
@@ -1545,6 +1596,8 @@ function route(){
  }
  if(cur==="aula-1"||(cur==="nivel-2"&&isUnlocked(31))){const part=cur==="aula-1"?1:2;app.insertAdjacentHTML("beforeend",`<aside class="box"><h3>${S.lang==="pt"?"Patrimônio etíope":"Ethiopian Heritage"} · ${part}/2</h3><p>${S.lang==="pt"?"Seis figuras, frases e áudio para revisão opcional.":"Six figures, practice phrases, and audio for optional review."}</p><a class="ib" href="#historia-${part}">${S.lang==="pt"?"Abrir revisão":"Open heritage review"}</a></aside>`);}
  const enrichmentLesson=isLicao?Number(h.slice(6)):({"aula-1":1,"nivel-2":31,"nivel-4":33})[cur];
+ if(gateId&&isUnlocked(gateId)){window.UniLingoEverydayContext?.mount(app,gateId,S.lang,S.sec||0);window.UniLingoLearningPurpose?.mount(app,gateId,S.lang,displayLevel(gateId));}
+ else if(cur==="inicio"||cur==="curso")window.UniLingoLearningPurpose?.mount(app,0,S.lang,0);
  if(enrichmentLesson&&isUnlocked(enrichmentLesson)&&window.UniLingoEnrichment){
   app.insertAdjacentHTML("beforeend",'<div data-boot-enrichment>'+window.UniLingoEnrichment.renderLesson(enrichmentLesson,S.lang)+'</div>');
  }
@@ -1607,7 +1660,7 @@ window.UniLingo={
  save,lang:()=>S.lang,t,esc,sh,gain,miss,hit,play,playSeq,playClip,playSpeech,speakOnce,amVoice,
  preloadAudio,preloadBatch,greet,reloadState,applyEasyRead,applyReadingAid,invalidateAudioWords:()=>{AM_TO_ID=null;},
  ctl,coach,quiz,matchGame,toast,route,poolForItem,levelBanner,today,MASCOT_SRC,chips,
- isUnlocked,currentLesson,lessonHref,lockedView,initLockedView
+ isUnlocked,currentLesson,lessonHref,lockedView,initLockedView,courseOrder,displayLevel,previousLessonId,nextLessonId
 };
 
 applyTheme();applyEasyRead();applyReadingAid();chips();
@@ -1617,6 +1670,22 @@ if("serviceWorker" in navigator&&(location.protocol==="http:"||location.protocol
 }
 </script>
 
+<style>
+.uni-level-gate{width:min(100%,58rem);margin:1rem auto;padding:clamp(.3rem,2vw,1.5rem);color:#213b2d}
+.uni-level-gate>h2{font-family:Georgia,serif;color:inherit;margin:.2rem 0 .8rem}
+.uni-gate-board{min-width:0}
+.uni-gate-mascot{margin-bottom:.65rem}
+.uni-gate-reveal{display:block;width:min(100%,36rem);max-height:23rem;margin:0 auto 1rem;border:1px solid #ad844f;border-radius:12px;object-fit:contain;background:#fff5d5}
+@media(min-width:920px){.uni-level-gate:has(>.uni-gate-mascot){display:grid;grid-template-columns:minmax(10rem,14rem) minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:1.25rem}.uni-level-gate>h2{grid-column:1;grid-row:1}.uni-level-gate>.uni-gate-mascot{grid-column:1;grid-row:2}.uni-level-gate>.uni-gate-board{grid-column:2;grid-row:1/span 2}.uni-level-gate>.btn,.uni-level-gate>.tip{grid-column:2}}
+</style>
+<script src="picture-match.js"></script>
+<script src="word-grid.js"></script>
+<script src="scroll-lock.js"></script>
+<script src="anbessa-reaction.js"></script>
+<script src="cultural-picture-cues.js"></script>
+<script src="puzzle-flow.js"></script>
+<script src="everyday-context.js"></script>
+<script src="learning-purpose.js"></script>
 <script>
 (function(){
  const U=window.UniLingo;if(!U)return;
@@ -1660,9 +1729,9 @@ if("serviceWorker" in navigator&&(location.protocol==="http:"||location.protocol
   if(currentPending&&currentPending!==h){currentPending="";routeWait++;}
   if(view==="nivel-3"&&!U.isUnlocked(32))return true;
   const keys=routes[view]||[];
-  if(view==="licao"&&!loaded.has("enrich"))load("enrich").then(ok=>{const n=Number(h.slice(6));if(ok&&location.hash==="#"+h&&U.isUnlocked(n)&&!app.querySelector("[data-boot-enrichment]")&&loaded.has("course")){const slot=document.createElement("div");slot.dataset.bootEnrichment="";slot.innerHTML=window.UniLingoEnrichment.renderLesson(n,U.lang());app.append(slot);}});
+  if(view==="licao"&&!loaded.has("enrich"))load("enrich").then(ok=>{const n=Number(h.slice(6));if(ok&&location.hash==="#"+h&&U.isUnlocked(n)&&!app.querySelector("[data-boot-enrichment],.uni-level-gate")&&loaded.has("course")){const slot=document.createElement("div");slot.dataset.bootEnrichment="";slot.innerHTML=window.UniLingoEnrichment.renderLesson(n,U.lang());app.append(slot);}});
   if(keys.every(k=>loaded.has(k)))return true;
-  if(view==="aula-1"||view==="nivel-2"||view==="nivel-4"){loadAll(keys).then(ok=>{if(ok&&location.hash==="#"+h&&!app.querySelector("[data-boot-enrichment]")){const n=view==="aula-1"?1:view==="nivel-2"?31:33;if(!U.isUnlocked(n))return;const slot=document.createElement("div");slot.dataset.bootEnrichment="";slot.innerHTML=window.UniLingoEnrichment.renderLesson(n,U.lang());app.append(slot);}});return true;}
+  if(view==="aula-1"||view==="nivel-2"||view==="nivel-4"){loadAll(keys).then(ok=>{if(ok&&location.hash==="#"+h&&!app.querySelector("[data-boot-enrichment],.uni-level-gate")){const n=view==="aula-1"?1:view==="nivel-2"?31:33;if(!U.isUnlocked(n))return;const slot=document.createElement("div");slot.dataset.bootEnrichment="";slot.innerHTML=window.UniLingoEnrichment.renderLesson(n,U.lang());app.append(slot);}});return true;}
   if(currentPending===h)return false;
   currentPending=h;
   const turn=++routeWait, pt=U.lang()==="pt";
@@ -1692,11 +1761,7 @@ if("serviceWorker" in navigator&&(location.protocol==="http:"||location.protocol
   load("cities").then(ok=>{if(ok&&window.UniLingoMap)refreshHome();});
   const idle=window.requestIdleCallback||((cb)=>setTimeout(cb,900));
   idle(()=>loadAll(["install","nlp","team"]),{timeout:3000});
-  if(navigator.serviceWorker && !navigator.connection?.saveData){
-   const requestWarm=()=>navigator.serviceWorker.controller?.postMessage({type:"WARM_OFFLINE_APP"});
-   const afterLaunch=setTimeout(requestWarm,5000);
-   navigator.serviceWorker.addEventListener("controllerchange",()=>idle(requestWarm,{timeout:4000}),{once:true});
-  }
+
  }
  window.UniLingoBoot={request,warm,install:()=>loadAll(["install","course","vocab"]),openMission:id=>{location.hash="#missoes";loadAll(routes.missoes).then(ok=>{if(ok&&location.hash==="#missoes")window.UniLingoMissions?.openCity(id);});}};
  U.route();

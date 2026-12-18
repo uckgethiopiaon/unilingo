@@ -13,6 +13,23 @@ const completed=U=>{const a=U.state.pastorLevel3?.sections;return Array.isArray(
 function start(U,root){
  const el=root.querySelector("#pastor3");if(!el)return;
  const account=U.state,k=U.lang()==="pt"?1:0,l=(en,pt)=>k?pt:en,e=U.esc;
+ const flow=window.UniLingoPuzzleFlow;
+ const middleWords=[["አምላኬ","My God","Meu Deus"],["እናት","Mother","Mãe"],["አሜን","Amen","Amém"]];
+ const finalWords=[["አመሰግናለሁ","Thank you","Obrigado(a)"]];
+ const nextLink=()=>{
+  const id=U.nextLessonId?.(32)??33;
+  if(!id||!U.isUnlocked(id))return "";
+  return ' · <a href="'+e(U.lessonHref(id))+'">'+l("Continue to Level ","Continuar para o nível ")+e(U.displayLevel?.(id)??4)+'</a>';
+ };
+ function midpoint(){
+  el.innerHTML='<div data-pastor-checkpoint></div>';
+  flow.midpoint(el.firstElementChild,32,()=>{page=1;redraw();el.querySelector('[data-pastor-section="1"]')?.focus()},middleWords);
+ }
+ function endLock(){
+  if(!flow?.pending(32))return false;
+  el.innerHTML='<div data-pastor-checkpoint></div>';
+  return flow.finish(el.firstElementChild,32);
+ }
  let page=0;const answered=new Set(), checks=new Set();
  const cards=rows=>rows.map(x=>'<details class="box"><summary><strong>'+e(x[k])+'</strong></summary><p class="am" lang="am">'+e(x[2])+'</p><p>'+e(x[3+k])+'</p>'+(x[5]?'<p class="mut small">'+l("Approximate sound: ","Som aproximado: ")+e(x[5])+'</p>':"")+'</details>').join("");
  const pieces=[
@@ -37,7 +54,8 @@ function start(U,root){
  }
  function redraw(){
   const done=completed(U);
-  el.innerHTML='<header class="box"><a href="#inicio" class="ib">'+l("Back to map","Voltar ao mapa")+'</a><h1>'+e(title[k])+'</h1><p>'+e(sub[k])+'</p><p class="small mut">'+l("Amharic practice lines are drafts for review with a fluent Ethiopian pastor; no audio score is required.","As falas em amárico são rascunhos para revisão com um pastor etíope fluente; nota de áudio não é necessária.")+'</p><p role="status" data-pastor-tally>'+done.length+'/3 '+l("sections complete","seções concluídas")+(done.length===3?' · <a href="#nivel-4">'+l("Continue to Level 4","Continuar para o Nível 4")+'</a>':"")+'</p></header>'+
+  if(endLock())return;
+  el.innerHTML='<header class="box"><a href="#inicio" class="ib">'+l("Back to map","Voltar ao mapa")+'</a><h1>'+e(title[k])+'</h1><p>'+e(sub[k])+'</p><p class="small mut">'+l("Amharic practice lines are drafts for review with a fluent Ethiopian pastor; no audio score is required.","As falas em amárico são rascunhos para revisão com um pastor etíope fluente; nota de áudio não é necessária.")+'</p><p role="status" data-pastor-tally>'+done.length+'/3 '+l("sections complete","seções concluídas")+(U.state.done[32]?nextLink():"")+'</p></header>'+
    '<div class="ltabs" role="group" aria-label="'+l("Pastor training sections","Seções de formação pastoral")+'">'+labels.map((s,i)=>'<button type="button" class="ltab" data-pastor-section="'+i+'" aria-pressed="'+(i===page)+'">'+(done.includes(i)?"✓ ":"")+e(s[k])+'</button>').join("")+'</div>'+
    pieces[page]()+scenarios()+
    '<p><button type="button" class="btn p" data-pastor-finish '+(sections[page].some(i=>!answered.has(i))?'disabled':'')+'>'+l("Complete this section","Concluir esta seção")+'</button></p>'+
@@ -46,7 +64,7 @@ function start(U,root){
  el.addEventListener("click",ev=>{
   if(U.state!==account)return;
   const b=ev.target.closest("button");if(!b||b.disabled)return;
-  if(b.hasAttribute("data-pastor-section")){page=Number(b.dataset.pastorSection);redraw();el.querySelector('[data-pastor-section="'+page+'"]')?.focus();return;}
+  if(b.hasAttribute("data-pastor-section")){const requested=Number(b.dataset.pastorSection);if(requested>0&&flow?.midNeeded(32)){if(completed(U).includes(0))midpoint();else{page=0;redraw();}return;}page=requested;redraw();el.querySelector('[data-pastor-section="'+page+'"]')?.focus();return;}
   if(b.hasAttribute("data-pastor-q")){
    const n=Number(b.dataset.pastorQ),q=Q[n],ok=Number(b.dataset.pastorAnswer)===q[3];
    if(ok)answered.add(n);
@@ -57,7 +75,11 @@ function start(U,root){
   }
   if(!b.hasAttribute("data-pastor-finish")||sections[page].some(i=>!answered.has(i)))return;
   const done=[...new Set([...completed(U),page])];U.state.pastorLevel3={sections:done};
-  if(done.length===3){U.state.done ||= {};if(!U.state.done[32])U.state.done[32]={date:U.today(),score:3,total:3};}
+  if(done.length===3){
+   if(flow?.applies(32))flow.record(32,3,3,0,finalWords);
+   else{U.state.done ||= {};if(!U.state.done[32])U.state.done[32]={date:U.today(),score:3,total:3};}
+  }
+  if(page===0&&flow?.midNeeded(32)){U.save();midpoint();return;}
   U.save();redraw();el.querySelector("[data-pastor-tally]")?.setAttribute("tabindex","-1"); el.querySelector("[data-pastor-tally]")?.focus();
  });
  redraw();

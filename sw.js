@@ -1,11 +1,27 @@
 /* UniLingo PWA: versioned app shell; preserve previously downloaded media. */
-const CACHE_NAME = 'unilingo-v16';
+const CACHE_NAME = 'unilingo-v17';
 const APP_SCOPE = self.registration.scope;
 const INDEX_URL = new URL('index.html', APP_SCOPE).href;
 
 const CORE_ASSETS = [
   './index.html',
   './legal-credits.html',
+  './picture-match.js',
+  './word-grid.js',
+  './scroll-lock.js',
+  './anbessa-reaction.js',
+  './cultural-picture-cues.js',
+  './puzzle-flow.js',
+  './everyday-context.js',
+  './learning-purpose.js',
+  './culture-pictures/adwa.svg',
+  './culture-pictures/bajaj.svg',
+  './culture-pictures/bole.svg',
+  './culture-pictures/coffee.svg',
+  './culture-pictures/dam.svg',
+  './culture-pictures/flag.svg',
+  './culture-pictures/highlands.svg',
+
   './manifest.json',
   './mascot-anbessa.jpg',
   './icon-192.png',
@@ -57,11 +73,27 @@ const CORE_ASSETS = [
 // or city photos on install; these are independently reusable across releases.
 const SHELL_ASSETS = CORE_ASSETS.filter(asset =>
   /\.(?:html|json|js|css)$/.test(asset) ||
-  asset === './mascot-anbessa.jpg' || asset === './icon-192.png' || asset === './icon-512.png'
+  asset.startsWith('./culture-pictures/') || /arrival-photos\/(?:lalibela|harar|dire|bahir)\.jpg$/.test(asset) || asset === './mascot-anbessa.jpg' || asset === './icon-192.png' || asset === './icon-512.png'
 );
 // Recovery must never repopulate an evicted cache with a different release.
 const SHELL_INTEGRITY = {
-  "./index.html": "sha256-fFEzNKC5WQHASVT+X0pKndST/PSr/SRPcuIjR6lM/vU=",
+  "./index.html": "sha256-oTy/FtUvokKjVzJj9J9kizldOK0eYlJE4C9OqIJP/ls=",
+  "./legal-credits.html": "sha256-h18MIRvImEmEOYILJYgffQk9igKyqQlaMIHSfarjHcY=",
+  "./picture-match.js": "sha256-7T4seXLjd1kbLHi0AD0XgAr1y5ywaJ0lwDlrozboNag=",
+  "./word-grid.js": "sha256-TQK7ciKqYbHVuPOJcfe/Y/Oc+faYjlOeVfvM6c3tPLI=",
+  "./scroll-lock.js": "sha256-ty51e9zpsq6hJyDusTE8jbMjD5ZhCII66eDa3udHKi4=",
+  "./anbessa-reaction.js": "sha256-wETj9TUCE6Y6d8RP4g107wrB/GomApF0Caiw0jpLyNM=",
+  "./cultural-picture-cues.js": "sha256-uXLhVw1fCd2gZKNqqJZDUxo8/XltrNkTnxWpzmN1qwk=",
+  "./puzzle-flow.js": "sha256-VeuvvcOb8y7nFc9B0TvjME7pwApDzd8TJSNWbu5v5bQ=",
+  "./everyday-context.js": "sha256-qOvejU3siu9M3ez9hdOudHf2S9JuWa57pDCSWlK16/0=",
+  "./learning-purpose.js": "sha256-N8GjmJb1cynEXZe1Hpmqo2d9v/kaKIpGI+ov54xYcmQ=",
+  "./culture-pictures/adwa.svg": "sha256-M1lx4wrdI3Wi9GtNlvhRyenD5AbJxJ9Oz/zKgFa1p8A=",
+  "./culture-pictures/bajaj.svg": "sha256-gDEW+o3EM2bdAPu28A1LjqAYv9mJC1cCHhijX8raW7E=",
+  "./culture-pictures/bole.svg": "sha256-bubyWmroCSsIJJ2pVrPlhZRRIfqRlhzKgORCop8Er88=",
+  "./culture-pictures/coffee.svg": "sha256-ujZ4NPaTUKX0IPGgPfSzIwc4G+4ejMOoRiSlNUxCIFI=",
+  "./culture-pictures/dam.svg": "sha256-CvFLw/+mAUfDIuxXrFGa70uaweEfwO4zqAy/f5oed2M=",
+  "./culture-pictures/flag.svg": "sha256-TbFHvyH5lqxr7TY1TnJbkMZFyb9rb5nN1uBvKSKcoDc=",
+  "./culture-pictures/highlands.svg": "sha256-auq5mV5YlQ2DN5IKk/YfJ+wlXDam1HwaBJ20IYx1giU=",
   "./manifest.json": "sha256-GKQNwOmS2AeJg0B1/NdSZqWUJ0NQh2Sku9akhck1PzE=",
   "./mascot-anbessa.jpg": "sha256-Zt7wvw6SGRy2q5DccJ7MH5IxMuMKt8+chGRQHAIYPW4=",
   "./icon-192.png": "sha256-MYf811ED/4+9ikkocSxX9+VyypkY5p9FKg97y1+fZg4=",
@@ -71,26 +103,29 @@ const SHELL_INTEGRITY = {
   "./wave2-tradecraft.js": "sha256-9CQ+ui0eMSzll9KZv8hjuSx7/GF/2MfbK7zJJAT4WBE=",
   "./wave2-fidel-draw.js": "sha256-F+BYsvSzOWOIR8tt3oSwq9q1ZQAAIdoS/1a+1IX1gbY=",
   "./wave2-team-league.js": "sha256-KfGg/6e6kV/63wTGUB+AK8o8FcP1DXspap78hwZ4Ad0=",
-  "./wave2-install-qr.js": "sha256-4t2fEpsjy4w0EsiaJCOF/wuFqrZZpxju5U6GXa2LWeY=",
+  "./wave2-install-qr.js": "sha256-wXKVm62PUYzgiSwiZdAooU1ac1PIubj7cbtiqwpSboo=",
   "./wave3-nlp-gamma.js": "sha256-HSvFM3tUoSi8F7S0sYrect4ggSXpCy0XWlNIQNXf9Ic=",
   "./wave3-commute-stories.js": "sha256-4jbuIhYef6a79go8pxo8ch9Pk+aginTxmOvMwYbRMZI=",
   "./wave9-local-mic.js": "sha256-W2iwHGFh/m1qw8p9+F9XYpdgqaYbVVsl5PgXHf2uMDA=",
   "./wave3-visuals-mnemonics.js": "sha256-yvlUsAu2fwFCDpf9fcwbTl3sNBuIBaoroUHCO3u56eE=",
   "./wave3-auth-gate.js": "sha256-0wVKUqehmEe4BSU5uZL2j1eo9qhtQpAk6mI8XnRAhR4=",
   "./wave8-curriculum-context.js": "sha256-ZaukY7k8ATBHTSjps95dstH9eTJNxZ/+mzM/XTHA/Fc=",
-  "./wave4-course33.js": "sha256-7pAFOUfEa8SDiHOC+kTScnsPrV2U7BRGS5WaQp7LHek=",
+  "./wave4-course33.js": "sha256-sAtLXP/2wC01IbTxfMnZ1mlXv0Z0C9Vgszvwnoxjiso=",
   "./wave4-who-is-this.js": "sha256-MUy8scGEo2vZjCnk9Ai1U3Q9A5N8r771FA49jG0uwzk=",
   "./wave5-vocab500.js": "sha256-84/DlFCXYnG83X566/KSoTBnFceVtwGkpQgp63F4ULg=",
   "./wave8-culture-cards.js": "sha256-y+oxxQaLf+ZxpprDA07TMUnkkEgL9gYJLfXRM1HinXI=",
   "./wave10-city-arrivals.js": "sha256-XPjbBnkLyhyMnL4M3eHVJg6GQfMk8L/2iHnHQzHsAIs=",
-  "./wave5-ethiopia-map.js": "sha256-HsCDbi5nPwnJkDcmEmlNpAcrLwQSEIRrhyFYF2hPA8w=",
+  "./arrival-photos/harar.jpg": "sha256-ToDrqm9xCfB3JKBNtB25Nl0XLL6+F5yAirt0apFTvrk=",
+  "./arrival-photos/dire.jpg": "sha256-+eiYIWy7HqtQalAwfmVMOqZYBV+GgV+FhrtYHU4XUN8=",
+  "./arrival-photos/bahir.jpg": "sha256-bhnmyqPZF/iybZ6w55wCsexUKA/DWxBbTmnlLp9vW0Q=",
+  "./arrival-photos/lalibela.jpg": "sha256-rD5QIL9NyudWhRIWNU116zRiqFFVvp2cdu/lt82de50=",
+  "./wave5-ethiopia-map.js": "sha256-HbSuYfUNwFpQCAypR4350IdZiS6xiQ5UF8opIN9rr34=",
   "./wave7-mechanics.js": "sha256-+IEMgP6dp2/DVU/ReN2KEgKbHIkdi/xlwUwSfvHmffU=",
   "./wave9-mistake-clinic.js": "sha256-HcX9IuffODsDQHacTC8dp7Vph8kpuznmyqV9ij/4XmA=",
   "./wave9-city-missions.js": "sha256-8DPCskgMPSNA8BGTn4hjHPcPqSNNvxEic6rj9s4ivAg=",
   "./wave9-phrasebook.js": "sha256-Zd6g1OoUO+7EiutK1srjW8jk4WJnzeTJYwK6IMfCeFo=",
-  "./wave11-pastor-level3.js": "sha256-fq+EWeJTT/01Ft+HYlzbHxq/kEh8JFHnDfF26ZTSCJ4=",
-  "./wave12-flashquest.js": "sha256-Y0HGlOJdBDKZS8R+I6Qcy5APKINtu1toFtENIGiBRsc=",
-  "./legal-credits.html": "sha256-h18MIRvImEmEOYILJYgffQk9igKyqQlaMIHSfarjHcY="
+  "./wave11-pastor-level3.js": "sha256-HFQJuv2Foa4jEHxafhhDft70jSI44p5ViB/mEHtEusA=",
+  "./wave12-flashquest.js": "sha256-Y0HGlOJdBDKZS8R+I6Qcy5APKINtu1toFtENIGiBRsc="
 };
 const SHELL_PATHS = new Map(SHELL_ASSETS.map(asset => {
   const url = new URL(asset, APP_SCOPE);

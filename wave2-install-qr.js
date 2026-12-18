@@ -606,6 +606,7 @@
 
     // Also notify active Service Worker if present
     if (navigator.serviceWorker && navigator.serviceWorker.controller) {
+      navigator.serviceWorker.controller.postMessage({type:'WARM_OFFLINE_APP'});
       navigator.serviceWorker.controller.postMessage({ type: 'CACHE_ALL_AUDIO', urls });
     }
 
