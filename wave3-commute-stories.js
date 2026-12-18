@@ -192,6 +192,7 @@
         const pref = lang === "pt" ? /^pt/i : /^en/i;
         const voices = window.speechSynthesis.getVoices() || [];
         const v = voices.find((x) => pref.test(x.lang));
+        if(window.UniLingo?.playSpeech){window.UniLingo.playSpeech(text,{voice:v,lang:lang==='pt'?'pt-BR':'en-US',rate:.96,timeout:4800}).then(res);return;}
         if (v) u.voice = v;
         u.lang = lang === "pt" ? "pt-BR" : "en-US";
         u.rate = 0.96;

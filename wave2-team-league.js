@@ -657,6 +657,13 @@
     return "female";
   }
 
+  function isQaFixture(record){
+    if (!record || typeof record !== "object")return false;
+    const email=String(record.email||"").trim().toLowerCase();
+    const label=String(record.rawName||record.name||"").trim().toLowerCase().replace(/&amp;|&/g,"").replace(/[^a-z]/g,"");
+    return email.endsWith(".invalid") || label==="localqa" || label==="offlineqa";
+  }
+
   function loadTeam() {
     let data = readJSON(TEAM_KEY, null);
     if (!data || typeof data !== "object") {
@@ -816,7 +823,7 @@
           syncedAt: m.syncedAt || null,
         };
       });
-    const all = [me, ...others].sort(
+    const all = [me, ...others].filter(m=>!isQaFixture(m)).sort(
       (a, b) => b.weeklyXp - a.weeklyXp || b.streak - a.streak || b.totalXp - a.totalXp
     );
     return all.map((entry, idx) =>
@@ -878,6 +885,7 @@
     const out = [];
 
     const addOrUpdate = (rec) => {
+      if(isQaFixture(rec))return;
       const email = normalizeEmail(rec.email);
       const nameLower = String(rec.name || "").trim().toLowerCase();
       if (!nameLower && !email) return;
@@ -1003,6 +1011,7 @@
       return { ok: false, error: "missing_sync_url" };
     }
     const me = computeMyStats();
+    if(isQaFixture(me))return {ok:false,error:'qa_profile_not_ranked'};
     const email = normalizeEmail(me.email);
     if (!isValidEmail(email)) {
       if (!options.silent) {
@@ -1913,7 +1922,8 @@
     const fr = loadFreeze();
     const srs = loadSRS();
     const roster = getRankedRoster();
-    const meRow = roster.find((r) => r.isMe) || roster[0];
+    const own=computeMyStats();
+    const meRow = roster.find((r) => r.isMe) || {...own,tier:getTier(own.weeklyXp),rank:null};
     const quests = getQuestsState(act);
     const questsDone = quests.filter((q) => q.cur >= q.goal).length;
     const queue = buildDueQueue();

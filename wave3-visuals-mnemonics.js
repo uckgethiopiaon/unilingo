@@ -318,6 +318,7 @@
       speechSynthesis.cancel();
       const voices = speechSynthesis.getVoices ? speechSynthesis.getVoices() : [];
       const amV = voices.find(v => /^am(-|_|$)/i.test(v.lang));
+      if(U?.playSpeech){U.playSpeech(ch,{voice:amV,lang:'am-ET',rate:.85});return;}
       const u = new SpeechSynthesisUtterance(ch);
       if (amV) { u.voice = amV; u.lang = amV.lang; }
       else u.lang = "am-ET";
@@ -644,8 +645,7 @@
     const playMyVoice = container.querySelector("#mn-rec-playback");
     if (playMyVoice && state.recUrl) {
       playMyVoice.onclick = () => {
-        const a = new Audio(state.recUrl);
-        a.play().catch(() => {});
+        U?.playClip?.(state.recUrl);
       };
     }
   }

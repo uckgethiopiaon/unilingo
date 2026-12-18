@@ -187,14 +187,18 @@
   let sessStep = 0;
   let sessScore = 0;
   let sessChosen = null;
+  let sessAnswers = [];
+  let sessOwner = null;
   let sessQs = [];
 
   function resetSessionIfNew(num, les) {
-    if (sessNum === num && sessQs.length) return;
+    if (sessNum === num && sessQs.length && sessOwner === U.state) return;
+    sessOwner = U.state;
     sessNum = num;
     sessStep = 0;
     sessScore = 0;
     sessChosen = null;
+    sessAnswers = [];
     const items = les.items || [];
     const neighborPool = items.concat(
       ALL_C33_ITEMS.filter((y) => Math.abs((y.lessonNum || 0) - num) <= 2 && y.lessonNum !== num)
@@ -300,7 +304,7 @@
     const les = BY_NUM[num];
     const body = app.querySelector("#c33body");
     const items = les.items || [];
-    if (U.preloadAudio) items.forEach((x) => U.preloadAudio(x.id, false));
+    if(curTab==='sess'&&!navigator.connection?.saveData)U.preloadBatch?.(items.slice(0,2).map(x=>x.id),false);
 
     app.querySelectorAll("[data-c33tab]").forEach((b) => {
       b.onclick = () => {
@@ -332,7 +336,7 @@
             </div>
             <div class="c33-sess-nav">
               <button class="btn o" type="button" id="c33-s-restart">↻ ${U.t("restart")}</button>
-              <a class="btn y" href="${lessonHref(num + 1)}">${pt ? `Ir para Lição ${num + 1}` : `Next Stop: Lesson ${num + 1}`} →</a>
+              ${U.isUnlocked(num+1)?`<a class="btn y" href="${lessonHref(num + 1)}">${pt ? `Ir para Lição ${num + 1}` : `Next Stop: Lesson ${num + 1}`} →</a>`:""}
             </div>
           </div>`;
           body.querySelector("#c33-s-restart").onclick = () => {
@@ -390,6 +394,7 @@
 
         const qIdx = sessStep - items.length;
         const q = sessQs[qIdx];
+        sessChosen = sessAnswers[qIdx] ?? null;
         const answered = sessChosen !== null;
         const isOk = answered && q.o[sessChosen] && q.o[sessChosen].ok;
         body.innerHTML = `<div class="c33-sess">
@@ -423,6 +428,7 @@
           b.onclick = () => {
             if (sessChosen !== null) return;
             sessChosen = +b.dataset.sqopt;
+            sessAnswers[qIdx] = sessChosen;
             const ok = !!(q.o[sessChosen] && q.o[sessChosen].ok);
             if (ok) {
               sessScore++;
@@ -596,16 +602,16 @@
         });
         U.quiz(body, qs, (s, n) => {
           const ok = s >= 4;
-          if (ok) {
-            const prev = U.state.done[num];
-            U.state.done[num] = { date: U.today(), score: Math.max(s, prev ? prev.score : 0), total: n };
-            U.gain(15);
+          const prev=U.state.done[num];
+          if(ok&&(!prev||s/n>prev.score/(prev.total||8))){
+            U.state.done[num]={date:U.today(),score:s,total:n};
+            if(!prev)U.gain(15);
             U.save();
           }
           const msg = ok
             ? pt
-              ? `አንበሳ! Lição ${num} concluída (+15 XP)!`
-              : `አንበሳ! Lesson ${num} completed (+15 XP)!`
+              ? `አንበሳ! Lição ${num} concluída${prev?"":" (+15 XP)"}!`
+              : `አንበሳ! Lesson ${num} completed${prev?"":" (+15 XP)"}!`
             : pt
               ? `Quase! Você precisa de 4 de ${n}. Revise os cartões e tente de novo.`
               : `Almost! You need 4 of ${n}. Review the cards and try again.`;
@@ -613,7 +619,7 @@
             U.coach(`<b>${U.t("score")} ${s}/${n}</b> — ${msg}`, items[0] ? items[0].id : "") +
             `<div class="lnav">
               <button class="btn ${ok ? "o" : ""}" type="button" id="c33retry">${U.t("again")}</button>
-              <a class="btn y" href="${lessonHref(num + 1)}">${pt ? `Próxima: Lição ${num + 1}` : `Next: Lesson ${num + 1}`} →</a>
+              ${U.isUnlocked(num+1)?`<a class="btn y" href="${lessonHref(num + 1)}">${pt ? `Próxima: Lição ${num + 1}` : `Next: Lesson ${num + 1}`} →</a>`:""}
             </div>`;
           body.querySelector("#c33retry").onclick = startQuiz;
         });

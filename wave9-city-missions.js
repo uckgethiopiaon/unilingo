@@ -152,8 +152,9 @@
           if(!live||!root.isConnected||!parts.length)return;
           if(url)URL.revokeObjectURL(url);
           url=URL.createObjectURL(new Blob(parts,{type}));
-          const player=document.createElement("audio");player.controls=true;player.src=url;
-          player.setAttribute("aria-label",lt("Your recording","Sua gravação"));
+          const player=document.createElement("button");player.type="button";player.className="ib";
+          player.textContent=lt("Play your recording","Ouvir sua gravação");
+          player.onclick=()=>{if(live&&url)U.playClip?.(url);};
           root.querySelector("[data-mission-preview]").replaceChildren(player);
           show("speak",lt("Play your recording and compare with the model. Then mark that you practiced.","Ouça sua gravação e compare com o modelo. Depois, marque que praticou."));
         };

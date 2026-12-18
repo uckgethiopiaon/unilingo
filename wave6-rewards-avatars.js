@@ -635,6 +635,7 @@
   function saveProfile(p) {
     try {
       localStorage.setItem(AVATAR_KEY, JSON.stringify(p));
+      window.UniLingoAccounts?.syncActiveAvatar?.(p);
     } catch (e) {}
   }
 

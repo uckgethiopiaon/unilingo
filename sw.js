@@ -42,6 +42,7 @@ const CORE_ASSETS = [
   './wave9-city-missions.js',
   './wave9-phrasebook.js',
   './wave11-pastor-level3.js',
+  './wave12-flashquest.js',
   './icons/h01.jpg','./icons/h02.jpg','./icons/h03.jpg','./icons/h04.jpg',
   './icons/h05.jpg','./icons/h06.jpg','./icons/h07.jpg','./icons/h08.jpg',
   './icons/h09.jpg','./icons/h10.jpg','./icons/h11.jpg','./icons/h12.jpg',
@@ -50,32 +51,31 @@ const CORE_ASSETS = [
   './icons/c09.jpg','./icons/c10.jpg','./icons/c11.jpg','./icons/c12.jpg'
 ];
 
-self.addEventListener('install', (event) => {
-  event.waitUntil(
-    caches.open(CACHE_NAME).then(async (cache) => {
-      // Precache every available core asset without failing the install if an optional asset is absent
-      await Promise.allSettled(
-        CORE_ASSETS.map(async (asset) => {
-          try {
-            const res = await fetch(asset, { cache: 'no-cache' });
-            if (res && res.ok) {
-              await cache.put(asset, res);
-            }
-          } catch (_) {
-            // Ignore individual fetch errors during install
-          }
-        })
-      );
-    }).then(() => self.skipWaiting())
-  );
+const STARTUP_ASSETS = ['./','./index.html','./manifest.json','./wave3-auth-gate.js','./wave4-course33.js','./wave8-culture-cards.js','./wave5-ethiopia-map.js'];
+let optionalWarm;
+async function warmAssets(assets, parallel, onlyMissing=false) {
+  const cache=await caches.open(CACHE_NAME);
+  let cursor=0;
+  async function worker(){
+    while(cursor<assets.length){
+      const asset=assets[cursor++];
+      if(onlyMissing&&await cache.match(asset))continue;
+      const controller=new AbortController();
+      const timer=setTimeout(()=>controller.abort(),6000);
+      try{
+        const res=await fetch(asset,{cache:'no-cache',signal:controller.signal});
+        if(res.ok)await cache.put(asset,res);
+      }catch(_){}finally{clearTimeout(timer);}
+    }
+  }
+  await Promise.all(Array.from({length:parallel},worker));
+}
+self.addEventListener('install',event=>{
+  event.waitUntil(warmAssets(STARTUP_ASSETS,4).then(async()=>{const c=await caches.open(CACHE_NAME);if(!(await c.match('./index.html'))||!(await c.match('./wave3-auth-gate.js')))throw new Error('Startup assets unavailable');await self.skipWaiting();}));
 });
 
 self.addEventListener('activate', (event) => {
-  event.waitUntil(
-    caches.keys()
-      .then((keys) => Promise.all(keys.filter((k) => /^unilingo-v\d+$/.test(k) && k !== CACHE_NAME).map((k) => caches.delete(k))))
-      .then(() => self.clients.claim())
-  );
+  event.waitUntil(self.clients.claim());
 });
 
 self.addEventListener('fetch', (event) => {
@@ -102,34 +102,39 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // HTML / JS / JSON / manifest / app shell: network-first with cache fallback for offline use
-  event.respondWith(
-    fetch(req)
-      .then((res) => {
-        if (res && res.ok && res.status === 200) {
-          const copy = res.clone();
-          caches.open(CACHE_NAME).then((c) => c.put(req, copy));
-        }
-        return res;
-      })
-      .catch(async () => {
-        const cached = await caches.match(req);
-        if (cached) return cached;
-        if (req.mode === 'navigate') {
-          const shell = await caches.match('./index.html');
-          if (shell) return shell;
-        }
-        return new Response('Offline resource unavailable', {
-          status: 503, headers: { 'Content-Type': 'text/plain; charset=utf-8' }
-        });
-      })
-  );
+  // Serve a cached shell on a slow connection while fetching a fresh copy.
+  const network=fetch(req);
+  const networkCached=network.then(async res=>{
+    if(res.ok&&res.status===200){
+      const cache=await caches.open(CACHE_NAME);
+      try{await cache.put(req,res.clone());}catch(_){}
+    }
+    return res;
+  });
+  event.waitUntil(networkCached.then(()=>{},()=>{}));
+  event.respondWith((async()=>{
+    const fallback=await caches.match(req) ||
+      (req.mode==='navigate' && (await caches.match('./index.html')));
+    if(fallback){
+      let deadline;
+      try{return await Promise.race([networkCached.catch(()=>fallback),new Promise(resolve=>{deadline=setTimeout(()=>resolve(fallback),1200);})]);}
+      finally{clearTimeout(deadline);}
+    }
+    return network.catch(()=>new Response('Offline resource unavailable',{
+      status:503,headers:{'Content-Type':'text/plain; charset=utf-8'}
+    }));
+  })());
 });
 
 self.addEventListener('message', (event) => {
   const data = event.data;
   if (!data || typeof data !== 'object') return;
 
+  if(data.type==='WARM_OFFLINE_APP'){
+    if(!optionalWarm)optionalWarm=warmAssets(CORE_ASSETS.filter(a=>!STARTUP_ASSETS.includes(a)),2,true);
+    event.waitUntil(optionalWarm);
+    return;
+  }
   if (data.type === 'SKIP_WAITING') {
     self.skipWaiting();
     return;

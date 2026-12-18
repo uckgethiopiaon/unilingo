@@ -1593,7 +1593,7 @@ a.emap-serp-node:hover,button.emap-serp-node:not(.locked):hover{transform:transl
     });
 
     bindCultureDeck(scope, U);
-    scope.querySelectorAll("[data-city-mission]").forEach(b=>{b.onclick=()=>window.UniLingoMissions?.openCity(Number(b.dataset.cityMission));});
+    scope.querySelectorAll("[data-city-mission]").forEach(b=>{b.onclick=()=>{const id=Number(b.dataset.cityMission);if(window.UniLingoMissions)window.UniLingoMissions.openCity(id);else window.UniLingoBoot?.openMission(id);};});
 
     const fab = scope.querySelector("#emap-fab-top");
     if (fab) {

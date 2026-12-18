@@ -345,10 +345,49 @@
     };
   }
 
+  function validSavedAvatar(av) {
+    return av && typeof av === 'object' && (av.gender === 'female' || av.gender === 'male') &&
+      Number.isInteger(av.skin) && Array.isArray(av.unlocked) && av.equipped && typeof av.equipped === 'object';
+  }
+
+  function offerExistingLocalProfile(email, errorEl) {
+    const exists = Object.values(loadAccountsStore().accounts).some(a => normalizeEmail(a.email) === email);
+    if (!exists) return false;
+    errorEl.textContent = gateLang === 'pt' ? 'Já existe um perfil com este e-mail neste aparelho. Escolha o perfil salvo.' : 'A profile with this email already exists on this device. Choose your saved profile.';
+    const b=document.createElement('button');b.type='button';b.className='ul-auth-submit';
+    b.textContent=gateLang==='pt'?'Escolher perfil':'Choose saved profile';
+    b.onclick=openSwitcherModal;
+    errorEl.appendChild(b);
+    return true;
+  }
+
+  function restoreMissingAvatar(account) {
+    if (!account || typeof localStorage === 'undefined') return;
+    const key='unilingo-avatar-v1', saved=account.data?.[key];
+    if(!validSavedAvatar(saved))return;
+    try{
+      let live=null;try{live=JSON.parse(localStorage.getItem(key)||'null');}catch(_){}
+      if(!validSavedAvatar(live))localStorage.setItem(key,JSON.stringify(saved));
+    }catch(_){}
+  }
+
+  function syncActiveAvatar(avatar) {
+    if(!validSavedAvatar(avatar))return;
+    const store=loadAccountsStore();
+    const acc=store.accounts[store.activeId];
+    if(!acc)return;
+    acc.data=acc.data&&typeof acc.data==='object'?acc.data:{};
+    acc.data['unilingo-avatar-v1']=avatar;
+    acc.gender=avatar.gender;
+    acc.updatedAt=Date.now();
+    saveAccountsStore(store);
+  }
+
   function syncActiveSnapshot() {
     const store = loadAccountsStore();
     if (!store.activeId || !store.accounts[store.activeId]) return null;
     const acc = store.accounts[store.activeId];
+    restoreMissingAvatar(acc);
     const captured = captureLocalData();
     acc.data = captured;
     const av = captured['unilingo-avatar-v1'];
@@ -1003,6 +1042,7 @@
         if (el) el.focus();
         return;
       }
+      if(offerExistingLocalProfile(email,errEl))return;
       createAccount({
         name,
         email,
@@ -1191,6 +1231,7 @@
         document.getElementById('ul-mc-email').focus();
         return;
       }
+      if(offerExistingLocalProfile(email,errEl))return;
       createAccount({ name, email, role, gender: selectedGender, importExisting: false });
       closeAccountModal();
     };
@@ -1290,6 +1331,7 @@
         const rec = store.accounts[active.id];
         if (rec && rec.data) applyAccountData(rec.data);
       }
+      restoreMissingAvatar(loadAccountsStore().accounts[active.id]);
       unlockDom();
       return;
     }
@@ -1345,6 +1387,7 @@
       switchAccount,
       updateActive,
       syncActiveSnapshot,
+      syncActiveAvatar,
       openCreateModal,
       openSwitcherModal
     };

@@ -329,6 +329,7 @@
       speechSynthesis.cancel();
       const voices = speechSynthesis.getVoices ? speechSynthesis.getVoices() : [];
       const amV = voices.find(v => /^am(-|_|$)/i.test(v.lang));
+      if(U?.playSpeech){U.playSpeech(text,{voice:amV,lang:'am-ET',rate:slow?.55:.88});return;}
       const u = new SpeechSynthesisUtterance(text);
       if (amV) {
         u.voice = amV;

@@ -241,6 +241,7 @@
       const v = vs.find((x) => /^am(-|_|$)/i.test(x.lang));
       if (v) {
         speechSynthesis.cancel();
+        if(U?.playSpeech){U.playSpeech(text,{voice:v,lang:v.lang,rate:.88});return;}
         const u = new SpeechSynthesisUtterance(text);
         u.voice = v;
         u.lang = v.lang;

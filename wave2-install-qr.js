@@ -433,7 +433,7 @@
   /* =========================================================================
    * 2. PWA Install Prompt Capture & Offline 1,006-Audio Cacher
    * ========================================================================= */
-  let deferredPrompt = null;
+  let deferredPrompt = window.UniLingoEarlyInstallPrompt || null;
   let isInstalled = false;
 
   if (typeof window !== 'undefined') {
@@ -803,6 +803,7 @@
           deferredPrompt.prompt();
           try { await deferredPrompt.userChoice; } catch (_) {}
           deferredPrompt = null;
+          window.UniLingoEarlyInstallPrompt=null;
           refreshModalInstallState();
         };
       }

@@ -9,12 +9,14 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="UniLingo">
 <link rel="manifest" href="manifest.json">
+<link rel="preload" href="wave3-auth-gate.js" as="script">
+<script>window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();window.UniLingoEarlyInstallPrompt=e;});window.addEventListener("appinstalled",()=>{window.UniLingoEarlyInstallPrompt=null;});</script>
 <link rel="icon" href="mascot-anbessa.jpg" type="image/jpeg">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="claude:search" content="UniLingo is a bite-size Amharic course app for Portuguese and English speakers with Anbessa Cub mascot. Includes 33 sequential lessons, 503 vocabulary items, 1,006 neural Amharic audio clips, Pulpit & Bible principles, core grammar map & root families, CIA/Mossad/Ulpan tradecraft, Fidel tracing, Team League & Quests.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;700;800&family=Noto+Sans+Ethiopic:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;700;800&family=Noto+Sans+Ethiopic:wght@400;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1611);--ink:light-dark(#14211a,#eaf2ec);--mut:light-dark(#55665c,#a3b5aa);--g:#0b6b45;--gd:light-dark(#0b6b45,#38b27a);--gold:#f2b705;--gold-ink:light-dark(#8a6400,#f6cb42);--red:#d7263d;--card:light-dark(#f4f8f5,#14231b);--line:light-dark(#dbe6df,#24372c);--soft:light-dark(#e7f3ec,#173226);--warm:light-dark(#fff9e6,#2a2310);--warm-line:light-dark(#f0d788,#5c4916);--am:"Noto Sans Ethiopic","Abyssinica SIL","Nyala",serif}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -304,7 +306,6 @@ footer{max-width:1240px;margin:auto;padding:24px max(14px,3.5vw);color:var(--mut
 </style>
 </head>
 <body>
-<script src="wave3-auth-gate.js"></script>
 <header>
  <div class="tibeb"></div>
  <div class="bar">
@@ -326,7 +327,8 @@ footer{max-width:1240px;margin:auto;padding:24px max(14px,3.5vw);color:var(--mut
   <a href="#revisar" data-k="nReview">Revisar</a>
  </nav>
 </header>
-<main id="app"><p style="padding:40px 0">Carregando o UniLingo…</p></main>
+<main id="app"><p role="status" style="padding:40px 0">Abrindo o UniLingo… / Opening UniLingo…</p></main>
+<script src="wave3-auth-gate.js"></script>
 <footer id="foot"></footer>
 <div class="toast" id="toast"></div>
 <div class="dlg" id="dlg"><div><p id="dlgt"></p><div class="lnav"><button class="btn o" id="dlgn"></button><button class="btn" id="dlgy"></button></div></div></div>
@@ -634,8 +636,10 @@ function unlockAudioCtx(){
  document.addEventListener("keydown",onFirst,{capture:true,passive:true});
 }
 function stopActiveAudio(){
- if(activeCancel){const fn=activeCancel;activeCancel=null;try{fn()}catch(e){}}
- if(activeSource){const s=activeSource;activeSource=null;try{s.onended=null;s.stop()}catch(e){}}
+ const source=activeSource,cancel=activeCancel;
+ activeSource=null;activeCancel=null;
+ if(source){try{source.onended=null;source.stop();source.disconnect?.();}catch(e){}}
+ if(cancel)try{cancel()}catch(e){}
  try{au.pause()}catch(e){}
  try{speechSynthesis.cancel()}catch(e){}
 }
@@ -717,8 +721,7 @@ function playSrc(src,rate){
   let settled=false;
   const done=ok=>{
    if(settled)return;settled=true;
-   if(activeCancel===cancel)activeCancel=null;
-   au.onended=null;au.onerror=null;
+   if(activeCancel===cancel){activeCancel=null;au.onended=null;au.onerror=null;}
    res(ok);
   };
   const cancel=()=>{try{au.pause()}catch(e){}done(false)};
@@ -747,13 +750,42 @@ async function fileOnce(id,slow,myTok){
     if(ok)return true;
    }
   }
+  if(myTok!==undefined&&myTok!==tok)return false;
   return await playSrc("audio/"+k+".mp3",rate);
  };
  let ok=await tryKey(id+(slow?"_s":""),1);
  if(!ok&&slow&&(myTok===undefined||myTok===tok))ok=await tryKey(id,0.72);
  return ok;
 }
-function speakOnce(text,v,slow){return new Promise(res=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);if(v){u.voice=v;u.lang=v.lang}else{u.lang="am-ET"}u.rate=slow?.55:.9;u.onend=()=>res(true);u.onerror=()=>res(false);speechSynthesis.speak(u)}catch(e){res(false)}})}
+function speakOnce(text,v,slow,owner=tok,opts={}){
+ if(owner!==tok)return Promise.resolve(false);
+ return new Promise(resolve=>{
+  let done=false,timer,utterance;
+  function end(ok){if(done)return;done=true;clearTimeout(timer);if(activeCancel===cancel)activeCancel=null;if(utterance){utterance.onend=null;utterance.onerror=null;}resolve(ok);}
+  function cancel(){end(false);}
+  try{
+   utterance=new SpeechSynthesisUtterance(text);
+   if(v){utterance.voice=v;utterance.lang=v.lang;}else{utterance.lang=opts.lang||"am-ET";}
+   utterance.rate=opts.rate ?? (slow?.55:.9);
+   utterance.onend=()=>end(true);utterance.onerror=()=>end(false);
+   activeCancel=cancel;
+   timer=setTimeout(()=>{if(owner===tok){end(false);try{speechSynthesis.cancel();}catch(_){}}},opts.timeout||16000);
+   speechSynthesis.speak(utterance);
+  }catch(_){end(false);}
+ });
+}
+async function playClip(src){
+ if(typeof src!=="string"||!src.startsWith("blob:"))return false;
+ const my=++tok;stopActiveAudio();document.querySelectorAll(".playing").forEach(b=>b.classList.remove("playing"));
+ emitAudio(true,"recording");
+ try{return await playSrc(src,1);}finally{if(my===tok)emitAudio(false,"recording");}
+}
+async function playSpeech(text,opts={}){
+ const my=++tok;stopActiveAudio();document.querySelectorAll(".playing").forEach(b=>b.classList.remove("playing"));
+ emitAudio(true,"speech");
+ try{return await speakOnce(text,opts.voice,false,my,opts);}finally{if(my===tok)emitAudio(false,"speech");}
+}
+
 function emitAudio(playing,id){
  try{window.dispatchEvent(new CustomEvent("unilingo:audio",{detail:{playing:!!playing,id:id||""}}))}catch(e){}
 }
@@ -769,14 +801,13 @@ async function play(id,slow,times,btn){
   for(let i=0;i<(times||1);i++){
    if(my!==tok)break;
    let ok=false;
-   if(S.voice==="auto"&&v&&txt){ok=await speakOnce(txt,v,slow);if(!ok)ok=await fileOnce(id,slow,my)}
-   else{ok=await fileOnce(id,slow,my);if(!ok&&v&&txt)ok=await speakOnce(txt,v,slow)}
+   if(S.voice==="auto"&&v&&txt){ok=await speakOnce(txt,v,slow);if(!ok&&my===tok)ok=await fileOnce(id,slow,my)}
+   else{ok=await fileOnce(id,slow,my);if(!ok&&my===tok&&v&&txt)ok=await speakOnce(txt,v,slow,my)}
    if(!ok){if(my===tok&&(!navigator.userActivation||navigator.userActivation.hasBeenActive))toast(t("audioErr"));break}
    if(i<(times||1)-1)await wait(600);
   }
  }finally{
-  if(btn)btn.classList.remove("playing");
-  if(my===tok)emitAudio(false,id);
+  if(my===tok){if(btn)btn.classList.remove("playing");emitAudio(false,id);}
  }
 }
 async function playSeq(ids){
@@ -789,8 +820,8 @@ async function playSeq(ids){
    const el=document.querySelector('[data-line="'+id+'"]');if(el)el.scrollIntoView({block:"nearest",behavior:"smooth"});
    const x=BY[id]||{id,am:"",tts:""};
    const v=amVoice();let ok=false;
-   if(S.voice==="auto"&&v&&(x.tts||x.am)){ok=await speakOnce(x.tts||x.am,v,false);if(!ok)ok=await fileOnce(id,false,my)}
-   else{ok=await fileOnce(id,false,my);if(!ok&&v&&(x.tts||x.am))ok=await speakOnce(x.tts||x.am,v,false)}
+   if(S.voice==="auto"&&v&&(x.tts||x.am)){ok=await speakOnce(x.tts||x.am,v,false);if(!ok&&my===tok)ok=await fileOnce(id,false,my)}
+   else{ok=await fileOnce(id,false,my);if(!ok&&my===tok&&v&&(x.tts||x.am))ok=await speakOnce(x.tts||x.am,v,false,my)}
    if(!ok){if(my===tok)toast(t("audioErr"));return}
    await wait(450);
   }
@@ -861,7 +892,7 @@ function preloadVisibleAudio(){
  const first=[],seen=new Set(),rest=[];
  els.forEach(el=>{
   const id=el.dataset.id;if(!id||seen.has(id))return;seen.add(id);
-  if(first.length<16)first.push(id);
+  if(first.length<3)first.push(id);
   else rest.push(el);
  });
  if(first.length)preloadBatch(first,false);
@@ -1080,6 +1111,7 @@ function toolsHub(){
   {badge:"TEAM",href:"#equipe",am:"አንበሳ",color:"#0b6b45",title:t("w2TeamT"),sub:t("w2TeamS"),meta:[t("teamMeta"),"WhatsApp Sync"]}
  ];
  const w3mods=[
+  {badge:"+12 XP",href:"#flashquest",am:"",color:"#d99b00",title:S.lang==="pt"?"Missão de cartões":"Flashcard Quest",sub:S.lang==="pt"?"Seis cartões por dia para ganhar XP extra.":"Six daily flashcards for bonus XP.",meta:[S.lang==="pt"?"Missão opcional":"Optional side quest"]},
   {badge:"🎯",href:"#mistake-clinic",am:"",color:"#0e7e52",title:S.lang==="pt"?"Clínica de erros":"Mistake Clinic",sub:S.lang==="pt"?"Pratique os pontos que mais confundem você.":"Review what trips you up, then try it again.",meta:[S.lang==="pt"?"Revisão ativa":"Active recall"]},
   {badge:"🏅",href:"#missoes",am:"",color:"#d99b00",title:S.lang==="pt"?"Missões das cidades":"City Missions",sub:S.lang==="pt"?"Ouça, fale e tome uma decisão do dia a dia.":"Listen, speak, and make an everyday decision.",meta:[S.lang==="pt"?"9 missões":"9 missions"]},
   {badge:"▤",href:"#phrasebook",am:"",color:"#1b658a",title:S.lang==="pt"?"Guia de frases offline":"Offline Phrasebook",sub:S.lang==="pt"?"Salve suas frases e baixe o áudio que precisa.":"Pin useful phrases and download only the audio you need.",meta:[S.lang==="pt"?"Para levar":"Take it with you"]},
@@ -1404,13 +1436,13 @@ function reviewInit(){const s=$("#vsel");s.value=S.voice||"file";s.onchange=()=>
  }
  $("#set-unlock").onclick=()=>{S.unlockAll=!S.unlockAll;save();toast(S.unlockAll?t("unlockAllOn"):t("unlockAllOff"));route()};
  const sfxBtn=$("#set-sfx");if(sfxBtn){sfxBtn.onclick=()=>{if(window.UniLingoRewards&&window.UniLingoRewards.toggleMute)window.UniLingoRewards.toggleMute()};if(window.UniLingoRewards&&window.UniLingoRewards.syncHeader)window.UniLingoRewards.syncHeader()}
- $("#set-inst").onclick=()=>{if(window.UniLingoInstall&&window.UniLingoInstall.open)window.UniLingoInstall.open();else toast(t("installPhone"))};
+ $("#set-inst").onclick=()=>document.getElementById("install-btn")?.click();
  $("#set-cache").onclick=()=>{if(typeof window.UniLingoCacheAllAudio==="function")window.UniLingoCacheAllAudio();else toast("PWA offline cache ready")};
  $("#rs").onclick=()=>{$("#dlgt").textContent=t("resetQ");$("#dlgy").textContent=t("yes");$("#dlgn").textContent=t("no");$("#dlg").style.display="grid";$("#dlgy").onclick=()=>{const lang=S.lang,theme=S.theme,easyRead=!!S.easyRead,sfxMuted=!!(S.rewards&&S.rewards.sfxMuted);S={lang,theme,xp:0,streak:0,last:"",done:{},seen:{},fav:[],miss:{},voice:"file",sec:0,daily:{},l2tab:"study",l2cat:"all",l3tab:"cards",l4tab:"cards",pDeck:"all",act:{},unlockAll:false,easyRead,readingAid:"full",rewards:{_init:true,coins:0,combo:0,bestCombo:0,correctCount:0,wrongCount:0,sfxMuted}};try{localStorage.removeItem("unilingo-mechanics-v1")}catch(e){}if(window.UniLingoRewards&&window.UniLingoRewards.resetRewards)window.UniLingoRewards.resetRewards(true);if(window.UniLingoAvatars&&window.UniLingoAvatars.reset)window.UniLingoAvatars.reset();save();applyEasyRead();applyReadingAid();$("#dlg").style.display="none";chips();route();try{window.dispatchEvent(new CustomEvent("unilingo:account-changed"))}catch(e){}};$("#dlgn").onclick=()=>$("#dlg").style.display="none"}}
 
 /* ROUTER */
-const WAVE2_ROUTES=["curso","vocab500","biblia","8020","tradecraft","desenhar","equipe","commute","cloze","historias","mnemonicos","quem","avatar","mistake-clinic","missoes","phrasebook"];
-const TOOLS_ROUTES=["historia-1","historia-2","ferramentas","curso","biblia","8020","tradecraft","desenhar","commute","cloze","historias","mnemonicos","quem","avatar","praticar","mistake-clinic","missoes","phrasebook"];
+const WAVE2_ROUTES=["curso","vocab500","biblia","8020","tradecraft","desenhar","equipe","commute","cloze","historias","mnemonicos","quem","avatar","mistake-clinic","missoes","phrasebook","flashquest"];
+const TOOLS_ROUTES=["historia-1","historia-2","ferramentas","curso","biblia","8020","tradecraft","desenhar","commute","cloze","historias","mnemonicos","quem","avatar","praticar","mistake-clinic","missoes","phrasebook","flashquest"];
 function route(){
  const h=(location.hash||"#inicio").slice(1);const app=$("#app");
  const isLicao=/^licao-([2-9]|[12][0-9]|30)$/.test(h);
@@ -1422,6 +1454,7 @@ function route(){
  $("#inst-lbl").textContent=t("installBtn");
  $("#lpt").setAttribute("aria-pressed",S.lang==="pt");$("#len").setAttribute("aria-pressed",S.lang==="en");document.documentElement.lang=S.lang==="pt"?"pt-BR":"en";
  $("#foot").textContent=t("footer");
+ if(window.UniLingoBoot&&!window.UniLingoBoot.request(cur,h,app))return;
  if(cur==="aula-1"){app.innerHTML=lesson();secInit(S.sec||0,app);
   app.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{S.sec=+b.dataset.go;save();route();scrollTo(0,0)});
   $("#secnext").onclick=()=>{const i=S.sec||0;const s=S.seen[1]||(S.seen[1]=[]);if(!s.includes(i)){s.push(i);gain(5)}if(i<11){S.sec=i+1;save();route();scrollTo(0,0)}else{save();location.hash="#inicio"}}}
@@ -1459,7 +1492,7 @@ function route(){
  if(cur==="aula-1"||(cur==="nivel-2"&&isUnlocked(31))){const part=cur==="aula-1"?1:2;app.insertAdjacentHTML("beforeend",`<aside class="box"><h3>${S.lang==="pt"?"Patrimônio etíope":"Ethiopian Heritage"} · ${part}/2</h3><p>${S.lang==="pt"?"Seis figuras, frases e áudio para revisão opcional.":"Six figures, practice phrases, and audio for optional review."}</p><a class="ib" href="#historia-${part}">${S.lang==="pt"?"Abrir revisão":"Open heritage review"}</a></aside>`);}
  const enrichmentLesson=isLicao?Number(h.slice(6)):({"aula-1":1,"nivel-2":31,"nivel-4":33})[cur];
  if(enrichmentLesson&&isUnlocked(enrichmentLesson)&&window.UniLingoEnrichment){
-  app.insertAdjacentHTML("beforeend",window.UniLingoEnrichment.renderLesson(enrichmentLesson,S.lang));
+  app.insertAdjacentHTML("beforeend",'<div data-boot-enrichment>'+window.UniLingoEnrichment.renderLesson(enrichmentLesson,S.lang)+'</div>');
  }
  scheduleRenderNotify();
 }
@@ -1485,17 +1518,18 @@ $("#lpt").onclick=()=>{S.lang="pt";save();route()};
 $("#len").onclick=()=>{S.lang="en";save();route()};
 $("#easy-btn").onclick=()=>{S.easyRead=!S.easyRead;save();applyEasyRead();toast(S.easyRead?t("easyOn"):t("easyOff"))};
 $("#thm").onclick=()=>{const isDark=S.theme==="dark"||(!S.theme&&matchMedia("(prefers-color-scheme:dark)").matches);S.theme=isDark?"light":"dark";save();applyTheme()};
-$("#install-btn").onclick=()=>{if(window.UniLingoInstall&&window.UniLingoInstall.open)window.UniLingoInstall.open();else toast(t("installPhone"))};
+$("#install-btn").onclick=async()=>{if(window.UniLingoBoot)await window.UniLingoBoot.install();if(window.UniLingoInstall&&window.UniLingoInstall.open)window.UniLingoInstall.open();else toast(t("installPhone"))};
 window.addEventListener("hashchange",()=>{tok++;stopActiveAudio();emitAudio(false);route();scrollTo(0,0)});
 window.addEventListener("unilingo:mechanics-changed",applyReadingAid);
+window.addEventListener("unilingo:account-changed",()=>{++tok;stopActiveAudio();emitAudio(false);});
 
 /* Host Contract for Wave 2–7 Modules */
 window.UniLingoViews=window.UniLingoViews||{};
 window.UniLingo={
  DATA,BY,WAVE2:WAVE2_DATA,audioEl:au,
  get state(){return S},
- save,lang:()=>S.lang,t,esc,sh,gain,miss,hit,play,playSeq,speakOnce,amVoice,
- preloadAudio,preloadBatch,greet,reloadState,applyEasyRead,applyReadingAid,
+ save,lang:()=>S.lang,t,esc,sh,gain,miss,hit,play,playSeq,playClip,playSpeech,speakOnce,amVoice,
+ preloadAudio,preloadBatch,greet,reloadState,applyEasyRead,applyReadingAid,invalidateAudioWords:()=>{AM_TO_ID=null;},
  ctl,coach,quiz,matchGame,toast,route,poolForItem,levelBanner,today,MASCOT_SRC,chips,
  isUnlocked,currentLesson,lessonHref,lockedView,initLockedView
 };
@@ -1506,28 +1540,92 @@ if("serviceWorker" in navigator&&(location.protocol==="http:"||location.protocol
 }
 }
 </script>
-<script src="wave6-rewards-avatars.js"></script>
-<script src="wave2-pulpit-8020.js"></script>
-<script src="wave2-tradecraft.js"></script>
-<script src="wave2-fidel-draw.js"></script>
-<script src="wave2-team-league.js"></script>
-<script src="wave2-install-qr.js"></script>
-<script src="wave3-nlp-gamma.js"></script>
-<script src="wave3-commute-stories.js"></script>
-<script src="wave9-local-mic.js"></script>
-<script src="wave3-visuals-mnemonics.js"></script>
-<script src="wave8-curriculum-context.js"></script>
-<script src="wave4-course33.js"></script>
-<script src="wave4-who-is-this.js"></script>
-<script src="wave5-vocab500.js"></script>
-<script src="wave8-culture-cards.js"></script>
-<script src="wave10-city-arrivals.js"></script>
-<script src="wave5-ethiopia-map.js"></script>
-<script src="wave7-mechanics.js"></script>
-<script src="wave9-mistake-clinic.js"></script>
-<script src="wave9-city-missions.js"></script>
-<script src="wave9-phrasebook.js"></script>
-<script src="wave11-pastor-level3.js"></script>
-<script>if(window.UniLingo&&window.UniLingo.route)window.UniLingo.route();</script>
+
+<script>
+(function(){
+ const U=window.UniLingo;if(!U)return;
+ const f={
+  avatar:"wave6-rewards-avatars.js",course:"wave4-course33.js",culture:"wave8-culture-cards.js",
+  map:"wave5-ethiopia-map.js",cities:"wave10-city-arrivals.js",enrich:"wave8-curriculum-context.js",
+  install:"wave2-install-qr.js",team:"wave2-team-league.js",pulpit:"wave2-pulpit-8020.js",
+  trade:"wave2-tradecraft.js",draw:"wave2-fidel-draw.js",nlp:"wave3-nlp-gamma.js",
+  stories:"wave3-commute-stories.js",mic:"wave9-local-mic.js",mnemonics:"wave3-visuals-mnemonics.js",
+  portraits:"wave4-who-is-this.js",vocab:"wave5-vocab500.js",mechanics:"wave7-mechanics.js",
+  clinic:"wave9-mistake-clinic.js",missions:"wave9-city-missions.js",phrase:"wave9-phrasebook.js",pastor:"wave11-pastor-level3.js",flashquest:"wave12-flashquest.js"
+ };
+ const loaded=new Set(), loading=new Map();
+ function load(key){
+  if(loaded.has(key))return Promise.resolve(true);
+  if(loading.has(key))return loading.get(key);
+  const task=new Promise(resolve=>{
+   const s=document.createElement("script");
+   s.src=f[key];s.async=true;
+   let settled=false;const timeout=setTimeout(()=>finish(false),14000);
+   const finish=ok=>{
+    if(settled)return;settled=true;clearTimeout(timeout);
+    loading.delete(key);if(ok){loaded.add(key);U.invalidateAudioWords?.();}else{s.remove();}
+    resolve(ok);
+   };
+   s.onload=()=>finish(true);s.onerror=()=>finish(false);
+   document.head.appendChild(s);
+  });
+  loading.set(key,task);return task;
+ }
+ const loadAll=keys=>Promise.all(keys.map(load)).then(r=>r.every(Boolean));
+ const routes={
+  curso:["course"],licao:["course"],"aula-1":["enrich"],"nivel-2":["enrich"],"nivel-4":["enrich"],"nivel-3":["pastor"],
+  biblia:["pulpit"],"8020":["pulpit"],tradecraft:["trade"],desenhar:["draw"],equipe:["team","avatar"],commute:["stories","course","vocab"],cloze:["stories","course"],historias:["stories","course"],
+  mnemonicos:["mic","course","mnemonics"],quem:["portraits"],vocab500:["vocab"],avatar:["avatar"],
+  praticar:["course","vocab","mechanics"],revisar:["course","vocab"],
+  "mistake-clinic":["course","vocab","clinic"],missoes:["course","culture","mic","missions"],phrasebook:["course","vocab","phrase"],flashquest:["course","vocab","flashquest"]
+ };
+ let routeWait=0, currentPending="";
+ function request(view,h,app){
+  if(currentPending&&currentPending!==h){currentPending="";routeWait++;}
+  if(view==="nivel-3"&&!U.isUnlocked(32))return true;
+  const keys=routes[view]||[];
+  if(view==="licao"&&!loaded.has("enrich"))load("enrich").then(ok=>{const n=Number(h.slice(6));if(ok&&location.hash==="#"+h&&U.isUnlocked(n)&&!app.querySelector("[data-boot-enrichment]")&&loaded.has("course")){const slot=document.createElement("div");slot.dataset.bootEnrichment="";slot.innerHTML=window.UniLingoEnrichment.renderLesson(n,U.lang());app.append(slot);}});
+  if(keys.every(k=>loaded.has(k)))return true;
+  if(view==="aula-1"||view==="nivel-2"||view==="nivel-4"){loadAll(keys).then(ok=>{if(ok&&location.hash==="#"+h&&!app.querySelector("[data-boot-enrichment]")){const n=view==="aula-1"?1:view==="nivel-2"?31:33;if(!U.isUnlocked(n))return;const slot=document.createElement("div");slot.dataset.bootEnrichment="";slot.innerHTML=window.UniLingoEnrichment.renderLesson(n,U.lang());app.append(slot);}});return true;}
+  if(currentPending===h)return false;
+  currentPending=h;
+  const turn=++routeWait, pt=U.lang()==="pt";
+  const show=retry=>{
+   app.innerHTML='<div class="box"><p role="status">'+(retry?(pt?"Não foi possível carregar esta parte.":"This part couldn’t load."):pt?"Abrindo…":"Opening…")+'</p>'+(retry?'<button class="ib" type="button" data-boot-retry>'+(pt?"Tentar novamente":"Try again")+'</button>':"")+' <a class="ib" href="#inicio">'+(pt?"Início":"Home")+'</a></div>';
+   app.querySelector("[data-boot-retry]")?.addEventListener("click",()=>U.route());
+  };
+  show(false);
+  loadAll(keys).then(ok=>{
+   if(turn!==routeWait)return;
+   currentPending="";
+   if((location.hash||"#inicio")!=="#"+h)return;
+   if(ok)U.route();else show(true);
+  });
+  return false;
+ }
+ let mapReady=false;
+ function warm(){
+  if(mapReady)return;
+  mapReady=true;
+  const refreshHome=()=>{if(!location.hash||location.hash==="#inicio")U.route();};
+  Promise.all([load("course"),load("culture")]).then(rs=>{
+   if(!rs.every(Boolean)){mapReady=false;return;}
+   return load("map").then(ok=>{if(!ok){mapReady=false;return;}refreshHome();});
+  });
+  load("avatar").then(ok=>{if(ok&&window.UniLingoMap)refreshHome();});
+  load("cities").then(ok=>{if(ok&&window.UniLingoMap)refreshHome();});
+  const idle=window.requestIdleCallback||((cb)=>setTimeout(cb,900));
+  idle(()=>loadAll(["install","nlp","team"]),{timeout:3000});
+  if(navigator.serviceWorker && !navigator.connection?.saveData){
+   const requestWarm=()=>navigator.serviceWorker.controller?.postMessage({type:"WARM_OFFLINE_APP"});
+   const afterLaunch=setTimeout(requestWarm,5000);
+   navigator.serviceWorker.addEventListener("controllerchange",()=>idle(requestWarm,{timeout:4000}),{once:true});
+  }
+ }
+ window.UniLingoBoot={request,warm,install:()=>loadAll(["install","course","vocab"]),openMission:id=>{location.hash="#missoes";loadAll(routes.missoes).then(ok=>{if(ok&&location.hash==="#missoes")window.UniLingoMissions?.openCity(id);});}};
+ U.route();
+ requestAnimationFrame(()=>requestAnimationFrame(warm));
+})();
+</script>
 </body>
 </html>
