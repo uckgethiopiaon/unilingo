@@ -381,7 +381,7 @@ pt:{
  goL3:"Ir para o Nível 3 →",goL4:"Ir para o Nível 4 →",goBiblia:"Ir para Púlpito Bíblico →",goPrac:"Ir para Praticar →",
  cards:"Cartões",match:"Combinar",listen:"Escuta",talk:"Conversa",speak:"Pronúncia",
  cardsD:"Vire o cartão e teste a memória",matchD:"Ligue o amárico ao significado",listenD:"Treine o ouvido com áudio",talkD:"Responda numa conversa real",speakD:"Ouça, repita e compare",
- deckAll:"Todos",deck500:"Palavras em Amárico",deck33:"Curso 33 (2–30)",deck1:"1 · Fidel",deck2:"31 · Ditados",deck3:"32 · História",deck4:"33 · Atualidade",deck5:"Bíblia",deck6:"Gramática",
+ deckAll:"Todos",deck500:"Palavras em Amárico",deck33:"Curso 33 (2–30)",deck1:"1 · Fidel",deck2:"31 · Ditados",deck3:"Patrimônio · Níveis 1–2",deck4:"33 · Atualidade",deck5:"Bíblia",deck6:"Gramática",
  know:"Eu sei",notyet:"Ainda não",flip:"Toque para virar",flipIcon:"Toque para virar · História e quebra-gelo",
  missed:"Itens que errei",favs:"Favoritos",log:"Níveis concluídos",none:"Nada aqui ainda.",trainMiss:"Treinar os erros",
  settings:"Ajustes",voice:"Voz do áudio",vFile:"Gravação neural do UniLingo (recomendado)",vAuto:"Voz do aparelho quando houver (fallback: UniLingo)",
@@ -441,7 +441,7 @@ en:{
  goL3:"Continue to Level 3 →",goL4:"Continue to Level 4 →",goBiblia:"Open Pulpit Bible →",goPrac:"Go to Practice Hub →",
  cards:"Flashcards",match:"Match",listen:"Listening",talk:"Conversation",speak:"Pronunciation",
  cardsD:"Flip the card and test your memory",matchD:"Match Amharic to its meaning",listenD:"Train your ear with audio",talkD:"Answer in a real conversation",speakD:"Listen, repeat and compare",
- deckAll:"All",deck500:"Amharic Words",deck33:"33 Lessons (2–30)",deck1:"1 · Fidel",deck2:"31 · Sayings",deck3:"32 · History",deck4:"33 · Today",deck5:"Pulpit",deck6:"Grammar",
+ deckAll:"All",deck500:"Amharic Words",deck33:"33 Lessons (2–30)",deck1:"1 · Fidel",deck2:"31 · Sayings",deck3:"Heritage · Levels 1–2",deck4:"33 · Today",deck5:"Pulpit",deck6:"Grammar",
  know:"I know it",notyet:"Not yet",flip:"Tap to flip",flipIcon:"Tap to flip · Why they matter & icebreaker",
  missed:"Items I missed",favs:"Favorites",log:"Completed levels",none:"Nothing here yet.",trainMiss:"Practise my mistakes",
  settings:"Settings",voice:"Audio voice",vFile:"UniLingo neural recording (recommended)",vAuto:"Device voice when available (fallback: UniLingo)",
@@ -584,10 +584,12 @@ const noteOf=x=>S.lang==="pt"?x.note_pt:x.note_en;
 const shortName=x=>String(x[S.lang]||x.tr).split("—")[0].trim();
 const catLabel=c=>({faith:t("catFaith"),proverb:t("catProverb"),hospitality:t("catHosp"),encouragement:t("catEnc")}[c]||c);
 const lvlTitle=n=>{
+ if(n===32)return S.lang==="pt"?"Nível 3 · Pastor da Igreja Universal":"Level 3 · Universal Church Pastor";
  if(window.UniLingo&&typeof window.UniLingo.courseTitle==="function"&&n>=1&&n<=33)return window.UniLingo.courseTitle(n);
  return n===1?t("l1Title"):(n>=2&&n<=4?(S.lang==="pt"?DATA.levels[n-2].title_pt:DATA.levels[n-2].title_en):`${t("lesson")} ${n}`);
 };
 const lvlSub=n=>{
+ if(n===32)return S.lang==="pt"?"Oração, acolhimento e condução do culto na Etiópia.":"Prayer, welcome, and leading a service in Ethiopia.";
  if(window.UniLingo&&typeof window.UniLingo.courseSub==="function"&&n>=2&&n<=30)return window.UniLingo.courseSub(n);
  return n===1?t("l1Sub"):(n===31?(S.lang==="pt"?DATA.levels[0].subtitle_pt:DATA.levels[0].subtitle_en):n===32?(S.lang==="pt"?DATA.levels[1].subtitle_pt:DATA.levels[1].subtitle_en):n===33?(S.lang==="pt"?DATA.levels[2].subtitle_pt:DATA.levels[2].subtitle_en):(n>=2&&n<=4?(S.lang==="pt"?DATA.levels[n-2].subtitle_pt:DATA.levels[n-2].subtitle_en):""));
 };
@@ -962,13 +964,13 @@ function mk(x,mode,customPool){
  if(mode==="au2am")return{id:x.id,audio:x.id,p:t("listenQ2"),o:opts(x,amF,4,customPool).map(y=>({h:`<span class="am">${y.am}</span>`,ok:y.id===x.id}))};
  return{id:x.id,audio:x.id,p:t("listenQ"),o:opts(x,mnF,4,customPool).map(y=>({h:esc(mean(y)),ok:y.id===x.id}))};
 }
-function quiz(el,qs,done){let i=0,score=0;
- const next=()=>{if(i>=qs.length){bumpAct("quiz",1);save();if(window.UniLingoRewards&&window.UniLingoRewards.onComplete)window.UniLingoRewards.onComplete({score,total:qs.length});done&&done(score,qs.length);return}const q=qs[i];let lock=false;
+function quiz(el,qs,done,{reviewOnly=false}={}){let i=0,score=0;
+ const next=()=>{if(i>=qs.length){if(!reviewOnly){bumpAct("quiz",1);save();if(window.UniLingoRewards&&window.UniLingoRewards.onComplete)window.UniLingoRewards.onComplete({score,total:qs.length});}done&&done(score,qs.length);return}const q=qs[i];let lock=false;
   el.innerHTML=`<div class="q"><div class="qn">${i+1} ${t("of")} ${qs.length}</div><div class="qp">${q.p}</div>${q.audio?`<div class="ctl"><button class="ib p" type="button" data-a="play" data-id="${q.audio}">${I.play}${t("play")}</button><button class="ib" type="button" data-a="slow" data-id="${q.audio}">${I.slow}${t("slow")}</button><button class="ib" type="button" data-a="rep" data-id="${q.audio}">${I.rep}${t("rep")}</button></div>`:""}<div class="opts">${q.o.map((o,k)=>`<button class="opt" type="button" data-k="${k}">${o.h}</button>`).join("")}</div><div class="fb" aria-live="polite"></div></div>`;
   preloadBatch([q.audio,qs[i+1]&&qs[i+1].audio,qs[i+2]&&qs[i+2].audio].filter(Boolean),false);
   if(q.audio&&!lock&&el.isConnected)runPlay(q.audio,false,1);
   el.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{if(lock)return;lock=true;const k=+b.dataset.k,ok=q.o[k].ok;b.classList.add(ok?"ok":"no");
-   if(ok){score++;gain(2);hit(q.id);fb(true,{id:q.id,xp:2,el:b})}else{el.querySelectorAll(".opt")[q.o.findIndex(o=>o.ok)].classList.add("ok");miss(q.id);fb(false,{id:q.id,el:b})}
+   if(ok){score++;if(!reviewOnly){gain(2);hit(q.id);fb(true,{id:q.id,xp:2,el:b});}}else{el.querySelectorAll(".opt")[q.o.findIndex(o=>o.ok)].classList.add("ok");if(!reviewOnly){miss(q.id);fb(false,{id:q.id,el:b});}}
    const fbEl=el.querySelector(".fb");fbEl.innerHTML=`<span style="color:${ok?"var(--gd)":"var(--red)"}">${ok?t("right"):t("wrong")}</span> <button class="btn qnext" type="button">${t("next")}</button>`;fbEl.querySelector(".qnext").onclick=()=>{i++;next()};fbEl.querySelector(".qnext").focus()})};
  next()}
 function matchGame(el,items,done){items=items.slice(0,6);let sel=null,left=items.length;
@@ -1067,7 +1069,7 @@ function toolsHub(){
  const core=[
   {num:1,doneKey:1,href:"#aula-1",am:"ለ",color:"#0b6b45",title:t("l1Title"),sub:t("l1Sub"),meta:[t("parts12"),"Fidel · Audio · Quiz"]},
   {num:31,doneKey:31,href:"#nivel-2",am:"ቡና",color:"#d99b00",title:S.lang==="pt"?DATA.levels[0].title_pt:DATA.levels[0].title_en,sub:S.lang==="pt"?DATA.levels[0].subtitle_pt:DATA.levels[0].subtitle_en,meta:[t("sayingsMeta"),`${t("tabStudy")} · ${t("tabCards")} · Quiz`]},
-  {num:32,doneKey:32,href:"#nivel-3",am:"ታሪክ",color:"#d7263d",title:S.lang==="pt"?DATA.levels[1].title_pt:DATA.levels[1].title_en,sub:S.lang==="pt"?DATA.levels[1].subtitle_pt:DATA.levels[1].subtitle_en,meta:[t("iconsMeta"),`${t("tabCards")} · Quiz`]},
+  {num:32,doneKey:32,href:"#nivel-3",am:"ጸሎት",color:"#d7263d",title:lvlTitle(32),sub:lvlSub(32),meta:[S.lang==="pt"?"Oração · Acolhimento · Culto":"Prayer · Welcome · Service"]},
   {num:33,doneKey:33,href:"#nivel-4",am:"ዛሬ",color:"#0e7e52",title:S.lang==="pt"?DATA.levels[2].title_pt:DATA.levels[2].title_en,sub:S.lang==="pt"?DATA.levels[2].subtitle_pt:DATA.levels[2].subtitle_en,meta:[t("iconsMeta"),`${t("tabCards")} · Quiz`]}
  ];
  const w2mods=[
@@ -1229,19 +1231,22 @@ function level2Init(){
 }
 
 /* LEVELS 3 & 4 / LESSONS 32 & 33: Cultural Icons */
-function iconLevel(num){
- const tabKey=num===3?"l3tab":"l4tab",tab=S[tabKey]||"cards",list=num===3?DATA.icons_hist:DATA.icons_now;
+function historicalSet(part){return DATA.icons_hist.slice((part-1)*6,part*6);}
+function iconLevel(num,historyPart=0){
+ const tabKey=historyPart?"hist"+historyPart+"Tab":num===3?"l3tab":"l4tab",tab=S[tabKey]||"cards",list=historyPart?historicalSet(historyPart):num===3?DATA.icons_hist:DATA.icons_now;
  const doneId=num===3?32:33,lv=DATA.levels[num-2];
- return levelBanner(doneId,t("iconsMeta"),S.lang==="pt"?lv.title_pt:lv.title_en,S.lang==="pt"?lv.subtitle_pt:lv.subtitle_en)+
+ const hTitle=S.lang==="pt"?"Patrimônio etíope · "+historyPart+" de 2":"Ethiopian Heritage · "+historyPart+" of 2";
+ const hSub=S.lang==="pt"?"Ouça, reconheça e diga. Seis figuras do nível iniciante.":"Listen, recognize, and say it. Six figures at the beginner level.";
+ return (historyPart?levelBanner("heritage",null,hTitle,hSub)+`<a class="ib" href="${historyPart===1?"#aula-1":"#nivel-2"}">${S.lang==="pt"?"Voltar à lição":"Back to lesson"}</a>`:levelBanner(doneId,t("iconsMeta"),S.lang==="pt"?lv.title_pt:lv.title_en,S.lang==="pt"?lv.subtitle_pt:lv.subtitle_en))+
  `<div class="ltabs" role="tablist">
    <button class="ltab" type="button" data-itab="cards" aria-pressed="${tab==="cards"}">${t("tabCards")} (${list.length})</button>
-   <button class="ltab" type="button" data-itab="study" aria-pressed="${tab==="study"}">${t("tabAll12")}</button>
+   <button class="ltab" type="button" data-itab="study" aria-pressed="${tab==="study"}">${historyPart?(S.lang==="pt"?"Ver as seis figuras":"See all six"):t("tabAll12")}</button>
    <button class="ltab" type="button" data-itab="quiz" aria-pressed="${tab==="quiz"}">${t("tabQuiz")}</button>
   </div><div id="ibody"></div>`;
 }
-function iconLevelInit(num){
- const app=$("#app"),body=$("#ibody"),tabKey=num===3?"l3tab":"l4tab";
- const list=num===3?DATA.icons_hist:DATA.icons_now,iceList=num===3?ICE_HIST:ICE_NOW;
+function iconLevelInit(num,historyPart=0){
+ const app=$("#app"),body=$("#ibody"),tabKey=historyPart?"hist"+historyPart+"Tab":num===3?"l3tab":"l4tab";
+ const list=historyPart?historicalSet(historyPart):num===3?DATA.icons_hist:DATA.icons_now,iceList=historyPart?list.map(x=>x.icebreaker):num===3?ICE_HIST:ICE_NOW;
  app.querySelectorAll("[data-itab]").forEach(b=>b.onclick=()=>{S[tabKey]=b.dataset.itab;save();route()});
  const tab=S[tabKey]||"cards";
  if(tab==="cards"){
@@ -1273,7 +1278,7 @@ function iconLevelInit(num){
    $("#ifl").onclick=doFlip;$("#ish").onclick=()=>{deck=sh(list);k=0;flipped=false;draw()};
    body.querySelectorAll("[data-rk]").forEach(b=>b.onclick=()=>{k=+b.dataset.rk;flipped=false;draw()});
    $("#ip").onclick=()=>{k=(k-1+deck.length)%deck.length;flipped=false;draw()};$("#in").onclick=()=>{k=(k+1)%deck.length;flipped=false;draw()};
-   $("#ino").onclick=()=>{miss(x.id);fb(false,{id:x.id,silentVisual:true});k=(k+1)%deck.length;flipped=false;draw()};$("#iok").onclick=()=>{hit(x.id);gain(2);fb(true,{id:x.id,xp:2,silentVisual:true});k=(k+1)%deck.length;flipped=false;draw()};
+   $("#ino").onclick=()=>{if(!historyPart){miss(x.id);fb(false,{id:x.id,silentVisual:true});}k=(k+1)%deck.length;flipped=false;draw()};$("#iok").onclick=()=>{if(!historyPart){hit(x.id);gain(2);fb(true,{id:x.id,xp:2,silentVisual:true});}k=(k+1)%deck.length;flipped=false;draw()};
   };draw();
  }else if(tab==="study"){
   let roleFilter="all";const roles=["all",...Array.from(new Set(list.map(x=>roleOf(x))))];
@@ -1286,9 +1291,9 @@ function iconLevelInit(num){
   };draw();
  }else{
   const startQuiz=()=>{
-   const picks=sh(list).slice(0,8);
+   const picks=sh(list).slice(0,historyPart?6:8);
    const qs=picks.map((x,idx)=>{
-    const kind=idx%4;
+    const kind=historyPart?(historyPart===1?(idx%2===0?0:3):2):idx%4;
     if(kind===0)return{id:x.id,audio:x.id,p:t("whoAuQ"),o:opts(x,y=>y[S.lang],4,list).map(y=>({h:esc(y[S.lang]),ok:y.id===x.id}))};
     if(kind===1)return{id:x.id,p:`${t("bioQ")}<div class="small mut" style="margin-top:6px;font-weight:500">“${esc(bioOf(x))}”</div>`,o:opts(x,y=>y.am,4,list).map(y=>({h:`<span class="am">${y.am}</span>`,ok:y.id===x.id}))};
     if(kind===2){const ice=x.icebreaker;return{id:ice.id,audio:ice.id,p:t("iceAuQ"),o:opts(ice,y=>y[S.lang],4,iceList).map(y=>({h:esc(y[S.lang]),ok:y.id===ice.id}))}}
@@ -1296,10 +1301,11 @@ function iconLevelInit(num){
    });
    quiz(body,qs,(s,n)=>{
     const doneId=num===3?32:33;
-    const ok=s>=6;if(ok){const prev=S.done[doneId];S.done[doneId]={date:today(),score:Math.max(s,prev?prev.score:0),total:8};gain(20);save()}
+    const ok=s>=Math.ceil(n*.75);if(ok&&!historyPart){const prev=S.done[doneId];S.done[doneId]={date:today(),score:Math.max(s,prev?prev.score:0),total:n};gain(20);save()}
+    if(historyPart){body.innerHTML=`<p class="tip">${t("score")} ${s}/${n} · ${S.lang==="pt"?"Revisão opcional":"Optional review"}</p><button type="button" class="btn" id="iretry">${t("again")}</button>`;$("#iretry").onclick=startQuiz;return;}
     body.innerHTML=`${coach(`<b>${t("score")} ${s}/${n}</b> — ${ok?t("passL"):t("fail")}`,picks[0].id)}<div class="lnav"><button class="btn ${ok?"o":""}" type="button" id="iretry">${t("again")}</button><a class="btn y" href="${num===3?"#nivel-4":"#biblia"}">${num===3?t("goL4"):t("goBiblia")}</a></div>`;
     $("#iretry").onclick=startQuiz;
-   });
+   },{reviewOnly:Boolean(historyPart)});
   };startQuiz();
  }
 }
@@ -1404,11 +1410,11 @@ function reviewInit(){const s=$("#vsel");s.value=S.voice||"file";s.onchange=()=>
 
 /* ROUTER */
 const WAVE2_ROUTES=["curso","vocab500","biblia","8020","tradecraft","desenhar","equipe","commute","cloze","historias","mnemonicos","quem","avatar","mistake-clinic","missoes","phrasebook"];
-const TOOLS_ROUTES=["ferramentas","curso","biblia","8020","tradecraft","desenhar","commute","cloze","historias","mnemonicos","quem","avatar","praticar","mistake-clinic","missoes","phrasebook"];
+const TOOLS_ROUTES=["historia-1","historia-2","ferramentas","curso","biblia","8020","tradecraft","desenhar","commute","cloze","historias","mnemonicos","quem","avatar","praticar","mistake-clinic","missoes","phrasebook"];
 function route(){
  const h=(location.hash||"#inicio").slice(1);const app=$("#app");
  const isLicao=/^licao-([2-9]|[12][0-9]|30)$/.test(h);
- const valid=["inicio","ferramentas","aula-1","nivel-2","nivel-3","nivel-4","praticar","revisar",...WAVE2_ROUTES];
+ const valid=["inicio","ferramentas","aula-1","nivel-2","nivel-3","nivel-4","historia-1","historia-2","praticar","revisar",...WAVE2_ROUTES];
  const isSpeaking=/^fala-[1-9]$/.test(h);
  const cur=isLicao?"licao":isSpeaking?"mnemonicos":(valid.includes(h)?h:"inicio");
  const navCur=(isLicao||isSpeaking||cur==="aula-1"||cur==="nivel-2"||cur==="nivel-3"||cur==="nivel-4")?"inicio":(TOOLS_ROUTES.includes(cur)?"ferramentas":cur);
@@ -1420,7 +1426,8 @@ function route(){
   app.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{S.sec=+b.dataset.go;save();route();scrollTo(0,0)});
   $("#secnext").onclick=()=>{const i=S.sec||0;const s=S.seen[1]||(S.seen[1]=[]);if(!s.includes(i)){s.push(i);gain(5)}if(i<11){S.sec=i+1;save();route();scrollTo(0,0)}else{save();location.hash="#inicio"}}}
  else if(cur==="nivel-2"){if(!isUnlocked(31)){app.innerHTML=lockedView(31);initLockedView(app)}else{app.innerHTML=level2();level2Init()}}
- else if(cur==="nivel-3"){if(!isUnlocked(32)){app.innerHTML=lockedView(32);initLockedView(app)}else{app.innerHTML=iconLevel(3);iconLevelInit(3)}}
+ else if(cur==="historia-1"||cur==="historia-2"){const part=Number(cur.slice(-1));if(part===2&&!isUnlocked(31)){app.innerHTML=lockedView(31);initLockedView(app)}else{app.innerHTML=iconLevel(3,part);iconLevelInit(3,part)}}
+ else if(cur==="nivel-3"){if(!isUnlocked(32)){app.innerHTML=lockedView(32);initLockedView(app)}else{const p=window.UniLingoPastor3;app.innerHTML=p?p.render():`<p>${S.lang==="pt"?"Nível pastoral indisponível. Atualize quando estiver online.":"Pastor Level unavailable. Refresh when online."}</p>`;p?.init(app)}}
  else if(cur==="nivel-4"){if(!isUnlocked(33)){app.innerHTML=lockedView(33);initLockedView(app)}else{app.innerHTML=iconLevel(4);iconLevelInit(4)}}
  else if(cur==="ferramentas"){app.innerHTML=toolsHub()}
  else if(cur==="licao"||WAVE2_ROUTES.includes(cur)){
@@ -1449,7 +1456,8 @@ function route(){
    }catch(e){}
   }
  }
- const enrichmentLesson=isLicao?Number(h.slice(6)):({"aula-1":1,"nivel-2":31,"nivel-3":32,"nivel-4":33})[cur];
+ if(cur==="aula-1"||(cur==="nivel-2"&&isUnlocked(31))){const part=cur==="aula-1"?1:2;app.insertAdjacentHTML("beforeend",`<aside class="box"><h3>${S.lang==="pt"?"Patrimônio etíope":"Ethiopian Heritage"} · ${part}/2</h3><p>${S.lang==="pt"?"Seis figuras, frases e áudio para revisão opcional.":"Six figures, practice phrases, and audio for optional review."}</p><a class="ib" href="#historia-${part}">${S.lang==="pt"?"Abrir revisão":"Open heritage review"}</a></aside>`);}
+ const enrichmentLesson=isLicao?Number(h.slice(6)):({"aula-1":1,"nivel-2":31,"nivel-4":33})[cur];
  if(enrichmentLesson&&isUnlocked(enrichmentLesson)&&window.UniLingoEnrichment){
   app.insertAdjacentHTML("beforeend",window.UniLingoEnrichment.renderLesson(enrichmentLesson,S.lang));
  }
@@ -1519,6 +1527,7 @@ if("serviceWorker" in navigator&&(location.protocol==="http:"||location.protocol
 <script src="wave9-mistake-clinic.js"></script>
 <script src="wave9-city-missions.js"></script>
 <script src="wave9-phrasebook.js"></script>
+<script src="wave11-pastor-level3.js"></script>
 <script>if(window.UniLingo&&window.UniLingo.route)window.UniLingo.route();</script>
 </body>
 </html>

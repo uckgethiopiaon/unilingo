@@ -41,6 +41,7 @@ const CORE_ASSETS = [
   './wave9-mistake-clinic.js',
   './wave9-city-missions.js',
   './wave9-phrasebook.js',
+  './wave11-pastor-level3.js',
   './icons/h01.jpg','./icons/h02.jpg','./icons/h03.jpg','./icons/h04.jpg',
   './icons/h05.jpg','./icons/h06.jpg','./icons/h07.jpg','./icons/h08.jpg',
   './icons/h09.jpg','./icons/h10.jpg','./icons/h11.jpg','./icons/h12.jpg',
