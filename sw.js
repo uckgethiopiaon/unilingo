@@ -1,5 +1,7 @@
 /* UniLingo PWA: versioned app shell; preserve previously downloaded media. */
-const CACHE_NAME = 'unilingo-v23';
+const CACHE_NAME = 'unilingo-v24';
+const PRONUNCIATION_CACHE = 'unilingo-audio-r21-colab';
+const PRONUNCIATION_RELEASE = 'r21-colab';
 const APP_SCOPE = self.registration.scope;
 const INDEX_URL = new URL('index.html', APP_SCOPE).href;
 
@@ -81,7 +83,7 @@ const SHELL_ASSETS = CORE_ASSETS.filter(asset =>
 // Recovery must never repopulate an evicted cache with a different release.
 const SHELL_INTEGRITY = {
   "./index.html": "sha256-MRGK2ZoNDD6GG0p8yYJiLKHxdWcN4+fof92cd4eG5cg=",
-  "./legal-credits.html": "sha256-r3FcrB1XhQwex4ZCuNpmn3vMMq432D9Q+3FUZ5Wgdvc=",
+  "./legal-credits.html": "sha256-85+uEbyeKlM6x5lKvtqf2RciURjQpjUQHq/zAq3vDdo=",
   "./picture-match.js": "sha256-7T4seXLjd1kbLHi0AD0XgAr1y5ywaJ0lwDlrozboNag=",
   "./word-grid.js": "sha256-TQK7ciKqYbHVuPOJcfe/Y/Oc+faYjlOeVfvM6c3tPLI=",
   "./scroll-lock.js": "sha256-ty51e9zpsq6hJyDusTE8jbMjD5ZhCII66eDa3udHKi4=",
@@ -106,7 +108,7 @@ const SHELL_INTEGRITY = {
   "./wave2-tradecraft.js": "sha256-KUzB/sLmarnNztbMjVsYlGW99eFFi8c3mGEOLbRy8i0=",
   "./wave2-fidel-draw.js": "sha256-F+BYsvSzOWOIR8tt3oSwq9q1ZQAAIdoS/1a+1IX1gbY=",
   "./wave2-team-league.js": "sha256-Amqhk3FvuDfwjh5ma9SmRKyuFHHYLPfPyd9CvGPDws0=",
-  "./wave2-install-qr.js": "sha256-sFZd6jVw8qXd/qVBKLrjzqfxMd1G9xqMecRkE5LIVCY=",
+  "./wave2-install-qr.js": "sha256-hjfQyBNttAe83Q6heL4VeijBUcXcNhs64C0I4U1Pn3c=",
   "./wave3-nlp-gamma.js": "sha256-+XsAmOloI+Yq4HGx7JO6f1iVEMvhvBOrHxOTB8SNqBw=",
   "./wave3-commute-stories.js": "sha256-4jbuIhYef6a79go8pxo8ch9Pk+aginTxmOvMwYbRMZI=",
   "./wave9-local-mic.js": "sha256-W2iwHGFh/m1qw8p9+F9XYpdgqaYbVVsl5PgXHf2uMDA=",
@@ -219,6 +221,30 @@ function offline() {
   });
 }
 
+// Keep old downloads available offline, but never mark them as Colab audio.
+async function pronunciation(req, url) {
+  const key = new URL(url);
+  key.search = '';
+  const freshOnly = url.searchParams.get('voice') === PRONUNCIATION_RELEASE;
+  const cache = await caches.open(PRONUNCIATION_CACHE);
+  const cached = await cache.match(key.href);
+  if (cached) return {response:cached};
+  const network = new URL(key);
+  network.searchParams.set('voice', PRONUNCIATION_RELEASE);
+  let response;
+  try {
+    response = await fetch(network.href, {cache:'reload',headers:req.headers});
+    if (response.ok && !response.headers.get('content-type')?.includes('text/html')) {
+      return {response,stored:response.status===200?cache.put(key.href,response.clone()).catch(()=>{}):undefined};
+    }
+  } catch (_) {}
+  if (!freshOnly) {
+    const fallback = await matchMedia(await caches.open(CACHE_NAME), key.href);
+    if (fallback) return {response:fallback};
+  }
+  return {response:offline()};
+}
+
 self.addEventListener('fetch', event => {
   const req = event.request;
   if (req.method !== 'GET') return;
@@ -233,8 +259,8 @@ self.addEventListener('fetch', event => {
   }
   if (/\/(learning-music|memory|calm)\.mp3$/.test(url.pathname)) return; // Preserve native byte-range streaming.
   if (!MEDIA_PATTERN.test(url.pathname)) return;
-  const work = (async () => {
-    const cache = await caches.open(AUDIO_PATTERN.test(url.pathname)?"unilingo-v13":CACHE_NAME);
+  const work = AUDIO_PATTERN.test(url.pathname) ? pronunciation(req,url) : (async () => {
+    const cache = await caches.open(CACHE_NAME);
     const cached = await matchMedia(cache,req);
     if (cached) return {response:cached};
     const response = await fetch(req);

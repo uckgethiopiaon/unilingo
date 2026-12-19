@@ -2,7 +2,7 @@
 (function () {
   'use strict';
 
-  const CACHE_NAME = 'unilingo-v13';
+  const CACHE_NAME = 'unilingo-audio-r21-colab';
   const SYNC_URL_KEY = 'unilingo-sync-url-v1';
   const DEFAULT_SYNC_URL = 'https://script.google.com/macros/s/AKfycbwHUxkI-1f460gRz49TSKoUqcxQFUL9CrzM-jq5Oq5rqzmWBS2HUeG56-CJp5SSOWPDUw/exec';
 
@@ -583,7 +583,7 @@
           if (hit?.status===200) cached++; else {
             const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),18000);
             let res;
-            try{res=await fetch(url,{signal:controller.signal});
+            try{res=await fetch(url+"?voice=r21-colab",{signal:controller.signal,cache:"reload"});
             if(res.ok)await res.clone().arrayBuffer();
             }finally{clearTimeout(timer)}
             if (res?.status===200 && !res.headers.get("content-type")?.includes("text/html")) {
