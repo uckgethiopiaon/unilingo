@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="application-version" content="r20.1">
+<meta name="application-version" content="r21">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>UniLingo — Amárico / Amharic</title>
 <meta name="theme-color" content="#0b6b45">
@@ -381,7 +381,7 @@ body .ul-acc-list{max-height:50dvh}
 </header>
 <main id="app"><p role="status" style="padding:40px 0">Abrindo o UniLingo… / Opening UniLingo…</p></main>
 <script src="wave3-auth-gate.js"></script>
-<footer id="foot" style="text-align:center"><a id="legal-link" href="./legal-credits.html">Créditos legais / Legal credits</a><div style="margin-top:8px;font-weight:700">© 2026 UniLingo™ <span id="app-build" aria-label="App version">r20.1</span> <span id="foot-copy"></span></div></footer>
+<footer id="foot" style="text-align:center"><a id="legal-link" href="./legal-credits.html">Créditos legais / Legal credits</a><div style="margin-top:8px;font-weight:700">© 2026 UniLingo™ <span id="app-build" aria-label="App version">r21</span> <span id="foot-copy"></span></div></footer>
 <div class="toast" id="toast"></div>
 <div class="dlg" id="dlg"><div><p id="dlgt"></p><div class="lnav"><button class="btn o" id="dlgn"></button><button class="btn" id="dlgy"></button></div></div></div>
 <script>
@@ -870,7 +870,7 @@ async function play(id,slow,times,btn){
    let ok=false;
    if(S.voice==="auto"&&v&&txt){ok=await speakOnce(txt,v,slow);if(!ok&&my===tok)ok=await fileOnce(id,slow,my)}
    else{ok=await fileOnce(id,slow,my);if(!ok&&my===tok&&v&&txt)ok=await speakOnce(txt,v,slow,my)}
-   if(!ok){if(my===tok&&(!navigator.userActivation||navigator.userActivation.hasBeenActive))toast(t("audioErr"));break}
+   if(!ok){if(my===tok&&(!navigator.userActivation||navigator.userActivation.hasBeenActive))toast(location.hash==="#aula-1"&&S.sec===3?(S.lang==="pt"?"Não foi possível tocar este áudio. Verifique a conexão e tente novamente.":"Couldn’t play this audio. Check your connection and try again."):t("audioErr"));break}
    if(i<(times||1)-1)await wait(600);
   }
  }finally{
@@ -889,7 +889,7 @@ async function playSeq(ids){
    const v=amVoice();let ok=false;
    if(S.voice==="auto"&&v&&(x.tts||x.am)){ok=await speakOnce(x.tts||x.am,v,false);if(!ok&&my===tok)ok=await fileOnce(id,false,my)}
    else{ok=await fileOnce(id,false,my);if(!ok&&my===tok&&v&&(x.tts||x.am))ok=await speakOnce(x.tts||x.am,v,false,my)}
-   if(!ok){if(my===tok)toast(t("audioErr"));return}
+   if(!ok){if(my===tok)toast(location.hash==="#aula-1"&&S.sec===3?(S.lang==="pt"?"Não foi possível tocar este áudio. Verifique a conexão e tente novamente.":"Couldn’t play this audio. Check your connection and try again."):t("audioErr"));return}
    await wait(450);
   }
  }finally{
@@ -988,16 +988,16 @@ const I={
  out:'<svg viewBox="0 0 24 24"><path d="M14 3h7v7h-2V6.4l-8.3 8.3-1.4-1.4L17.6 5H14zM5 5h6v2H5v12h12v-6h2v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/></svg>'
 };
 const gtl=x=>{const o=typeof x==="string"?(BY[x]||{am:""}):(x||{});const txt=o.am||o.tts||(BY[o.id]&&(BY[o.id].am||BY[o.id].tts))||"";return "https://translate.google.com/?sl=am&tl="+S.lang+"&text="+encodeURIComponent(txt)+"&op=translate"};
-function ctl(x,small){
+function ctl(x,small,showTranslate=true){
  const o=typeof x==="string"?(BY[x]||{id:x,am:""}):(x||{id:"",am:""});
  if(o.id&&!BY[o.id])BY[o.id]=o;
- return `<div class="ctl"><button class="ib p" type="button" data-a="play" data-id="${esc(o.id)}" aria-label="${t("play")}">${I.play}${small?"":t("play")}</button><button class="ib" type="button" data-a="slow" data-id="${esc(o.id)}" aria-label="${t("slow")}">${I.slow}${small?"":t("slow")}</button><button class="ib" type="button" data-a="rep" data-id="${esc(o.id)}" aria-label="${t("rep")}">${I.rep}${small?"":t("rep")}</button>${small?"":`<a class="ib" href="${gtl(o)}" target="_blank" rel="noopener" aria-label="${t("gt")}">${I.out}${t("gt")}</a>`}<button class="ib ${S.fav.includes(o.id)?"on":""}" type="button" data-a="fav" data-id="${esc(o.id)}" aria-label="${t("fav")}" aria-pressed="${S.fav.includes(o.id)}">${I.star}</button></div>`;
+ return `<div class="ctl"><button class="ib p" type="button" data-a="play" data-id="${esc(o.id)}" aria-label="${t("play")}">${I.play}${small?"":t("play")}</button><button class="ib" type="button" data-a="slow" data-id="${esc(o.id)}" aria-label="${t("slow")}">${I.slow}${small?"":t("slow")}</button><button class="ib" type="button" data-a="rep" data-id="${esc(o.id)}" aria-label="${t("rep")}">${I.rep}${small?"":t("rep")}</button>${small||!showTranslate?"":`<a class="ib" href="${gtl(o)}" target="_blank" rel="noopener" aria-label="${t("gt")}">${I.out}${t("gt")}</a>`}<button class="ib ${S.fav.includes(o.id)?"on":""}" type="button" data-a="fav" data-id="${esc(o.id)}" aria-label="${t("fav")}" aria-pressed="${S.fav.includes(o.id)}">${I.star}</button></div>`;
 }
 function coach(msg,audioId){
  return `<div class="coach"><img src="${MASCOT_SRC}" alt="Anbessa" width="46" height="46"><div style="flex:1"><p>${msg}</p></div>${audioId?`<button class="ib p" type="button" data-a="play" data-id="${esc(audioId)}" aria-label="${t("play")}">${I.play}</button>`:""}</div>`;
 }
-function card(x,cls){
- return `<div class="it ${cls||""}">${x.tag?`<span class="tag ${tagCls(x.tag)}">${esc(t(x.tag))}</span>`:""}<div class="am">${x.am}</div><div class="tr">${esc(x.tr)}</div>${pron(x)?`<div class="pr">${t("pron")}: <b>${esc(pron(x))}</b></div>`:""}${x.syl?`<div class="sy">${t("syl")}: <span>${x.syl}</span></div>`:""}<div class="mn">${esc(x[S.lang]||x.en||"")}</div>${ctl(x)}</div>`;
+function card(x,cls,showTranslate=true){
+ return `<div class="it ${cls||""}">${x.tag?`<span class="tag ${tagCls(x.tag)}">${esc(t(x.tag))}</span>`:""}<div class="am">${x.am}</div><div class="tr">${esc(x.tr)}</div>${pron(x)?`<div class="pr">${t("pron")}: <b>${esc(pron(x))}</b></div>`:""}${x.syl?`<div class="sy">${t("syl")}: <span>${x.syl}</span></div>`:""}<div class="mn">${esc(x[S.lang]||x.en||"")}</div>${ctl(x,false,showTranslate)}</div>`;
 }
 function sayingCard(x){
  return `<div class="it saying"><div class="badges"><span class="tag cat">${esc(catLabel(x.category))}</span>${x.tag?`<span class="tag ${tagCls(x.tag)}">${esc(t(x.tag))}</span>`:""}</div><div class="am">${x.am}</div><div class="tr">${esc(x.tr)}</div><div class="pr">${t("pron")}: <b>${esc(pron(x))}</b></div><div class="sy">${t("syl")}: <span>${x.syl}</span></div><div class="mn">${esc(x[S.lang])}</div><div class="lit">${t("literal")}: “${esc(litOf(x))}”</div><div class="ice-tip"><b>${t("missionTip")}:</b> ${esc(noteOf(x))}</div>${ctl(x)}</div>`;
@@ -1146,7 +1146,7 @@ function secBody(i){const D=DATA;
  case 0:return `<div class="box" style="max-width:680px;margin:0 auto 14px"><div class="small" style="font-weight:800;color:var(--gd);margin-bottom:8px">${S.lang==="pt"?"Tarefa 1 · Comece por aqui":"Task 1 · Start Right Here"}</div><div class="it" style="margin-bottom:14px"><div class="am">ሰላም</div><div class="tr">selam</div><div class="pr">${t("pron")}: <b>${S.lang==="pt"?"sâ-lam":"suh-lahm"}</b></div><div class="mn">${S.lang==="pt"?"Olá / Paz — sua primeira palavra em amárico":"Hello / Peace — your first Amharic word"}</div>${ctl(BY.g01,1)}</div><p class="tip">${S.lang==="pt"?"Leia da esquerda para a direita. Cada família tem sete ordens.":"Read left to right. Each basic family has seven orders."}</p><div id="w1"></div></div>`+`<details class="box" style="max-width:680px;margin:0 auto"><summary style="cursor:pointer;font-weight:700">${S.lang==="pt"?"Notas rápidas: Como funciona o Fidel":"Quick notes: How the Fidel script works"}</summary><div style="margin-top:10px">${L2(TX.warm)}</div></details>`;
  case 1:return L2(TX.fidel)+`<div class="fidel">${D.letters.slice(0,7).map((x,k)=>`<div><b class="am">${x.am}</b><small>${ord(k)} · ${x.tr.split(" ")[0]}</small><button class="ib p" type="button" data-a="play" data-id="${x.id}" aria-label="${t("play")} ${x.am}">${I.play}</button></div>`).join("")}</div>`+L2(TX.marks)+`<h3>${S.lang==="pt"?"As 7 formas, com áudio":"The 7 forms, with audio"}</h3><div class="grid">${D.letters.slice(0,7).map(x=>card(x)).join("")}</div><h3>${L2(TX.read)}</h3><div class="grid">${D.letters.slice(7).map(x=>card(x)).join("")}</div><div class="tip" style="text-align:center"><span class="am" style="font-size:40px">ሰ + ላ + ም = ሰላም</span><div>sä + la + m = <b>selam</b></div>${ctl(BY.g01)}</div>`+L2(TX.sounds);
  case 2:return `<p>${S.lang==="pt"?"Tudo o que você aprende hoje gira em torno de uma ideia: cumprimentar alguém. Cada galho é uma situação.":"Everything you learn today grows from one idea: greeting someone. Each branch is a situation."}</p><div class="box">${mindmap()}</div>`;
- case 3:return GROUPS.map(g=>`<h3>${L2(g[0])}</h3><div class="grid">${g[1].map(id=>card(BY[id])).join("")}</div>`).join("");
+ case 3:return GROUPS.map(g=>`<h3>${L2(g[0])}</h3><div class="grid">${g[1].map(id=>card(BY[id],undefined,false)).join("")}</div>`).join("");
  case 4:return L2(TX.gram)+`<div class="scroll"><table><tr><th>${S.lang==="pt"?"Para quem":"Who to"}</th><th>${S.lang==="pt"?"Frase":"Phrase"}</th><th></th></tr>${forms.map(f=>{const x=BY[f[0]];return `<tr><td><span class="tag ${f[3]}">${t(f[3])}</span></td><td><span class="am">እንዴት ${f[1]}<mark>${f[2]}</mark>?</span><br><span class="small mut">${esc(x.tr)} · ${esc(pron(x))}</span></td><td>${ctl(x,1)}</td></tr>`}).join("")}</table></div>`+L2(TX.gram2)+`<div class="grid">${["g12","g13","g15","g16","g20","g21","g23","g24"].map(id=>card(BY[id])).join("")}</div>`+L2(TX.gram3);
  case 5:return `<p>${L2(TX.dia)}</p><button class="btn y" type="button" id="pall">${I.play.replace("<svg",'<svg width="18" height="18" fill="currentColor"')} ${t("playAll")}</button><div class="chat" style="margin-top:14px">${D.dialogue.map(x=>`<div class="msg ${x.who}" data-line="${x.id}"><div class="who">${x.who==="A"?"Samuel":(S.lang==="pt"?"Dawit (visitante)":"Dawit (visitor)")}</div><div class="am">${x.am}</div><div class="small"><b>${esc(x.tr)}</b></div><div class="small mut">${t("pron")}: ${esc(pron(x))}</div><div class="small mut">${t("syl")}: <span class="am" style="font-weight:400">${x.syl}</span></div><div>${esc(x[S.lang])}</div>${ctl(x)}</div>`).join("")}</div>`;
  case 6:return `<p>${t("listenQ")}. ${S.lang==="pt"?"O áudio toca sozinho; toque em Ouvir para repetir.":"The audio plays by itself; tap Play to hear it again."}</p><div id="lq"></div>`;

@@ -25,7 +25,7 @@
  const pt=getLang()==="pt",tip=document.createElement("details");
  tip.className="study-hint";tip.style.cssText="margin:10px 0 0;text-align:left;font-size:14px;line-height:1.5";
  const title=document.createElement("summary");title.style.cssText="cursor:pointer;font-weight:750;padding:8px 0";
- title.textContent=pt?"🧠 Melhore sua memória":"🧠 Enhance your memory";
+ title.textContent=pt?"🧠 Melhore sua memória":"🧠 Memory Boost";
  const text=document.createElement("div");
  text.textContent=pt?"Diga a palavra em voz alta três vezes. A cada sílaba, dê um toque suave no pulso com dois dedos.":"Say the word out loud three times. Gently tap your wrist with two fingers on each syllable.";
  tip.append(title,text);for(const ev of ["click","keydown"])tip.addEventListener(ev,e=>e.stopPropagation());

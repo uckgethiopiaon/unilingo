@@ -1,5 +1,5 @@
 /* UniLingo PWA: versioned app shell; preserve previously downloaded media. */
-const CACHE_NAME = 'unilingo-v21';
+const CACHE_NAME = 'unilingo-v23';
 const APP_SCOPE = self.registration.scope;
 const INDEX_URL = new URL('index.html', APP_SCOPE).href;
 
@@ -80,7 +80,7 @@ const SHELL_ASSETS = CORE_ASSETS.filter(asset =>
 );
 // Recovery must never repopulate an evicted cache with a different release.
 const SHELL_INTEGRITY = {
-  "./index.html": "sha256-eUaTV2RTgUGkT8C45mcgGh2umcyrtgd1uZC0Fn9pszw=",
+  "./index.html": "sha256-MRGK2ZoNDD6GG0p8yYJiLKHxdWcN4+fof92cd4eG5cg=",
   "./legal-credits.html": "sha256-r3FcrB1XhQwex4ZCuNpmn3vMMq432D9Q+3FUZ5Wgdvc=",
   "./picture-match.js": "sha256-7T4seXLjd1kbLHi0AD0XgAr1y5ywaJ0lwDlrozboNag=",
   "./word-grid.js": "sha256-TQK7ciKqYbHVuPOJcfe/Y/Oc+faYjlOeVfvM6c3tPLI=",
@@ -107,7 +107,7 @@ const SHELL_INTEGRITY = {
   "./wave2-fidel-draw.js": "sha256-F+BYsvSzOWOIR8tt3oSwq9q1ZQAAIdoS/1a+1IX1gbY=",
   "./wave2-team-league.js": "sha256-Amqhk3FvuDfwjh5ma9SmRKyuFHHYLPfPyd9CvGPDws0=",
   "./wave2-install-qr.js": "sha256-sFZd6jVw8qXd/qVBKLrjzqfxMd1G9xqMecRkE5LIVCY=",
-  "./wave3-nlp-gamma.js": "sha256-26FYVXhuve02jvEwLIAPbZF91FR3kJiuXIqf6eSLWzA=",
+  "./wave3-nlp-gamma.js": "sha256-+XsAmOloI+Yq4HGx7JO6f1iVEMvhvBOrHxOTB8SNqBw=",
   "./wave3-commute-stories.js": "sha256-4jbuIhYef6a79go8pxo8ch9Pk+aginTxmOvMwYbRMZI=",
   "./wave9-local-mic.js": "sha256-W2iwHGFh/m1qw8p9+F9XYpdgqaYbVVsl5PgXHf2uMDA=",
   "./wave3-visuals-mnemonics.js": "sha256-yvlUsAu2fwFCDpf9fcwbTl3sNBuIBaoroUHCO3u56eE=",
@@ -130,7 +130,7 @@ const SHELL_INTEGRITY = {
   "./wave11-pastor-level3.js": "sha256-G9jXdsqZywfgrys2chKFS0kE9dmnUxOmoXnJpJC3wdY=",
   "./wave12-flashquest.js": "sha256-Y0HGlOJdBDKZS8R+I6Qcy5APKINtu1toFtENIGiBRsc=",
   "./phone-music.js": "sha256-oZdgPYeUPUTCFMg939Fwz7gBTyrsw+aMSvWiWA3IEUY=",
-  "./fidel-trail.js": "sha256-vs/7y/ikD/x+HxZvbFMpKIcHrigRoG9Q6nZJYg7pQJg=",
+  "./fidel-trail.js": "sha256-n8y8jc+W5UXF8/jl142rvNxV0QtQucsqvqAXWthHW4I=",
   "./journey.js": "sha256-XlETrcKXwgd3iqv19AvruzLxWSBMJT3EzqzQAcXnHNQ=",
   "./journey.css": "sha256-gZrgnwO2Of5mPN2qQKWIjkPJeg3zKRIpqBa09hgLKSY="
 };

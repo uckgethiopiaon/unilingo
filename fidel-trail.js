@@ -42,7 +42,8 @@ const cards=rows.flatMap((r,g)=>r[2].split('\n').map(line=>{
 }));
 const groups=rows.map((_,i)=>cards.filter(c=>c.g===i).map(c=>c.base));
 const family=new Map(cards.flatMap(c=>c.forms.map(f=>[f,c])));
-const t=(en,pt)=>S.lang==='pt'?pt:en;
+const ST=()=>(window.UniLingo&&window.UniLingo.state)||{lang:'pt'};
+const t=(en,pt)=>ST().lang==='pt'?pt:en;
 const sounds={'ለ':'l1','ሉ':'l2','ሊ':'l3','ላ':'l4','ሌ':'l5','ል':'l6','ሎ':'l7','ሰ':'s1','መ':'m1','ም':'m6'};
 const phon=(a,i)=>a.c+((!i&&'ሀሐኀአዐ'.includes(a.base))?'a':['ä','u','i','a','e','ɨ','o'][i]);
 const shuffle=x=>{let v=x.slice();for(let i=v.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[v[i],v[j]]=[v[j],v[i]]}return v};
@@ -59,7 +60,7 @@ style.textContent=`
 document.head.append(style);
 function link(){return '<a class="ftlink" href="#fidel-trail">🧭 '+t('Fidel Trail · Side quest','Trilha Fidel · Missão extra')+' · +XP →</a>'}
 function open(app,main){
- const owner=S, d=owner.fidelTrail??={};
+ const owner=ST(), d=owner.fidelTrail??={};
  const valid=(arr,test)=>[...new Set(Array.isArray(arr)?arr.filter(test):[])];
  d.known=valid(d.known,f=>family.get(f)?.base===f&&family.has(f));
  d.orders=valid(d.orders,f=>family.has(f));
@@ -72,13 +73,13 @@ function open(app,main){
  let chain=0;
  app.innerHTML='<section class="ft"><div class="rail"><a href="#inicio">‹ '+t('Map','Mapa')+'</a><b>ፊደል · '+(main?t('Level 1','Nível 1'):t('Side quest','Missão extra'))+'</b><button id="trailMap">🧭 '+t('Trail','Trilha')+'</button></div><div id="guide"></div><div id="stage"></div></section>';
  const stage=app.querySelector('#stage');
- mascot=window.UniLingoAnbessaReaction.mount(app.querySelector('#guide'),{lang:S.lang,src:window.UniLingo.MASCOT_SRC});
- const btn=(txt,fn,cls='')=>{const b=document.createElement('button');b.type='button';b.className=cls;b.innerHTML=txt;b.onclick=e=>{if(S===owner&&stage.isConnected)fn(e)};return b};
+ mascot=window.UniLingoAnbessaReaction.mount(app.querySelector('#guide'),{lang:ST().lang,src:window.UniLingo.MASCOT_SRC});
+ const btn=(txt,fn,cls='')=>{const b=document.createElement('button');b.type='button';b.className=cls;b.innerHTML=txt;b.onclick=e=>{if(ST()===owner&&stage.isConnected)fn(e)};return b};
  const add=(...args)=>stage.append(btn(...args));
  const show=html=>{stage.innerHTML=html;window.scrollTo(0,0)};
  const tiles=()=>{let x=document.createElement('div');x.className='tiles';stage.append(x);return x};
  const bar=()=>'<small>'+t('Shapes','Formas')+' '+d.known.length+'/33 · '+t('Orders','Ordens')+' '+d.orders.length+'/231</small><progress value="'+(d.known.length+d.orders.length)+'" max="264"></progress>';
- const name=g=>rows[g][S.lang==='pt'?1:0];
+ const name=g=>rows[g][ST().lang==='pt'?1:0];
  function map(){
   stopActiveAudio(); const a=next();
   show('<h2>'+t('The Fidel Trail','A trilha Fidel')+'</h2>'+bar());
@@ -102,7 +103,7 @@ function open(app,main){
    const voice=amVoice();
    if(voice){
     const playing=playSpeech(f,{voice}),token=tok;
-    if(await playing||token!==tok||!b.isConnected||S!==owner)return;
+    if(await playing||token!==tok||!b.isConnected||ST()!==owner)return;
    }
    toast(t('Amharic voice unavailable. Use the sound guide.','Voz amárica indisponível. Use o guia.'));
   });
@@ -156,8 +157,8 @@ function open(app,main){
   add(t('Open the scroll →','Abrir o pergaminho →'),()=>{
    show('');const host=document.createElement('div');stage.append(host);
    let solved=false;
-   const active=()=>!solved&&S===owner&&host.isConnected;
-   window.UniLingoScrollLock.mount(host,{word:'ሰላም',clue:{en:'Hello • sä + la + m',pt:'Olá • sä + la + m'},lang:S.lang,
+   const active=()=>!solved&&ST()===owner&&host.isConnected;
+   window.UniLingoScrollLock.mount(host,{word:'ሰላም',clue:{en:'Hello • sä + la + m',pt:'Olá • sä + la + m'},lang:ST().lang,
     onFeedback:k=>{if(active())mascot.react(k==='miss'?'bummed':'success')},
     onComplete:()=>{if(!active())return;solved=true;gain(10);show('<h2>ሰላም · +10 XP</h2>');add('🧭 '+t('Trail','Trilha'),map,'go')}});
   },'go');
