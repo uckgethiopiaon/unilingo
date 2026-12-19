@@ -73,7 +73,7 @@
     curso: ["Curso 33 Lições", "33-Lesson Course"],
     biblia: ["Bíblia no Púlpito", "Pulpit & Bible"],
     "8020": ["Gramática & Raízes", "Grammar & Roots"],
-    tradecraft: ["Tradecraft & Ulpan", "Tradecraft & Ulpan"],
+    tradecraft: ["Tradecraft", "Tradecraft"],
     desenhar: ["Desenhar Fidel", "Fidel Tracing"],
     quem: ["Quiz: Quem é?", "Who Is This? Quiz"],
     vocab500: ["Palavras em Amárico", "Amharic Words"],

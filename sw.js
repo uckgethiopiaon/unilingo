@@ -1,5 +1,5 @@
 /* UniLingo PWA: versioned app shell; preserve previously downloaded media. */
-const CACHE_NAME = 'unilingo-v20';
+const CACHE_NAME = 'unilingo-v21';
 const APP_SCOPE = self.registration.scope;
 const INDEX_URL = new URL('index.html', APP_SCOPE).href;
 
@@ -80,7 +80,7 @@ const SHELL_ASSETS = CORE_ASSETS.filter(asset =>
 );
 // Recovery must never repopulate an evicted cache with a different release.
 const SHELL_INTEGRITY = {
-  "./index.html": "sha256-tqNavT+DWzB7PKiTQq0bEkvbYaJ/M8MGJCp1VnM8mlI=",
+  "./index.html": "sha256-eUaTV2RTgUGkT8C45mcgGh2umcyrtgd1uZC0Fn9pszw=",
   "./legal-credits.html": "sha256-r3FcrB1XhQwex4ZCuNpmn3vMMq432D9Q+3FUZ5Wgdvc=",
   "./picture-match.js": "sha256-7T4seXLjd1kbLHi0AD0XgAr1y5ywaJ0lwDlrozboNag=",
   "./word-grid.js": "sha256-TQK7ciKqYbHVuPOJcfe/Y/Oc+faYjlOeVfvM6c3tPLI=",
@@ -105,7 +105,7 @@ const SHELL_INTEGRITY = {
   "./wave2-pulpit-8020.js": "sha256-FfYZYltB4w9ROu/DlJFxRPLN7Yh/VbE2FPGm53wt8Xc=",
   "./wave2-tradecraft.js": "sha256-KUzB/sLmarnNztbMjVsYlGW99eFFi8c3mGEOLbRy8i0=",
   "./wave2-fidel-draw.js": "sha256-F+BYsvSzOWOIR8tt3oSwq9q1ZQAAIdoS/1a+1IX1gbY=",
-  "./wave2-team-league.js": "sha256-4ukCR91x6PENbFmsfB2i9/Vcujsez3Q9lLLTc9HbWQc=",
+  "./wave2-team-league.js": "sha256-Amqhk3FvuDfwjh5ma9SmRKyuFHHYLPfPyd9CvGPDws0=",
   "./wave2-install-qr.js": "sha256-sFZd6jVw8qXd/qVBKLrjzqfxMd1G9xqMecRkE5LIVCY=",
   "./wave3-nlp-gamma.js": "sha256-26FYVXhuve02jvEwLIAPbZF91FR3kJiuXIqf6eSLWzA=",
   "./wave3-commute-stories.js": "sha256-4jbuIhYef6a79go8pxo8ch9Pk+aginTxmOvMwYbRMZI=",
@@ -113,7 +113,7 @@ const SHELL_INTEGRITY = {
   "./wave3-visuals-mnemonics.js": "sha256-yvlUsAu2fwFCDpf9fcwbTl3sNBuIBaoroUHCO3u56eE=",
   "./wave3-auth-gate.js": "sha256-O5YnyGdJjJ7AkUaO65yAX+b1o9bXVDzjVTd4h77ylz4=",
   "./wave8-curriculum-context.js": "sha256-ZaukY7k8ATBHTSjps95dstH9eTJNxZ/+mzM/XTHA/Fc=",
-  "./wave4-course33.js": "sha256-78f3fYLKNy7k0yAXiZImj5DZEKA129LhiCY9Thn9L94=",
+  "./wave4-course33.js": "sha256-0XsnYtYQkVKGgoelzwz5qARcjoS+2G6a/hDn6uvOMm4=",
   "./wave4-who-is-this.js": "sha256-MUy8scGEo2vZjCnk9Ai1U3Q9A5N8r771FA49jG0uwzk=",
   "./wave5-vocab500.js": "sha256-7lR3IQyp9XggvJCc6MFVsHINnp8SusjU6nJ6JBde6N4=",
   "./wave8-culture-cards.js": "sha256-y+oxxQaLf+ZxpprDA07TMUnkkEgL9gYJLfXRM1HinXI=",
