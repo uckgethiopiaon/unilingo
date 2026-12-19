@@ -198,7 +198,7 @@
   const selected = new Map();
   let lastShown="";
   const enc = s => String(s??"").replace(/[&<>"']/g,x=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"})[x]);
-  const reduce = () => Boolean(window.matchMedia?.("(prefers-reduced-motion: reduce)").matches);
+  const reduce = () => document.documentElement.classList.contains("lean") || Boolean(window.matchMedia?.("(prefers-reduced-motion: reduce)").matches);
   const CSS = [
     ".ul-arrival{border:1px solid var(--line,#d9ded2);border-radius:18px;overflow:hidden;background:var(--card,#fff);margin:12px 0 8px;color:var(--ink,#1b2621)}",
     ".ul-arrival-head,.ul-arrival-foot{padding:10px 12px}.ul-arrival-head{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}",
@@ -274,7 +274,7 @@
     updateControl();
     if(!document.documentElement.classList.contains("ul-auth-locked")&&lastShown!==el.dataset.arrivalKey){
       lastShown=el.dataset.arrivalKey;
-      if(arriving)setTimeout(()=>{if(el.isConnected&&lastShown===el.dataset.arrivalKey)play();},630);
+      if(arriving)setTimeout(()=>{if(el.isConnected&&lastShown===el.dataset.arrivalKey)play();},reduce()?0:2730);
       else play();
     }
     el.addEventListener("click",e=>{

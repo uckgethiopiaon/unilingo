@@ -16,10 +16,8 @@
   let activeTab = "all"; // "all" | "league" | "quests" | "anki"
   let ankiFlipped = false;
   let ankiCurrentId = null;
-  let editingMemberId = null;
-  let lastGeneratedCode = "";
-  let syncInFlight = false;
-  let syncStatus = { kind: "", msg: "", at: 0 };
+
+
 
   const DAY_MS = 24 * 60 * 60 * 1000;
 
@@ -82,7 +80,7 @@
     commute: ["Modo Trânsito (Áudio)", "Commute Audio"],
     cloze: ["Modo Cloze", "Cloze Trainer"],
     historias: ["Histórias em Amárico", "Amharic Stories"],
-    mnemonicos: ["Âncoras de Memória", "Memory Anchors"],
+    mnemonicos: ["Mnemônicas", "Mnemonics"],
     avatar: ["Estúdio de Avatar", "Avatar Studio"],
     praticar: ["Central de Prática", "Practice Hub"],
     revisar: ["Revisão & Ajustes", "Review & Settings"],
@@ -216,8 +214,7 @@
     );
   }
 
-  function weekKey() {
-    const d = new Date();
+  function weekKey(d = new Date()) {
     const tmp = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
     const dayNum = tmp.getUTCDay() || 7;
     tmp.setUTCDate(tmp.getUTCDate() + 4 - dayNum);
@@ -232,7 +229,7 @@
       title: "Liga da Equipe, Missões & Revisão Espaçada",
       sub: "Veja em qual lição cada missionário está, acompanhe o ranking semanal, conclua missões diárias e domine palavras difíceis com revisão espaçada.",
       coach:
-        "Anbessa diz: <b>ድር ቢያብር አንበሳ ያስር</b> — “Quando teias se unem, amarram até um leão!” Veja onde cada colega está no curso de 33 lições e sincronize via WhatsApp.",
+        "Anbessa diz: <b>ድር ቢያብር አንበሳ ያስር</b> — “Quando teias se unem, amarram até um leão!” Veja onde cada colega está no curso de 33 lições.",
       tabAll: "Painel Geral",
       tabLeague: "Liga da Equipe",
       tabQuests: "Missões & Gelo",
@@ -267,55 +264,14 @@
       profileSaved: "Perfil atualizado na liga!",
       needMyName: "Informe seu nome no perfil.",
       invalidEmail: "Informe um e-mail válido (ex.: nome@gmail.com).",
-      cloudSyncH: "Sincronização na Nuvem (Google Sheets)",
-      cloudSyncSub: "Conecte a URL do Web App do Google Apps Script para sincronizar ranking e lições automaticamente entre aparelhos.",
-      cloudUrlPh: "https://script.google.com/macros/s/.../exec",
-      saveUrlBtn: "Salvar URL",
-      syncNowBtn: "Sincronizar Agora",
-      syncingBtn: "Sincronizando...",
-      urlSaved: "URL de sincronização salva!",
-      urlCleared: "URL de sincronização removida.",
-      urlBad: "Informe uma URL HTTPS válida do Apps Script.",
-      needSyncUrl: "Configure a URL do Web App na nuvem primeiro.",
+      needSyncUrl: "Atualizações indisponíveis.",
       needEmailSync: "Adicione um e-mail válido no seu Perfil abaixo para enviar seu progresso à nuvem.",
       syncPushOk: "Progresso enviado e ranking atualizado!",
       syncPullOk: "Ranking da nuvem atualizado!",
       syncErr: "Não foi possível sincronizar agora. Verifique a conexão e a URL.",
-      syncBlocked: "Sincronização bloqueada — reimplante o Web App no Apps Script com acesso 'Qualquer pessoa'.",
-      cloudConnected: "Nuvem conectada",
-      cloudNotSet: "Nuvem não configurada",
-      syncH: "Sincronização Manual (WhatsApp / Telegram)",
-      syncAutoNote:
-        "💡 Use a sincronização na nuvem acima para atualizar o ranking automaticamente, ou copie/importe códigos UNILINGO:... offline pelo WhatsApp.",
-      copyCode: "Copiar Meu Código de Progresso",
-      codeCopied: "Código copiado (com sua lição atual)! Cole no WhatsApp ou Telegram da equipe.",
-      codeReady: "Seu código pronto para enviar:",
-      importCodeH: "Importar Código de Colega",
-      importPh: "Cole aqui o código UNILINGO:... enviado por um pastor ou missionário",
-      importBtn: "Importar Código",
-      importOk: "Colega atualizado no ranking e no mapa!",
-      importBad: "Código inválido. Peça para copiar o texto começando com UNILINGO:",
-      exportCsv: "Exportar CSV da Equipe",
-      csvDone: "Relatório CSV da equipe baixado!",
-      clearDemo: "Limpar Exemplos",
-      restoreDemo: "Restaurar Exemplos",
-      demoCleared: "Exemplos removidos. Adicione sua equipe real ou importe códigos!",
-      demoRestored: "Exemplos da equipe restaurados.",
-      addFormH: "Adicionar ou Atualizar Colega Manualmente",
-      editFormH: "Editando Colega",
+      syncBlocked: "Atualizações indisponíveis.",
       fName: "Nome",
       fRole: "Base / Cidade",
-      fWxp: "XP Semanal",
-      fStreak: "Sequência (dias)",
-      fLevels: "Lições Concluídas (0–33)",
-      fCurLesson: "Lição Atual no Mapa (1–33)",
-      addBtn: "Salvar na Liga",
-      cancelEdit: "Cancelar",
-      memberSaved: "Colega salvo na liga!",
-      memberRemoved: "Colega removido da liga.",
-      needName: "Informe o nome do colega.",
-      edit: "Editar",
-      remove: "Remover",
       questsH: "Missões Diárias",
       questsSub: "Rastreadas automaticamente pelo seu uso real do UniLingo hoje.",
       q1Title: "XP de Hoje",
@@ -375,7 +331,7 @@
       title: "Team Cohort League, Quests & Spaced Review",
       sub: "See exactly which lesson every missionary is on, track weekly XP rankings, finish daily quests, and master tricky words with spaced review.",
       coach:
-        "Anbessa says: <b>ድር ቢያብር አንበሳ ያስር</b> — “When spider webs unite, they can tie up a lion!” See where everyone is across all 33 lessons and sync via WhatsApp.",
+        "Anbessa says: <b>ድር ቢያብር አንበሳ ያስር</b> — “When spider webs unite, they can tie up a lion!” See where everyone is across all 33 lessons.",
       tabAll: "Overview",
       tabLeague: "Team League",
       tabQuests: "Quests & Freeze",
@@ -410,55 +366,14 @@
       profileSaved: "Your league profile was updated!",
       needMyName: "Please enter your name in your profile.",
       invalidEmail: "Please enter a valid email (e.g. name@gmail.com).",
-      cloudSyncH: "Cloud Leaderboard Sync (Google Sheets)",
-      cloudSyncSub: "Connect your Google Apps Script Web App URL to sync rankings and live lessons automatically across devices.",
-      cloudUrlPh: "https://script.google.com/macros/s/.../exec",
-      saveUrlBtn: "Save URL",
-      syncNowBtn: "Sync Now",
-      syncingBtn: "Syncing...",
-      urlSaved: "Sync URL saved!",
-      urlCleared: "Sync URL cleared.",
-      urlBad: "Please enter a valid HTTPS Apps Script URL.",
-      needSyncUrl: "Configure the Cloud Web App URL first.",
+      needSyncUrl: "Team updates are unavailable.",
       needEmailSync: "Add a valid email in Your Profile below before pushing to the cloud.",
       syncPushOk: "Progress pushed and leaderboard updated!",
       syncPullOk: "Cloud leaderboard refreshed!",
       syncErr: "Could not sync right now. Check your connection and Web App URL.",
-      syncBlocked: "Sync blocked — redeploy Apps Script Web App with 'Anyone' access.",
-      cloudConnected: "Cloud connected",
-      cloudNotSet: "Cloud not configured",
-      syncH: "Manual Device Sync (WhatsApp / Telegram)",
-      syncAutoNote:
-        "💡 Use Cloud Sync above for automatic real-time updates, or copy/import UNILINGO:... codes offline via WhatsApp.",
-      copyCode: "Copy My Progress Code",
-      codeCopied: "Progress code copied (with your live lesson)! Paste it in your team WhatsApp or Telegram.",
-      codeReady: "Your shareable progress code:",
-      importCodeH: "Import Teammate Code",
-      importPh: "Paste a teammate's UNILINGO:... code here",
-      importBtn: "Import Code",
-      importOk: "Teammate updated on leaderboard & 33-lesson map!",
-      importBad: "Invalid code. Ask your teammate to copy the text starting with UNILINGO:",
-      exportCsv: "Export Team CSV",
-      csvDone: "Team CSV report downloaded!",
-      clearDemo: "Clear Demo Team",
-      restoreDemo: "Restore Demo Team",
-      demoCleared: "Demo slots cleared. Add your real teammates or import their codes!",
-      demoRestored: "Sample demo teammates restored.",
-      addFormH: "Add or Update Teammate Manually",
-      editFormH: "Editing Teammate",
+      syncBlocked: "Team updates are unavailable.",
       fName: "Name",
       fRole: "Campus / City",
-      fWxp: "Weekly XP",
-      fStreak: "Streak (days)",
-      fLevels: "Completed Lessons (0–33)",
-      fCurLesson: "Current Lesson on Map (1–33)",
-      addBtn: "Save to League",
-      cancelEdit: "Cancel",
-      memberSaved: "Teammate saved to the league!",
-      memberRemoved: "Teammate removed.",
-      needName: "Please enter a teammate name.",
-      edit: "Edit",
-      remove: "Remove",
       questsH: "Daily Quests",
       questsSub: "Tracked dynamically from your real UniLingo study activity today.",
       q1Title: "XP Today",
@@ -535,7 +450,8 @@
   function writeJSON(key, val) {
     try {
       localStorage.setItem(key, JSON.stringify(val));
-    } catch (e) {}
+      return true;
+    } catch (e) {return false}
   }
 
   /* ---------- Activity Tracker (Daily Quests & Weekly XP) ---------- */
@@ -545,41 +461,26 @@
     const td = todayKey();
     const wk = weekKey();
     let act = readJSON(ACT_KEY, null);
-    if (!act || typeof act !== "object") {
-      act = {
-        date: td,
-        week: wk,
-        lastKnownXp: S.xp || 0,
-        todayXp: S.last === td ? Math.min(S.xp || 0, 30) : 0,
-        weekXp: S.xp || 0,
-        audioCards: 0,
-        quizFidel: 0,
-        claimed: {},
-      };
-    }
+    if (!act || typeof act !== "object" || Array.isArray(act)) act = {};
     if (act.date !== td) {
       act.date = td;
-      act.todayXp = 0;
       act.audioCards = 0;
       act.quizFidel = 0;
       act.claimed = {};
     }
-    if (act.week !== wk) {
-      act.week = wk;
-      act.weekXp = act.todayXp || 0;
-    }
-    const curXp = Number(S.xp || 0);
-    if (typeof act.lastKnownXp !== "number") act.lastKnownXp = curXp;
-    if (curXp > act.lastKnownXp) {
-      const delta = curXp - act.lastKnownXp;
-      act.todayXp += delta;
-      act.weekXp += delta;
-      act.lastKnownXp = curXp;
-    } else if (curXp < act.lastKnownXp) {
-      act.lastKnownXp = curXp;
-      act.todayXp = curXp;
-      act.weekXp = curXp;
-    }
+    // Derive dated XP from the source ledger, not lifetime XP deltas.
+    // Older undated scores remain in lifetime XP but cannot be attributed to this week.
+    const ledger = S.act && typeof S.act === "object" ? S.act : {};
+    const xpFor = row => Math.max(0, Number(row?.xp) || 0);
+    const total = Math.max(0, Number(S.xp) || 0);
+    act.week = wk;
+    act.todayXp = Math.min(total, xpFor(ledger[td]));
+    act.weekXp = Math.min(total, Object.entries(ledger).reduce((sum,[key,row]) => {
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(key) || key > td) return sum;
+      const date = new Date(key + "T12:00:00");
+      return Number.isFinite(date.getTime()) && weekKey(date) === wk ? sum + xpFor(row) : sum;
+    },0));
+    act.lastKnownXp = total;
     writeJSON(ACT_KEY, act);
     return act;
   }
@@ -626,7 +527,7 @@
   }
 
   /* ---------- Team Cohort Storage & Tier Logic (Real Members Only) ---------- */
-  const DEMO_MEMBERS = [];
+
 
   function normalizeEmail(raw) {
     return String(raw || "").trim().toLowerCase();
@@ -708,7 +609,7 @@
   }
 
   function saveTeam(data) {
-    writeJSON(TEAM_KEY, data);
+    return writeJSON(TEAM_KEY, data);
   }
 
   function getTier(weeklyXp) {
@@ -746,10 +647,7 @@
           Math.min(1, (S.xp || 0) / 300) * 15
       )
     );
-    const weeklyXp = Math.max(
-      Number(act.weekXp || 0),
-      Math.min(Number(S.xp || 0), Number(act.weekXp || 0) || Number(S.xp || 0))
-    );
+    const weeklyXp = Math.max(0, Math.min(Number(S.xp || 0), Number(act.weekXp || 0)));
     const ln = Math.max(1, Math.min(33, Number(loc.lessonNum || 1)));
     const rawName = String((active && active.name) || (team.me && team.me.name) || "").trim();
     const rawRole = String((active && active.role != null ? active.role : team.me && team.me.role) || "").trim();
@@ -969,7 +867,7 @@
   function refreshEquipeViewIfOpen() {
     if (typeof location !== "undefined" && location.hash === "#equipe") {
       const app = document.getElementById("app");
-      if (app) rerender();
+      if (app && !app.querySelector("#eq-me-form:focus-within")) rerender();
     }
   }
 
@@ -995,7 +893,7 @@
   }
 
   function finishSyncError(errMsg, opts, fallbackErr) {
-    syncStatus = { kind: "err", msg: errMsg, at: Date.now() };
+
     if ((!opts || !opts.silent) && window.UniLingo && window.UniLingo.toast) {
       window.UniLingo.toast(errMsg);
     }
@@ -1004,6 +902,7 @@
 
   async function syncPush(opts) {
     const options = opts || {};
+    const owner=getActiveAccount()?.id;
     const U = window.UniLingo;
     const url = getSyncUrl();
     if (!url) {
@@ -1040,7 +939,6 @@
       avatarGender: me.avatarGender || "female",
     };
 
-    syncInFlight = true;
     if (!options.skipRerender) refreshEquipeViewIfOpen();
     try {
       const res = await fetch(url, {
@@ -1049,9 +947,10 @@
         body: JSON.stringify(payload),
       });
       const data = await parseSyncResponse(res);
+      if(getActiveAccount()?.id!==owner || getSyncUrl()!==url)return {ok:false,error:"profile_changed"};
       if (data && data.ok) {
         if (Array.isArray(data.members)) mergeRemoteMembers(data.members);
-        syncStatus = { kind: "ok", msg: L("syncPushOk"), at: Date.now() };
+
         if (!options.silent && U && U.toast) U.toast(L("syncPushOk"));
         return data;
       }
@@ -1061,13 +960,14 @@
     } catch (err) {
       return finishSyncError(L("syncErr"), options, String(err && err.message ? err.message : err));
     } finally {
-      syncInFlight = false;
+
       if (!options.skipRerender) refreshEquipeViewIfOpen();
     }
   }
 
   async function syncPull(opts) {
     const options = opts || {};
+    const owner=getActiveAccount()?.id;
     const U = window.UniLingo;
     const url = getSyncUrl();
     if (!url) {
@@ -1080,14 +980,14 @@
       ? url + (url.includes("?") ? "&" : "?") + "email=" + encodeURIComponent(email)
       : url;
 
-    syncInFlight = true;
     if (!options.skipRerender) refreshEquipeViewIfOpen();
     try {
       const res = await fetch(reqUrl, { method: "GET" });
       const data = await parseSyncResponse(res);
+      if(getActiveAccount()?.id!==owner || getSyncUrl()!==url)return {ok:false,error:"profile_changed"};
       if (data && data.ok && Array.isArray(data.members)) {
         mergeRemoteMembers(data.members);
-        syncStatus = { kind: "ok", msg: L("syncPullOk"), at: Date.now() };
+
         if (!options.silent && U && U.toast) U.toast(L("syncPullOk"));
         return data;
       }
@@ -1097,7 +997,7 @@
     } catch (err) {
       return finishSyncError(L("syncErr"), options, String(err && err.message ? err.message : err));
     } finally {
-      syncInFlight = false;
+
       if (!options.skipRerender) refreshEquipeViewIfOpen();
     }
   }
@@ -1107,6 +1007,7 @@
     const me = computeMyStats();
     if (isValidEmail(me.email)) {
       const pushRes = await syncPush(Object.assign({}, options, { skipRerender: true }));
+      if(pushRes?.error==="profile_changed")return pushRes;
       if (pushRes && pushRes.ok && Array.isArray(pushRes.members)) {
         refreshEquipeViewIfOpen();
         return pushRes;
@@ -1115,114 +1016,7 @@
     return syncPull(options);
   }
 
-  /* ---------- Cross-Device Sync Code (Base64 UTF-8, v2 with loc & lessonNum) ---------- */
-  function encodeSyncCode() {
-    const me = computeMyStats();
-    const payload = {
-      v: 2,
-      n: me.name.slice(0, 32),
-      r: (me.role || "").slice(0, 32),
-      xp: me.totalXp,
-      wxp: me.weeklyXp,
-      st: me.streak,
-      lv: me.doneCount,
-      ln: me.lessonNum,
-      loc: String(me.loc || "").slice(0, 48),
-      lh: String(me.locHash || lessonHref(me.lessonNum)).slice(0, 24),
-      rd: me.readiness,
-      ts: Date.now(),
-    };
-    const json = JSON.stringify(payload);
-    const bytes = encodeURIComponent(json).replace(/%([0-9A-F]{2})/g, (_, p1) =>
-      String.fromCharCode(parseInt(p1, 16))
-    );
-    return "UNILINGO:" + btoa(bytes);
-  }
 
-  function decodeSyncCode(raw) {
-    if (!raw || typeof raw !== "string") return null;
-    const match = raw.match(/UNILINGO:([A-Za-z0-9+/=_-]+)/);
-    if (!match) return null;
-    try {
-      const b64 = match[1].replace(/-/g, "+").replace(/_/g, "/");
-      const bin = atob(b64);
-      const pct = Array.prototype.map
-        .call(bin, (c) => "%" + ("00" + c.charCodeAt(0).toString(16)).slice(-2))
-        .join("");
-      const obj = JSON.parse(decodeURIComponent(pct));
-      if (!obj || typeof obj !== "object" || !obj.n) return null;
-      const doneCount = Math.max(0, Math.min(33, Math.round(Number(obj.lv || 0))));
-      const lessonNum = Math.max(
-        1,
-        Math.min(33, Math.round(Number(obj.ln || (doneCount < 33 ? doneCount + 1 : 33))))
-      );
-      return {
-        name: String(obj.n).trim().slice(0, 40),
-        role: String(obj.r || "").trim().slice(0, 40),
-        totalXp: Math.max(0, Math.round(Number(obj.xp || 0))),
-        weeklyXp: Math.max(0, Math.round(Number(obj.wxp != null ? obj.wxp : obj.xp || 0))),
-        streak: Math.max(0, Math.round(Number(obj.st || 0))),
-        doneCount,
-        lessonNum,
-        loc: obj.loc ? String(obj.loc).trim().slice(0, 60) : "",
-        locHash: obj.lh && /^#[a-z0-9-]+$/i.test(obj.lh) ? obj.lh : lessonHref(lessonNum),
-        readiness:
-          obj.rd != null ? Math.max(0, Math.min(100, Math.round(Number(obj.rd)))) : undefined,
-        syncedAt: Number(obj.ts || Date.now()),
-      };
-    } catch (e) {
-      return null;
-    }
-  }
-
-  function exportTeamCSV() {
-    const roster = getRankedRoster();
-    const q = (v) => '"' + String(v == null ? "" : v).replace(/"/g, '""') + '"';
-    const header = [
-      "Rank",
-      "Name",
-      "Role",
-      "League_Tier",
-      "Weekly_XP",
-      "Total_XP",
-      "Streak_Days",
-      "Lessons_Completed",
-      "Current_Lesson_Num",
-      "Current_Location",
-      "Readiness_Pct",
-      "Source",
-      "Last_Updated",
-    ].join(",");
-    const rows = roster.map((m) =>
-      [
-        m.rank,
-        q(m.name),
-        q(m.role),
-        q(m.tier.label),
-        m.weeklyXp,
-        m.totalXp,
-        m.streak,
-        m.doneCount,
-        m.lessonNum,
-        q(m.loc),
-        m.readiness,
-        m.isMe ? "You" : m.demo ? "Demo" : m.syncedAt ? "SyncedCode" : "Manual",
-        m.syncedAt ? new Date(m.syncedAt).toISOString().slice(0, 16) : "",
-      ].join(",")
-    );
-    const csv = "\uFEFF" + [header, ...rows].join("\n");
-    const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = "unilingo-team-report-" + todayKey() + ".csv";
-    document.body.appendChild(a);
-    a.click();
-    setTimeout(() => {
-      URL.revokeObjectURL(url);
-      a.remove();
-    }, 300);
-  }
 
   /* ---------- Spaced Repetition (SM-2) ---------- */
   const STARTER_IDS = [
@@ -1557,9 +1351,6 @@
   /* ---------- Render Sub-Sections ---------- */
   function renderLeaguePanel(U, roster, team) {
     const esc = U.esc;
-    const editTarget = editingMemberId
-      ? team.members.find((m) => m.id === editingMemberId)
-      : null;
 
     return `
       <section class="eq-panel" aria-label="${esc(L("leagueH"))}">
@@ -1569,7 +1360,6 @@
             <p class="eq-panel-sub">${esc(L("leagueSub"))}</p>
           </div>
           <div style="display:flex;gap:6px;flex-wrap:wrap">
-            <button class="eq-mini-btn" type="button" id="eq-export-csv">⬇ ${esc(L("exportCsv"))}</button>
           </div>
         </div>
 
@@ -1610,14 +1400,6 @@
                   </div>
                   <div class="eq-right">
                     <div class="eq-wxp">${m.weeklyXp} ${esc(L("weeklyXp"))}</div>
-                    ${
-                      m.isMe
-                        ? ""
-                        : `<div class="eq-row-acts">
-                            <button class="eq-mini-btn" type="button" data-eq-edit="${esc(m.id)}">${esc(L("edit"))}</button>
-                            <button class="eq-mini-btn del" type="button" data-eq-del="${esc(m.id)}">✕</button>
-                          </div>`
-                    }
                   </div>
                 </div>
               `;
@@ -1626,43 +1408,8 @@
         </div>
         <p class="small mut" style="margin:10px 0 0">${esc(L("tierGuide"))}</p>
 
-        <!-- Cloud Leaderboard Sync (Google Sheets) -->
-        <div class="eq-subcard" id="eq-cloud-box">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
-            <h3 style="margin:0">☁️ ${esc(L("cloudSyncH"))}</h3>
-            <span class="tag ${getSyncUrl() ? "cat" : ""}">${esc(getSyncUrl() ? L("cloudConnected") : L("cloudNotSet"))}</span>
-          </div>
-          <p class="small mut" style="margin:6px 0 8px">${esc(L("cloudSyncSub"))}</p>
-          <form id="eq-sync-form" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
-            <input id="eq-sync-url" class="eq-input" style="flex:1;min-width:210px" type="url" value="${esc(getSyncUrl())}" placeholder="${esc(L("cloudUrlPh"))}">
-            <button class="btn o" type="submit" style="min-height:42px">${esc(L("saveUrlBtn"))}</button>
-            <button class="btn" type="button" id="eq-sync-now" style="min-height:42px" ${syncInFlight ? "disabled" : ""}>🔄 ${esc(syncInFlight ? L("syncingBtn") : L("syncNowBtn"))}</button>
-          </form>
-          ${syncStatus.msg ? `<div class="small" style="margin-top:6px;font-weight:700;color:${syncStatus.kind === "err" ? "var(--red)" : "var(--gd)"}">${esc(syncStatus.msg)}</div>` : ""}
-        </div>
 
-        <!-- Cross-Device Manual Sync -->
-        <div class="eq-subcard">
-          <h3>📲 ${esc(L("syncH"))}</h3>
-          <div class="eq-actions" style="margin-top:4px">
-            <button class="btn y" type="button" id="eq-copy-code">📋 ${esc(L("copyCode"))}</button>
-          </div>
-          ${
-            lastGeneratedCode
-              ? `<div style="margin-top:8px"><span class="small mut">${esc(L("codeReady"))}</span><div class="eq-code-out" id="eq-code-box">${esc(lastGeneratedCode)}</div></div>`
-              : ""
-          }
-          <div style="margin-top:12px">
-            <label for="eq-import-in" class="small" style="font-weight:700;display:block;margin-bottom:4px">${esc(L("importCodeH"))}</label>
-            <textarea id="eq-import-in" class="eq-textarea" placeholder="${esc(L("importPh"))}"></textarea>
-            <div class="eq-actions" style="margin-top:8px">
-              <button class="btn" type="button" id="eq-import-btn">⬇ ${esc(L("importBtn"))}</button>
-            </div>
-          </div>
-          <p class="eq-sync-note">${esc(L("syncAutoNote"))}</p>
-        </div>
-
-        <!-- Your Profile & Manual Add/Update Teammate -->
+        <!-- Your Profile -->
         <div class="eq-subcard">
           <h3>👤 ${esc(L("myProfileH"))}</h3>
           <form id="eq-me-form" class="eq-form-grid">
@@ -1684,39 +1431,6 @@
           </form>
         </div>
 
-        <div class="eq-subcard">
-          <h3>${editTarget ? "✏️ " + esc(L("editFormH")) : "➕ " + esc(L("addFormH"))}</h3>
-          <form id="eq-add-form" class="eq-form-grid">
-            <div class="eq-field">
-              <label for="eq-f-name">${esc(L("fName"))}</label>
-              <input id="eq-f-name" class="eq-input" value="${esc(editTarget ? editTarget.name : "")}" placeholder="Ex.: Pr. Mateus" maxlength="40" required>
-            </div>
-            <div class="eq-field">
-              <label for="eq-f-role">${esc(L("fRole"))}</label>
-              <input id="eq-f-role" class="eq-input" value="${esc(editTarget ? editTarget.role : "")}" placeholder="Addis · Bole" maxlength="40">
-            </div>
-            <div class="eq-field">
-              <label for="eq-f-wxp">${esc(L("fWxp"))}</label>
-              <input id="eq-f-wxp" class="eq-input" type="number" min="0" max="99999" value="${editTarget ? editTarget.weeklyXp : 50}">
-            </div>
-            <div class="eq-field">
-              <label for="eq-f-streak">${esc(L("fStreak"))}</label>
-              <input id="eq-f-streak" class="eq-input" type="number" min="0" max="999" value="${editTarget ? editTarget.streak : 1}">
-            </div>
-            <div class="eq-field">
-              <label for="eq-f-lvl">${esc(L("fLevels"))}</label>
-              <input id="eq-f-lvl" class="eq-input" type="number" min="0" max="33" value="${editTarget ? editTarget.doneCount : 1}">
-            </div>
-            <div class="eq-field">
-              <label for="eq-f-cur">${esc(L("fCurLesson"))}</label>
-              <input id="eq-f-cur" class="eq-input" type="number" min="1" max="33" value="${editTarget ? editTarget.lessonNum || 1 : 2}">
-            </div>
-            <div style="grid-column:1 / -1;display:flex;align-items:flex-end;gap:8px;flex-wrap:wrap">
-              <button class="btn" type="submit" style="min-height:42px">${esc(L("addBtn"))}</button>
-              ${editTarget ? `<button class="btn o" type="button" id="eq-cancel-edit" style="min-height:42px">${esc(L("cancelEdit"))}</button>` : ""}
-            </div>
-          </form>
-        </div>
       </section>
     `;
   }
@@ -2017,113 +1731,7 @@
       };
     });
 
-    const csvBtn = app.querySelector("#eq-export-csv");
-    if (csvBtn) {
-      csvBtn.onclick = () => {
-        exportTeamCSV();
-        U.toast(L("csvDone"));
-      };
-    }
 
-    const copyBtn = app.querySelector("#eq-copy-code");
-    if (copyBtn) {
-      copyBtn.onclick = () => {
-        const code = encodeSyncCode();
-        lastGeneratedCode = code;
-        const fallbackCopy = () => {
-          const ta = document.createElement("textarea");
-          ta.value = code;
-          ta.style.position = "fixed";
-          ta.style.opacity = "0";
-          document.body.appendChild(ta);
-          ta.select();
-          try {
-            document.execCommand("copy");
-          } catch (e) {}
-          ta.remove();
-          U.toast(L("codeCopied"));
-        };
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(code).then(
-            () => U.toast(L("codeCopied")),
-            fallbackCopy
-          );
-        } else {
-          fallbackCopy();
-        }
-        rerender();
-      };
-    }
-
-    const importBtn = app.querySelector("#eq-import-btn");
-    if (importBtn) {
-      importBtn.onclick = () => {
-        const inp = app.querySelector("#eq-import-in");
-        const decoded = decodeSyncCode(inp ? inp.value : "");
-        if (!decoded) {
-          U.toast(L("importBad"));
-          return;
-        }
-        const team = loadTeam();
-        const idx = team.members.findIndex(
-          (m) => (m.name || "").trim().toLowerCase() === decoded.name.toLowerCase()
-        );
-        const record = {
-          id: idx >= 0 ? team.members[idx].id : "sync-" + Date.now().toString(36),
-          name: decoded.name,
-          role: decoded.role,
-          weeklyXp: decoded.weeklyXp,
-          totalXp: decoded.totalXp,
-          streak: decoded.streak,
-          doneCount: decoded.doneCount,
-          lessonNum: decoded.lessonNum,
-          loc: decoded.loc,
-          locPt: decoded.loc || lessonLabel(decoded.lessonNum, "pt"),
-          locEn: decoded.loc || lessonLabel(decoded.lessonNum, "en"),
-          locHash: decoded.locHash,
-          readiness: decoded.readiness,
-          demo: false,
-          syncedAt: decoded.syncedAt,
-        };
-        if (idx >= 0) team.members[idx] = record;
-        else team.members.push(record);
-        saveTeam(team);
-        U.toast(L("importOk") + " (" + decoded.name + ")");
-        rerender();
-      };
-    }
-
-    const syncForm = app.querySelector("#eq-sync-form");
-    if (syncForm) {
-      syncForm.onsubmit = (e) => {
-        e.preventDefault();
-        const urlIn = app.querySelector("#eq-sync-url");
-        const raw = urlIn ? urlIn.value.trim() : "";
-        const saved = setSyncUrl(raw);
-        if (saved === null) {
-          U.toast(L("urlBad"));
-          return;
-        }
-        syncStatus = { kind: "", msg: "", at: 0 };
-        U.toast(saved ? L("urlSaved") : L("urlCleared"));
-        rerender();
-      };
-    }
-
-    const syncNowBtn = app.querySelector("#eq-sync-now");
-    if (syncNowBtn) {
-      syncNowBtn.onclick = () => {
-        const urlIn = app.querySelector("#eq-sync-url");
-        if (urlIn && urlIn.value.trim() && urlIn.value.trim() !== getSyncUrl()) {
-          const saved = setSyncUrl(urlIn.value.trim());
-          if (saved === null) {
-            U.toast(L("urlBad"));
-            return;
-          }
-        }
-        syncNow();
-      };
-    }
 
     const meForm = app.querySelector("#eq-me-form");
     if (meForm) {
@@ -2140,100 +1748,32 @@
           if (nmEl) nmEl.focus();
           return;
         }
-        if (emailRaw && !isValidEmail(email)) {
+        const active = getActiveAccount();
+        if ((emailRaw || active) && (!isValidEmail(email) || email.split(".").pop().length<2)) {
           U.toast(L("invalidEmail"));
           const emEl = app.querySelector("#eq-me-email");
           if (emEl) emEl.focus();
           return;
         }
-        team.me = { name, role, email };
-        saveTeam(team);
-        if (window.UniLingoAccounts && typeof window.UniLingoAccounts.updateActive === "function") {
-          try {
-            window.UniLingoAccounts.updateActive({ name, role, email });
-          } catch (_) {}
+        const pt=U.lang()==="pt";
+        if(active && window.UniLingoAccounts.list().some(a=>a.id!==active.id && normalizeEmail(a.email)===email)){
+          U.toast(pt?"Este e-mail já pertence a outro perfil.":"Another profile already uses this email.");
+          return;
+        }
+        let saved=false;
+        try {
+          if(active)saved=!!window.UniLingoAccounts.updateActive({ name, role, email });
+          else {team.me={ name,role,email };saved=saveTeam(team)}
+        } catch (_) {}
+        if(!saved){
+          U.toast(pt?"Não foi possível salvar o perfil. Verifique o armazenamento.":"Profile could not be saved. Check device storage.");
+          return;
         }
         U.toast(L("profileSaved"));
         rerender();
       };
     }
 
-    const addForm = app.querySelector("#eq-add-form");
-    if (addForm) {
-      addForm.onsubmit = (e) => {
-        e.preventDefault();
-        const name = (app.querySelector("#eq-f-name").value || "").trim();
-        if (!name) {
-          U.toast(L("needName"));
-          return;
-        }
-        const role = (app.querySelector("#eq-f-role").value || "").trim();
-        const weeklyXp = Math.max(0, Math.round(Number(app.querySelector("#eq-f-wxp").value || 0)));
-        const streak = Math.max(0, Math.round(Number(app.querySelector("#eq-f-streak").value || 0)));
-        const doneCount = Math.max(0, Math.min(33, Math.round(Number(app.querySelector("#eq-f-lvl").value || 0))));
-        const lessonNum = Math.max(1, Math.min(33, Math.round(Number(app.querySelector("#eq-f-cur").value || 1))));
-        const team = loadTeam();
-
-        let idx = -1;
-        if (editingMemberId) {
-          idx = team.members.findIndex((m) => m.id === editingMemberId);
-        }
-        if (idx < 0) {
-          idx = team.members.findIndex((m) => (m.name || "").trim().toLowerCase() === name.toLowerCase());
-        }
-        const prev = idx >= 0 ? team.members[idx] : null;
-        const record = {
-          id: prev ? prev.id : "m-" + Date.now().toString(36),
-          name,
-          role,
-          weeklyXp,
-          totalXp: Math.max(weeklyXp, prev ? Number(prev.totalXp || 0) : weeklyXp),
-          streak,
-          doneCount,
-          lessonNum,
-          locPt: lessonLabel(lessonNum, "pt"),
-          locEn: lessonLabel(lessonNum, "en"),
-          locHash: lessonHref(lessonNum),
-          demo: false,
-          syncedAt: Date.now(),
-        };
-        if (idx >= 0) team.members[idx] = record;
-        else team.members.push(record);
-        saveTeam(team);
-        editingMemberId = null;
-        U.toast(L("memberSaved"));
-        rerender();
-      };
-    }
-
-    const cancelEdit = app.querySelector("#eq-cancel-edit");
-    if (cancelEdit) {
-      cancelEdit.onclick = () => {
-        editingMemberId = null;
-        rerender();
-      };
-    }
-
-    app.querySelectorAll("[data-eq-edit]").forEach((btn) => {
-      btn.onclick = () => {
-        editingMemberId = btn.dataset.eqEdit;
-        rerender();
-        const nm = document.getElementById("eq-f-name");
-        if (nm) nm.focus();
-      };
-    });
-
-    app.querySelectorAll("[data-eq-del]").forEach((btn) => {
-      btn.onclick = () => {
-        const id = btn.dataset.eqDel;
-        const team = loadTeam();
-        team.members = team.members.filter((m) => m.id !== id);
-        if (editingMemberId === id) editingMemberId = null;
-        saveTeam(team);
-        U.toast(L("memberRemoved"));
-        rerender();
-      };
-    });
 
     app.querySelectorAll("[data-eq-claim]").forEach((btn) => {
       btn.onclick = () => {
@@ -2346,8 +1886,7 @@
     recordCurrentLocation();
     window.addEventListener("hashchange", recordCurrentLocation);
     window.addEventListener("unilingo:account-changed", () => {
-      editingMemberId = null;
-      syncStatus = { kind: "", msg: "", at: 0 };
+
       loadTeam();
       refreshEquipeViewIfOpen();
     });

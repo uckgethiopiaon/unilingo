@@ -24,7 +24,8 @@
     'unilingo-gamma-v1',
     'unilingo-stories-v1',
     'unilingo-mechanics-v1',
-    'unilingo-dyk-v1'
+    'unilingo-dyk-v1',
+    'unilingo-vehicle-v1'
   ];
 
   const DEFAULT_UNLOCKED_AVATAR = ['basic_shemma', 'none', 'hair_natural'];
@@ -157,18 +158,11 @@
     return hash === EXPECTED_HASH;
   }
 
-  function isStoredUnlocked() {
-    if (typeof localStorage === 'undefined') return false;
-    try {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      if (!raw) return false;
-      const parsed = JSON.parse(raw);
-      return !!(parsed && parsed.hash === EXPECTED_HASH);
-    } catch (_) {
-      return false;
-    }
+  function storedIn(where) {
+    try {return JSON.parse(window[where].getItem(STORAGE_KEY)||'null')?.hash===EXPECTED_HASH}
+    catch(_){return false}
   }
-
+  function isStoredUnlocked(){return storedIn('localStorage')||storedIn('sessionStorage')}
   function isUnlocked() {
     if (isManuallyLocked()) return false;
     if (hasForceGate()) return isStoredUnlocked();
@@ -176,19 +170,25 @@
     return isStoredUnlocked();
   }
 
-  function saveUnlock() {
+  function saveUnlock(remember=true) {
     setManualLocked(false);
-    if (typeof localStorage === 'undefined') return;
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify({ hash: EXPECTED_HASH, ts: Date.now() }));
-    } catch (_) {}
+    const val=JSON.stringify({hash:EXPECTED_HASH,ts:Date.now()});
+    if(remember) {
+      try {window.localStorage.setItem(STORAGE_KEY,val)}catch(_){}
+      if(storedIn('localStorage')){
+        try {window.sessionStorage.removeItem(STORAGE_KEY)}catch(_){}
+        return true;
+      }
+    }
+    try {window.sessionStorage.setItem(STORAGE_KEY,val)}catch(_){}
+    if(!remember)try {window.localStorage.removeItem(STORAGE_KEY)}catch(_){}
+    return !remember && !storedIn('localStorage') && storedIn('sessionStorage');
   }
-
   function clearUnlock() {
-    if (typeof localStorage === 'undefined') return;
-    try {
-      localStorage.removeItem(STORAGE_KEY);
-    } catch (_) {}
+    for(const k of ['localStorage','sessionStorage'])try{window[k].removeItem(STORAGE_KEY)}catch(_){}
+  }
+  function storageNotice(lang){
+    window.alert(lang==='pt'?'Não foi possível salvar a preferência. Verifique o armazenamento e use o mesmo app instalado.':'Could not save your sign-in preference. Check device storage and reopen the same installed app.');
   }
 
   function esc(s) {
@@ -222,7 +222,6 @@
   }
 
   function readJsonLS(key, fallback) {
-    if (typeof localStorage === 'undefined') return fallback;
     try {
       const raw = localStorage.getItem(key);
       if (raw === null) return fallback;
@@ -233,10 +232,10 @@
   }
 
   function writeJsonLS(key, val) {
-    if (typeof localStorage === 'undefined') return;
     try {
       localStorage.setItem(key, JSON.stringify(val));
-    } catch (_) {}
+      return true;
+    } catch (_) { return false; }
   }
 
   function cloneVal(v) {
@@ -262,7 +261,7 @@
   }
 
   function saveAccountsStore(store) {
-    writeJsonLS(ACCOUNTS_KEY, {
+    return writeJsonLS(ACCOUNTS_KEY, {
       version: 1,
       activeId: store.activeId || null,
       accounts: store.accounts || {}
@@ -271,7 +270,7 @@
 
   function captureLocalData() {
     const out = {};
-    if (typeof localStorage === 'undefined') return out;
+
     for (let i = 0; i < ACCOUNT_DATA_KEYS.length; i++) {
       const key = ACCOUNT_DATA_KEYS[i];
       try {
@@ -292,7 +291,7 @@
   }
 
   function applyAccountData(data) {
-    if (typeof localStorage === 'undefined') return;
+    let ok=true;
     const src = data && typeof data === 'object' ? data : {};
     for (let i = 0; i < ACCOUNT_DATA_KEYS.length; i++) {
       const key = ACCOUNT_DATA_KEYS[i];
@@ -306,8 +305,20 @@
         } else {
           localStorage.removeItem(key);
         }
-      } catch (_) {}
+      } catch (_) {ok=false}
     }
+    return ok;
+  }
+
+  function activateProfile(store,data){
+    const previous=loadAccountsStore(),snapshot=captureLocalData();
+    if(!saveAccountsStore(store)){storageNotice(getLang());return false}
+    if(applyAccountData(data))return true;
+    // A partial profile switch must never leave the previous learner in the new profile.
+    saveAccountsStore(previous);
+    applyAccountData(snapshot);
+    storageNotice(getLang());
+    return false;
   }
 
   function summarizeStats(dataObj) {
@@ -396,7 +407,7 @@
     }
     acc.updatedAt = Date.now();
     store.accounts[store.activeId] = acc;
-    saveAccountsStore(store);
+    if(!saveAccountsStore(store))return null;
     return publicAccount(acc, true);
   }
 
@@ -444,7 +455,7 @@
       l4tab: 'cards',
       pDeck: 'all',
       act: {},
-      unlockAll: false,
+
       rewards: {
         _init: true,
         coins: 0,
@@ -486,7 +497,7 @@
 
     // Pre-swap flush before modifying localStorage
     if (store.activeId && store.accounts[store.activeId]) {
-      syncActiveSnapshot();
+      if(!syncActiveSnapshot()){storageNotice(getLang());return null}
       store = loadAccountsStore();
     }
 
@@ -554,9 +565,7 @@
 
     store.accounts[id] = record;
     store.activeId = id;
-    saveAccountsStore(store);
-
-    applyAccountData(record.data);
+    if(!activateProfile(store,record.data))return null;
 
     if (typeof window !== 'undefined') {
       if (window.UniLingo && typeof window.UniLingo.reloadState === 'function') {
@@ -586,7 +595,7 @@
     if (!id || !store.accounts || !store.accounts[id]) return null;
 
     if (store.activeId && store.accounts[store.activeId]) {
-      syncActiveSnapshot();
+      if(!syncActiveSnapshot()){storageNotice(getLang());return null}
       store = loadAccountsStore();
     }
 
@@ -618,9 +627,7 @@
     target.data = targetData;
     target.updatedAt = Date.now();
     store.activeId = id;
-    saveAccountsStore(store);
-
-    applyAccountData(targetData);
+    if(!activateProfile(store,targetData))return null;
 
     const out = publicAccount(target, true);
     if (typeof location !== 'undefined' && typeof location.reload === 'function') {
@@ -634,7 +641,7 @@
     let store = loadAccountsStore();
     if (!store.activeId || !store.accounts[store.activeId]) return null;
 
-    syncActiveSnapshot();
+    if(!syncActiveSnapshot())return null;
     store = loadAccountsStore();
     const acc = store.accounts[store.activeId];
     if (!acc) return null;
@@ -645,7 +652,8 @@
     }
     if (patch.email !== undefined) {
       const em = normalizeEmail(patch.email);
-      if (isValidEmail(em)) acc.email = em;
+      if (!isValidEmail(em) || Object.values(store.accounts).some(a=>a.id!==acc.id && normalizeEmail(a.email)===em))return null;
+      acc.email = em;
     }
     if (patch.role !== undefined) {
       acc.role = String(patch.role).trim().slice(0, 40);
@@ -654,18 +662,16 @@
       acc.gender = patch.gender;
       const av = readJsonLS('unilingo-avatar-v1', buildFreshAvatarState(acc.gender)) || buildFreshAvatarState(acc.gender);
       av.gender = acc.gender;
-      writeJsonLS('unilingo-avatar-v1', av);
       acc.data['unilingo-avatar-v1'] = av;
     }
 
     const tm = readJsonLS('unilingo-team-v1', { me: {}, members: [], demoSeeded: false }) || { me: {}, members: [], demoSeeded: false };
     tm.me = { name: acc.name, email: acc.email, role: acc.role };
-    writeJsonLS('unilingo-team-v1', tm);
     acc.data['unilingo-team-v1'] = tm;
 
     acc.updatedAt = Date.now();
     store.accounts[acc.id] = acc;
-    saveAccountsStore(store);
+    if(!activateProfile(store,acc.data))return null;
 
     const out = publicAccount(acc, true);
     if (typeof window !== 'undefined') {
@@ -888,10 +894,12 @@
             <input id="ul-auth-input" type="password" autocomplete="current-password" placeholder="${c.placeholder}" required>
             <button type="button" class="ul-auth-eye" id="ul-auth-eye" aria-label="Show/Hide">👁</button>
           </div>
+          <label style="display:flex;align-items:center;gap:8px"><input style="width:22px;height:22px" type="checkbox" id="stay-in" checked> ${gateLang==="pt"?"Manter a sessão neste dispositivo":"Keep me signed in on this device"}</label>
           <button type="submit" class="ul-auth-submit">${c.btn}</button>
           <div class="ul-auth-err" id="ul-auth-err" aria-live="polite"></div>
         </form>
         <div class="ul-auth-hint">${c.hint}</div>
+        <div class="ul-auth-hint">© 2026 UniLingo™</div>
       </div>
     `;
 
@@ -915,7 +923,9 @@
       err.textContent = '';
       const ok = await verifyPasscode(inp.value);
       if (ok) {
-        saveUnlock();
+        const remember=document.getElementById("stay-in").checked;
+        if(!saveUnlock(remember)){storageNotice(gateLang);if(!isStoredUnlocked())return}
+        if(remember)try{navigator.storage?.persist?.().catch(()=>{})}catch(_){}
         if (getActive()) {
           unlockDom();
         } else {
@@ -993,6 +1003,7 @@
           <button type="submit" class="ul-auth-submit">${c.createBtn}</button>
           <div class="ul-auth-err" id="ul-acc-err" aria-live="polite"></div>
         </form>
+        <div class="ul-auth-hint">© 2026 UniLingo™</div>
       </div>
     `;
 
@@ -1043,14 +1054,14 @@
         return;
       }
       if(offerExistingLocalProfile(email,errEl))return;
-      createAccount({
+      if(!createAccount({
         name,
         email,
         role: String(d.role || '').trim().slice(0, 40),
         gender: selectedGender,
         lang: gateLang,
         importExisting: showImport && !!d.importExisting
-      });
+      }))return;
       unlockDom();
     };
 
@@ -1195,6 +1206,7 @@
             <button type="submit" class="btn">${c.createModalSubmit}</button>
           </div>
         </form>
+        <div class="ul-auth-hint">© 2026 UniLingo™</div>
       </div>
     `;
 
@@ -1232,7 +1244,7 @@
         return;
       }
       if(offerExistingLocalProfile(email,errEl))return;
-      createAccount({ name, email, role, gender: selectedGender, importExisting: false });
+      if(!createAccount({ name, email, role, gender: selectedGender, importExisting: false }))return;
       closeAccountModal();
     };
 
@@ -1262,6 +1274,7 @@
     box.style.marginTop = '14px';
     box.innerHTML = `
       <b>👤 ${c.accBoxTitle}</b>
+      <p>${storedIn("localStorage")&&active?(lang==="pt"?"Sessão salva neste dispositivo":"Sign-in saved on this device"):(lang==="pt"?"Sessão temporária":"Temporary session")}</p>
       ${active ? `
         <div class="ul-acc-box-row">
           ${renderPreviewSvg(active.gender, 52)}
@@ -1326,7 +1339,7 @@
     const active = getActive();
     if (active) {
       // Ensure localStorage has active account's main state if wiped externally
-      if (typeof localStorage !== 'undefined' && localStorage.getItem('unilingo-v1') === null) {
+      if (!readJsonLS('unilingo-v1',null)) {
         const store = loadAccountsStore();
         const rec = store.accounts[active.id];
         if (rec && rec.data) applyAccountData(rec.data);

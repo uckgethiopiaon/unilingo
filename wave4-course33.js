@@ -42,16 +42,7 @@
   U.COURSE33_ITEMS = ALL_C33_ITEMS;
   if (U.DATA) U.DATA.course33 = ALL_C33_ITEMS;
 
-  function lessonHref(n) {
-    if (n === 1) return "#aula-1";
-    if (n >= 2 && n <= 30) return "#licao-" + n;
-    if (n === 31) return "#nivel-2";
-    if (n === 32) return "#nivel-3";
-    if (n === 33) return "#nivel-4";
-    return "#curso";
-  }
-  U.lessonHref = lessonHref;
-
+  const lessonHref=U.lessonHref;
   function getDone(n) {
     const d = (U.state && U.state.done) || {};
     return d[n] || null;
@@ -113,8 +104,8 @@
     const pct = Math.round((done / 33) * 100);
     const title = pt ? "Curso Completo · 33 Lições de Amárico" : "Complete Course · 33 Amharic Lessons";
     const sub = pt
-      ? "Trilha guiada de 33 lições — avance passo a passo do Fidel ao púlpito e à cultura etíope, com 1.006 áudios neurais."
-      : "Guided 33-lesson path — step by step from the Fidel to the pulpit and Ethiopian culture, with 1,006 neural audio clips.";
+      ? "Trilha guiada de 33 lições — avance passo a passo do Fidel ao púlpito e à cultura etíope, com 1.004 áudios neurais."
+      : "Guided 33-lesson path — step by step from the Fidel to the pulpit and Ethiopian culture, with 1,004 neural audio clips.";
     const meta = pt ? `${done}/33 concluídas · ${courseUnits.length} unidades` : `${done}/33 completed · ${courseUnits.length} units`;
 
     const visibleUnits = unitFilter === 0 ? courseUnits : courseUnits.filter((u) => u.id === unitFilter);
@@ -123,12 +114,8 @@
       U.levelBanner("curso", meta, title, sub) +
       U.coach(
         pt
-          ? (U.state.unlockAll
-              ? `Anbessa diz: <b>Modo Livre ativo!</b> Todas as 33 lições estão abertas para explorar.`
-              : `Anbessa diz: siga a trilha na ordem! Cada avaliação concluída desbloqueia a próxima lição.`)
-          : (U.state.unlockAll
-              ? `Anbessa says: <b>Free Explore is ON!</b> All 33 lessons are open to jump around.`
-              : `Anbessa says: follow the path in order! Completing each lesson unlocks the next one.`),
+          ? "Conclua cada lição para abrir a próxima."
+          : "Complete each lesson to open the next one.",
         "l04_1"
       ) +
       `<div class="box" style="margin:12px 0">
@@ -218,12 +205,14 @@
     sessScore = 0;
     sessChosen = null;
     sessAnswers = [];
-    const items = les.items || [];
-    const neighborPool = items.concat(
-      ALL_C33_ITEMS.filter((y) => Math.abs((y.lessonNum || 0) - num) <= 2 && y.lessonNum !== num)
-    );
+    sessQs = lessonQuestions(les.items, 4);
+  }
+
+  // Both quizzes draw only from this lesson. Resolve labels at display time
+  // so that switching languages preserves answers and the scoring order.
+  function lessonQuestions(items, count=items.length) {
     const makeOpts = (ans, field) => {
-      const pool = U.sh(neighborPool.filter((y) => y.id !== ans.id && field(y) !== field(ans)));
+      const pool = U.sh(items.filter((y) => y.id !== ans.id && field(y) !== field(ans)));
       const seen = new Set([field(ans)]);
       const out = [];
       for (const y of pool) {
@@ -235,19 +224,21 @@
       }
       return U.sh([ans, ...out]);
     };
-    const modes = ["au2mn", "am2mn", "au2am", "mn2am"];
-    sessQs = U.sh(items).slice(0, Math.min(4, items.length)).map((x, idx) => {
-      const m = modes[idx % modes.length];
-      if (m === "am2mn") {
-        return { id: x.id, p: `${U.t("meanQ")}<div class="am">${x.am}</div>`, o: makeOpts(x, mean).map((y) => ({ h: esc(mean(y)), ok: y.id === x.id })) };
-      }
-      if (m === "mn2am") {
-        return { id: x.id, p: `${U.t("writeQ")}<div>“${esc(mean(x))}”</div>`, o: makeOpts(x, (y) => y.am).map((y) => ({ h: `<span class="am">${y.am}</span>`, ok: y.id === x.id })) };
-      }
-      if (m === "au2am") {
-        return { id: x.id, audio: x.id, p: U.t("listenQ2"), o: makeOpts(x, (y) => y.am).map((y) => ({ h: `<span class="am">${y.am}</span>`, ok: y.id === x.id })) };
-      }
-      return { id: x.id, audio: x.id, p: U.t("listenQ"), o: makeOpts(x, mean).map((y) => ({ h: esc(mean(y)), ok: y.id === x.id })) };
+    return U.sh(items).slice(0,count).map((x,idx)=>{
+      const mode = idx % 4, audio = mode===0 || mode===2;
+      const signs = mode===2 || mode===3;
+      const options = makeOpts(x, signs ? y=>y.am : mean);
+      return {
+        id:x.id, audio:audio?x.id:undefined,
+        get p(){
+          if(audio)return U.t(signs?"listenQ2":"listenQ");
+          return signs ? U.t("writeQ")+'<div>“'+esc(mean(x))+'”</div>'
+                       : U.t("meanQ")+'<div class="am">'+esc(x.am)+'</div>';
+        },
+        o:options.map(y=>({ok:y.id===x.id, get h(){
+          return signs ? '<span class="am">'+esc(y.am)+'</span>' : esc(mean(y));
+        }}))
+      };
     });
   }
   function currentLessonNum() {
@@ -334,11 +325,13 @@
     const live = () => owner === U.state && body.isConnected && location.hash === view;
     const {all:allRows,mid:midpointRows} = checkpointWords[num];
     const midpointStep = Math.ceil(items.length/2);
+    const studied=()=>!!owner.done[num] || owner.taught33?.[num]===items.length;
+    if(!studied() && ["quiz","cards"].includes(curTab))curTab="sess";
     const tabControls = [...app.querySelectorAll("[data-c33tab]")];
     const syncTabs = () => {
       if (F?.midNeeded(num)) curTab = "sess";
       for (const b of tabControls) {
-        b.disabled = Boolean(F?.pending(num) || (F?.midNeeded(num) && b.dataset.c33tab !== "sess"));
+        b.disabled = Boolean((!studied() && ["quiz","cards"].includes(b.dataset.c33tab)) || F?.pending(num) || (F?.midNeeded(num) && b.dataset.c33tab !== "sess"));
         b.setAttribute("aria-pressed", String(b.dataset.c33tab === curTab));
       }
     };
@@ -357,7 +350,8 @@
       return true;
     };
     syncTabs();
-    if (F?.pending(num)) { showLock(); return; }
+    if(!studied()&&!F?.pending(num))body.insertAdjacentHTML("beforebegin",'<p data-guided-tip class="tip">'+(pt?"Conclua os cartões da sessão guiada para liberar a prática.":"Finish the guided lesson cards to unlock practice.")+'</p>');
+
     if(curTab==='sess'&&!navigator.connection?.saveData)U.preloadBatch?.(items.slice(0,2).map(x=>x.id),false);
 
     app.querySelectorAll("[data-c33tab]").forEach((b) => {
@@ -367,6 +361,7 @@
       };
     });
 
+    if (F?.pending(num)) { showLock(); return; }
     if (curTab === "sess") {
       resetSessionIfNew(num, les);
       const totalSteps = items.length + sessQs.length;
@@ -442,13 +437,19 @@
           };
           body.querySelector("#c33-s-next").onclick = () => {
             sessStep++;
+            if(sessStep===items.length&&!studied()){
+              (owner.taught33??={})[num]=items.length;
+              U.save();
+              app.querySelector("[data-guided-tip]")?.remove();
+              syncTabs();
+            }
             sessChosen = null;
             drawSess();
             if (sessStep < items.length && items[sessStep]) {
               if (!(F?.midNeeded(num) && sessStep >= midpointStep)) U.play(items[sessStep].id, false, 1);
             } else if (sessStep >= items.length) {
               const qNext = sessQs[sessStep - items.length];
-              if (qNext && qNext.audio) setTimeout(() => U.play(qNext.audio, false, 1), 25);
+              if(qNext?.audio && live()) U.play(qNext.audio,false,1);
             }
           };
           return;
@@ -517,7 +518,7 @@
           drawSess();
           if (sessStep < totalSteps) {
             const qNext = sessQs[sessStep - items.length];
-            if (qNext && qNext.audio) setTimeout(() => U.play(qNext.audio, false, 1), 25);
+            if(qNext?.audio && live()) U.play(qNext.audio,false,1);
           }
         };
       };
@@ -613,56 +614,8 @@
       };
       draw();
     } else {
-      // 6-question Listening & Meaning Quiz (distractors from lesson + neighbors)
-      const neighborPool = items.concat(
-        ALL_C33_ITEMS.filter((y) => Math.abs((y.lessonNum || 0) - num) <= 2 && y.lessonNum !== num)
-      );
-      const makeOpts = (ans, field) => {
-        const pool = U.sh(neighborPool.filter((y) => y.id !== ans.id && field(y) !== field(ans)));
-        const seen = new Set([field(ans)]);
-        const out = [];
-        for (const y of pool) {
-          if (out.length >= 3) break;
-          if (!seen.has(field(y))) {
-            seen.add(field(y));
-            out.push(y);
-          }
-        }
-        return U.sh([ans, ...out]);
-      };
       const startQuiz = () => {
-        const modes = ["au2mn", "am2mn", "au2am", "mn2am", "au2mn", "am2mn"];
-        const qs = U.sh(items).map((x, idx) => {
-          const m = modes[idx % modes.length];
-          if (m === "am2mn") {
-            return {
-              id: x.id,
-              p: `${U.t("meanQ")}<div class="am">${x.am}</div>`,
-              o: makeOpts(x, mean).map((y) => ({ h: esc(mean(y)), ok: y.id === x.id })),
-            };
-          }
-          if (m === "mn2am") {
-            return {
-              id: x.id,
-              p: `${U.t("writeQ")}<div>“${esc(mean(x))}”</div>`,
-              o: makeOpts(x, (y) => y.am).map((y) => ({ h: `<span class="am">${y.am}</span>`, ok: y.id === x.id })),
-            };
-          }
-          if (m === "au2am") {
-            return {
-              id: x.id,
-              audio: x.id,
-              p: U.t("listenQ2"),
-              o: makeOpts(x, (y) => y.am).map((y) => ({ h: `<span class="am">${y.am}</span>`, ok: y.id === x.id })),
-            };
-          }
-          return {
-            id: x.id,
-            audio: x.id,
-            p: U.t("listenQ"),
-            o: makeOpts(x, mean).map((y) => ({ h: esc(mean(y)), ok: y.id === x.id })),
-          };
-        });
+        const qs = lessonQuestions(items);
         U.quiz(body, qs, (s, n) => {
           if (!live()) return;
           const ok = s >= 4;

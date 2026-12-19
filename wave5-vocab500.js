@@ -1,4 +1,4 @@
-/* UniLingo Wave 5 — Amharic Words (503 unique items / 1,006 neural MP3s) */
+/* UniLingo Wave 5 — Amharic Words (502 unique items / 1,004 neural MP3s) */
 (function () {
   "use strict";
   const U = window.UniLingo;
@@ -14,11 +14,9 @@
 
   const esc = U.esc;
   const pron = (x) => (U.lang() === "pt" ? x.ppt || x.tr || "" : x.pen || x.tr || "");
-  const REG_TAGS = new Set(["m", "f", "pl", "m/f"]);
   const tagCls = (tag) => String(tag || "").replace(/[^a-z0-9_-]/gi, "-").replace(/^-+|-+$/g, "") || "cat";
-  const mean = (x) => (x[U.lang()] || x.en || x.pt || "") + (REG_TAGS.has(x.tag) ? " (" + U.t(x.tag) + ")" : "");
 
-  // Build unified 503-item vault catalog (all unique items across Wave 1-5)
+  // Build unified 502-item vault catalog (all unique items across Wave 1-5)
   function buildMasterCatalog() {
     const out = [];
     const seen = new Set();
@@ -33,6 +31,7 @@
     return out;
   }
 
+  let master;
   let curTab = "browse";
   let curCat = "all";
   let query = "";
@@ -67,7 +66,7 @@
     return catList.filter((x) => {
       if (curCat !== "all" && x._grp !== curCat) return false;
       if (!q) return true;
-      const hay = `${x.am || ""} ${x.tr || ""} ${x.pt || ""} ${x.en || ""} ${x.ppt || ""} ${x.pen || ""}`.toLowerCase();
+      const hay = x.searchText ??= `${x.am || ""} ${x.tr || ""} ${x.pt || ""} ${x.en || ""} ${x.ppt || ""} ${x.pen || ""}`.toLowerCase();
       return hay.includes(q);
     });
   }
@@ -86,7 +85,7 @@
 
   function render() {
     const pt = U.lang() === "pt";
-    const total = buildMasterCatalog().length;
+    const total = (master=buildMasterCatalog()).length;
     const title = pt ? "Palavras em Amárico" : "Amharic Words";
     const sub = pt
       ? `Busque, filtre e domine todos os ${total} itens essenciais em amárico (${total * 2} áudios neurais): verbos essenciais, rua em Adis, igreja/Bíblia, hospitalidade e 33 lições.`
@@ -107,7 +106,7 @@
   function init(app) {
     const pt = U.lang() === "pt";
     const body = app.querySelector("#v5body");
-    const master = buildMasterCatalog();
+    const categoryDeck=()=>curCat==="all"?master:master.filter(x=>x._grp===curCat);
 
     app.querySelectorAll("[data-v5tab]").forEach((b) => {
       b.onclick = () => {
@@ -197,7 +196,7 @@
       });
       drawList();
     } else if (curTab === "cards") {
-      const source = curCat === "all" ? VOCAB500 : filterCatalog(master);
+      const source = categoryDeck();
       let deck = U.sh(source.length ? source : VOCAB500);
       let k = 0;
       let flipped = false;
@@ -206,7 +205,7 @@
         body.innerHTML = `
           <div class="ftags">
             ${catMeta(pt)
-              .slice(0, 5)
+              
               .map((c) => `<button class="ftag" type="button" data-v5fc="${c.id}" aria-pressed="${curCat === c.id}">${esc(c.label)}</button>`)
               .join("")}
           </div>
@@ -241,7 +240,7 @@
         body.querySelectorAll("[data-v5fc]").forEach((b) => {
           b.onclick = () => {
             curCat = b.dataset.v5fc;
-            const nextSrc = curCat === "all" ? VOCAB500 : filterCatalog(master);
+            const nextSrc = categoryDeck();
             deck = U.sh(nextSrc.length ? nextSrc : VOCAB500);
             k = 0;
             flipped = false;
@@ -259,6 +258,7 @@
           doFlip();
         };
         fc.onkeydown = (e) => {
+          if(e.target!==fc)return;
           if (e.key === "Enter" || e.key === " ") {
             e.preventDefault();
             doFlip();
@@ -274,25 +274,8 @@
       draw();
     } else {
       const startQuiz = () => {
-        const pool = curCat === "all" ? VOCAB500 : filterCatalog(master).length >= 10 ? filterCatalog(master) : VOCAB500;
-        const makeOpts = (ans, field) => {
-          const p = U.sh(pool.filter((y) => y.id !== ans.id && field(y) !== field(ans)));
-          const seen = new Set([field(ans)]);
-          const out = [];
-          for (const y of p) {
-            if (out.length >= 3) break;
-            if (!seen.has(field(y))) { seen.add(field(y)); out.push(y); }
-          }
-          return U.sh([ans, ...out]);
-        };
-        const modes = ["au2mn", "am2mn", "au2am", "mn2am"];
-        const qs = U.sh(pool).slice(0, 10).map((x, idx) => {
-          const m = modes[idx % modes.length];
-          if (m === "am2mn") return { id: x.id, p: `${U.t("meanQ")}<div class="am">${x.am}</div>`, o: makeOpts(x, mean).map((y) => ({ h: esc(mean(y)), ok: y.id === x.id })) };
-          if (m === "mn2am") return { id: x.id, p: `${U.t("writeQ")}<div>“${esc(mean(x))}”</div>`, o: makeOpts(x, (y) => y.am).map((y) => ({ h: `<span class="am">${y.am}</span>`, ok: y.id === x.id })) };
-          if (m === "au2am") return { id: x.id, audio: x.id, p: U.t("listenQ2"), o: makeOpts(x, (y) => y.am).map((y) => ({ h: `<span class="am">${y.am}</span>`, ok: y.id === x.id })) };
-          return { id: x.id, audio: x.id, p: U.t("listenQ"), o: makeOpts(x, mean).map((y) => ({ h: esc(mean(y)), ok: y.id === x.id })) };
-        });
+        const pool=categoryDeck(), modes=["au2mn","am2mn","au2am","mn2am"];
+        const qs=U.sh(pool).slice(0,10).map((x,i)=>U.mk(x,modes[i%4],pool));
         U.quiz(body, qs, (s, n) => {
           if (s >= 7) U.gain(15);
           body.innerHTML =

@@ -1,0 +1,20 @@
+.jlinks{display:flex;flex-wrap:wrap;gap:.65rem;align-items:center;margin:1rem 0}
+#emap-top-anchor.panorama,.town{background:linear-gradient(100deg,#062823f7,#092920b0 62%,#0929204a),var(--city) center 45%/cover;color:white;border-radius:22px;padding:clamp(18px,4vw,40px);gap:1rem;display:flex;align-items:center}
+.panorama .stop{flex:1}
+.panorama .stop h2,.town h2{font:800 clamp(24px,4vw,38px)/1.15 system-ui;color:white;margin:.5rem 0}
+.panorama progress{width:min(100%,20rem);accent-color:#ffcd4f;height:.7rem}
+.panorama a:not(.btn){color:white;text-decoration:underline;text-underline-offset:4px;padding:12px}
+.focused #nav,.focused #streak,.focused #install-btn,.focused #ul-av-chip,.focused footer{display:none!important}
+#town{max-width:760px;margin:auto}
+#town select,#town button{min-height:46px;max-width:100%;white-space:normal;overflow-wrap:anywhere}
+#town select{border-radius:12px;padding:0 .6rem;color:inherit;background:inherit;font:inherit}
+#town .choice{width:100%;height:auto;display:block;text-align:start;margin:.6rem 0;line-height:1.6;font-size:1.2rem}
+#town [lang=am]{font-family:"Noto Sans Ethiopic",sans-serif;line-height:1.7}
+#town .box{margin-top:1rem}
+#town .answer{padding:.65rem;border-inline-start:4px solid #d2a13a}
+@media(max-width:540px){.panorama .mascot-badge{display:none!important}.panorama .jlinks{gap:0;margin-bottom:0}}
+.lean .emap-stage *,.lean .emap-top *{animation:none!important;transition:none!important}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+.town[hidden]{display:none!important}
+
+.hub summary{cursor:pointer;font-weight:750;padding:.75rem 0}.hub[open] summary{margin-bottom:1rem}

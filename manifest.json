@@ -9,7 +9,10 @@
   "background_color": "#0b6b45",
   "theme_color": "#0b6b45",
   "lang": "pt-BR",
-  "categories": ["education", "books"],
+  "categories": [
+    "education",
+    "books"
+  ],
   "icons": [
     {
       "src": "icon-192.png",
@@ -23,5 +26,6 @@
       "type": "image/png",
       "purpose": "any maskable"
     }
-  ]
+  ],
+  "id": "./index.html"
 }

@@ -1,4 +1,4 @@
-/* UniLingo Wave 2 · Mossad / CIA / Ulpan Native-Fluency Tradecraft Lab
+/* UniLingo Wave 2 · Tradecraft
  * Registers window.UniLingoViews["tradecraft"]
  */
 (function () {
@@ -492,7 +492,7 @@
         <span class="done-pill">⚡ ${doneToday}/8 ${pt ? "hoje" : "today"}</span>
         ${st.amharicDays[td] ? `<span class="done-pill" style="background:#fff;color:#0b6b45">🇪🇹 ${pt ? "Dia 100% Amárico ATIVO" : "Amharic-Only Day ON"}</span>` : ""}
       </div>
-      <h1>${pt ? "Laboratório de Fluência Nativa · Mossad / CIA / Ulpan" : "Mossad / CIA / Ulpan Native-Fluency Lab"}</h1>
+      <h1>Tradecraft</h1>
       <p>${pt ? "Protocolos reais de imersão, lenda de 60 segundos, ensaio de campo, shadowing, ouvido para ejetivos e diário de debriefing." : "Real immersion protocols, 60-second personal legend, field-op roleplay, shadowing, ejective ear trainer, and after-action debrief log."}</p>
     </div>
   </div>
@@ -536,7 +536,7 @@ ${U.coach(
 <div class="tc-ulpan">
   <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px">
     <div>
-      <h3 style="margin:0 0 4px">${U.esc(pt ? ulpan.title_pt || "Desafio Ulpan · Dia 100% Amárico" : ulpan.title_en || "Ulpan Amharic-Only Challenge")}</h3>
+      <h3 style="margin:0 0 4px">${U.esc(pt ? ulpan.title_pt || "Desafio · Dia 100% Amárico" : ulpan.title_en || "Amharic-Only Challenge")}</h3>
       <p class="small mut" style="margin:0">${pt ? "Ative o modo imersão hoje e registre seus minutos de amárico vivo." : "Toggle immersion mode today and log your live Amharic minutes."}</p>
     </div>
     <button class="tc-toggle" type="button" id="tc-amday" aria-pressed="${isAmDay}">
@@ -546,7 +546,7 @@ ${U.coach(
   </div>
 
   <div class="tc-stat-row">
-    <span class="pill">🗓 ${pt ? "Dias Ulpan completos:" : "Ulpan days logged:"} <b>${totalAmDays}</b></span>
+    <span class="pill">🗓 ${pt ? "Dias de imersão completos:" : "Immersion days logged:"} <b>${totalAmDays}</b></span>
     <span class="pill">⏱ ${pt ? "Imersão hoje:" : "Today's immersion:"} <b>${mins} / 30 min</b></span>
     <button class="ib" type="button" data-addmin="5">+5 min</button>
     <button class="ib" type="button" data-addmin="15">+15 min</button>

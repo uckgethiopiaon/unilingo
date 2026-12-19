@@ -1,4 +1,4 @@
-/* UniLingo Wave 2 — Mobile & Desktop Distribution (Inline Offline QR SVG Generator + Install Modal + 1,006 Audio Offline Cacher) */
+/* UniLingo Wave 2 — Mobile & Desktop Distribution (Inline Offline QR SVG Generator + Install Modal + 1,004 Audio Offline Cacher) */
 (function () {
   'use strict';
 
@@ -6,8 +6,8 @@
   const SYNC_URL_KEY = 'unilingo-sync-url-v1';
   const DEFAULT_SYNC_URL = 'https://script.google.com/macros/s/AKfycbwHUxkI-1f460gRz49TSKoUqcxQFUL9CrzM-jq5Oq5rqzmWBS2HUeG56-CJp5SSOWPDUw/exec';
 
-  // Live audio list is derived dynamically from window.UniLingo.BY (1,006 MP3s) in getAudioFiles()
-  const AUDIO_FILES = [];
+  // Complete verified audio manifest, including lazy-loaded lessons (1,004 MP3s).
+  const AUDIO_FILES = "c01 c01_ice c02 c02_ice c03 c03_ice c04 c04_ice c05 c05_ice c06 c06_ice c07 c07_ice c08 c08_ice c09 c09_ice c10 c10_ice c11 c11_ice c12 c12_ice d1 d2 d3 d4 d5 d6 d7 d8 d9 g01 g02 g03 g04 g06 g07 g08 g09 g10 g11 g12 g13 g14 g15 g16 g17 g18 g19 g20 g21 g22 g23 g24 h01 h01_ice h02 h02_ice h03 h03_ice h04 h04_ice h05 h05_ice h06 h06_ice h07 h07_ice h08 h08_ice h09 h09_ice h10 h10_ice h11 h11_ice h12 h12_ice k01 k02 k03 k04 k05 k06 k07 k08 k09 l02_1 l02_2 l02_3 l02_4 l02_5 l02_6 l03_1 l03_2 l03_3 l03_4 l03_5 l03_6 l04_1 l04_2 l04_3 l04_4 l04_5 l04_6 l05_1 l05_2 l05_3 l05_4 l05_5 l05_6 l06_1 l06_2 l06_3 l06_4 l06_5 l06_6 l07_1 l07_2 l07_3 l07_4 l07_5 l07_6 l08_1 l08_2 l08_3 l08_4 l08_5 l08_6 l09_1 l09_2 l09_3 l09_4 l09_5 l09_6 l1 l10_1 l10_2 l10_3 l10_4 l10_5 l10_6 l11_1 l11_2 l11_3 l11_4 l11_5 l11_6 l12_1 l12_2 l12_3 l12_4 l12_5 l12_6 l13_1 l13_2 l13_3 l13_4 l13_5 l13_6 l14_1 l14_2 l14_3 l14_4 l14_5 l14_6 l15_1 l15_2 l15_3 l15_4 l15_5 l15_6 l16_1 l16_2 l16_3 l16_4 l16_5 l16_6 l17_1 l17_2 l17_3 l17_4 l17_5 l17_6 l18_1 l18_2 l18_3 l18_4 l18_5 l18_6 l19_1 l19_2 l19_3 l19_4 l19_5 l19_6 l2 l20_1 l20_2 l20_3 l20_4 l20_5 l20_6 l21_1 l21_2 l21_3 l21_4 l21_5 l21_6 l22_1 l22_2 l22_3 l22_4 l22_5 l22_6 l23_1 l23_2 l23_3 l23_4 l23_5 l23_6 l24_1 l24_2 l24_3 l24_4 l24_5 l24_6 l25_1 l25_2 l25_3 l25_4 l25_5 l25_6 l26_1 l26_2 l26_3 l26_4 l26_5 l26_6 l27_1 l27_2 l27_3 l27_4 l27_5 l27_6 l28_1 l28_2 l28_3 l28_4 l28_5 l28_6 l29_1 l29_2 l29_3 l29_4 l29_5 l29_6 l3 l30_1 l30_2 l30_3 l30_4 l30_5 l30_6 l4 l5 l6 l7 lg01 lg02 lg03 lg04 lg05 lg06 lg07 lg08 m1 m6 mp01 mp02 mp03 mp04 mp05 mp06 op01 op02 op03 op04 p01 p01_cr p02 p02_cr p03 p03_cr p04 p04_cr p05 p05_cr p06 p06_cr p07 p07_cr p08 p08_cr p09 p09_cr p10 p10_cr p11 p11_cr p12 p12_cr p13 p13_cr p14 p14_cr r01 r02 r03 r04 r05 s01 s02 s03 s04 s05 s06 s07 s08 s09 s1 s10 s11 s12 s13 s14 s15 sh01 sh02 sh03 v001 v002 v003 v004 v005 v006 v007 v008 v009 v010 v011 v012 v013 v014 v015 v016 v017 v018 v019 v020 v021 v022 v023 v024 v025 v026 v027 v028 v029 v030 v031 v032 v033 v034 v035 v036 v037 v038 v039 v040 v041 v042 v043 v044 v045 v046 v047 v048 v049 v050 v051 v052 v053 v054 v055 v056 v057 v058 v059 v060 v061 v062 v063 v064 v065 v066 v067 v068 v069 v070 v071 v072 v073 v074 v075 v076 v077 v078 v079 v080 v081 v082 v083 v084 v085 v086 v087 v088 v089 v090 v091 v092 v093 v094 v095 v096 v097 v098 v099 v100 v101 v102 v103 v104 v105 v106 v107 v108 v109 v110 v111 v112 v113 v114 v115 v116 v117 v118 v119 v120 v121 v122 v123 v124 v125 v126 v127 v128 v129 v130 v131 v132 v133 v134 v135 v136 v137 v138 v139 v140 v141 v142 v143 v144 v145 v146 v147 v148 v149 v150 v151 v152 v153 v154 v155 v156 v157 v158 v159 v160".split(" ").flatMap(id=>[id+".mp3",id+"_s.mp3"]);
 
   /* =========================================================================
    * 1. Tiny, Zero-Dependency QR Code SVG Generator (ISO/IEC 18004, EC Level M)
@@ -126,7 +126,7 @@
       const neededBits = 4 + countBits + bytes.length * 8;
       if (neededBits <= capBits) break;
     }
-    if (version > 10) version = 10;
+    if(version>10)throw new RangeError("QR capacity exceeded");
 
     const spec = QR_M_SPECS[version];
     const [totalDataCW, ecPerBlock, g1B, g1CW, g2B, g2CW] = spec;
@@ -431,9 +431,9 @@
   }
 
   /* =========================================================================
-   * 2. PWA Install Prompt Capture & Offline 1,006-Audio Cacher
+   * 2. PWA Install Prompt Capture & Offline 1,004-Audio Cacher
    * ========================================================================= */
-  let deferredPrompt = window.UniLingoEarlyInstallPrompt || null;
+  let deferredPrompt = typeof window !== "undefined" ? window.UniLingoEarlyInstallPrompt || null : null;
   let isInstalled = false;
 
   if (typeof window !== 'undefined') {
@@ -513,19 +513,8 @@
   }
 
   function getAudioFiles() {
-    if (typeof window !== 'undefined' && window.UniLingo && window.UniLingo.BY) {
-      const ids = Object.keys(window.UniLingo.BY);
-      if (ids.length > 0) {
-        const set = new Set();
-        for (let i = 0; i < ids.length; i++) {
-          const id = ids[i];
-          set.add(`${id}.mp3`);
-          set.add(`${id}_s.mp3`);
-        }
-        return Array.from(set);
-      }
-    }
-    return AUDIO_FILES;
+    // Include lazy-loaded courses before a learner has opened them.
+    return AUDIO_FILES.slice();
   }
 
   function formatCount(n, lang) {
@@ -559,8 +548,9 @@
     return baseUrl;
   }
 
-  async function cacheAllAudio(onProgress) {
-    const files = getAudioFiles();
+  async function cacheAllAudio(onProgress,ids) {
+    const selected=ids&&new Set(ids);
+    const files=getAudioFiles().filter(f=>!selected||selected.has(f.replace(/(?:_s)?\.mp3$/,'')));
     const total = files.length;
     const urls = files.map((f) => `./audio/${f}`);
     const lang = getLang();
@@ -574,22 +564,31 @@
       return { total, cached: 0, newlyCached: 0, unsupported: true };
     }
 
-    const cache = await caches.open(CACHE_NAME);
+    let cache;
+    try {cache=await caches.open(CACHE_NAME)} catch(_){
+      window.UniLingo?.toast(lang==='pt'?'Armazenamento indisponível.':'Offline storage unavailable.');
+      return {total,cached:0,unsupported:true}
+    }
+    let cached=0;
     let done = 0;
     let newlyCached = 0;
     let idx = 0;
-    const concurrency = 6;
+    const concurrency = navigator.connection?.saveData?2:4;
 
     const worker = async () => {
       while (idx < total) {
         const url = urls[idx++];
         try {
           const hit = await cache.match(url);
-          if (!hit) {
-            const res = await fetch(url);
-            if (res && res.ok) {
-              await cache.put(url, res);
-              newlyCached++;
+          if (hit?.status===200) cached++; else {
+            const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),18000);
+            let res;
+            try{res=await fetch(url,{signal:controller.signal});
+            if(res.ok)await res.clone().arrayBuffer();
+            }finally{clearTimeout(timer)}
+            if (res?.status===200 && !res.headers.get("content-type")?.includes("text/html")) {
+              if(!(await cache.match(url)))await cache.put(url, res);
+              newlyCached++;cached++;
             }
           }
         } catch (_) {
@@ -597,7 +596,7 @@
         }
         done++;
         if (typeof onProgress === 'function') {
-          onProgress({ done, total, newlyCached });
+          onProgress({ done, total, newlyCached, cached });
         }
       }
     };
@@ -605,16 +604,16 @@
     await Promise.all(Array.from({ length: concurrency }, worker));
 
     // Also notify active Service Worker if present
-    if (navigator.serviceWorker && navigator.serviceWorker.controller) {
+    if (!selected && navigator.serviceWorker && navigator.serviceWorker.controller) {
       navigator.serviceWorker.controller.postMessage({type:'WARM_OFFLINE_APP'});
-      navigator.serviceWorker.controller.postMessage({ type: 'CACHE_ALL_AUDIO', urls });
+
     }
 
-    const doneMsg = lang === 'pt'
+    const doneMsg = cached<total ? (lang==='pt'?`${cached}/${total} salvos. Tente novamente.`:`${cached}/${total} saved. Retry to download missing clips.`) : lang === 'pt'
       ? `Todos os ${fmtTotal} áudios prontos para uso offline!`
       : `All ${fmtTotal} audios cached for offline use!`;
     if (window.UniLingo && window.UniLingo.toast) window.UniLingo.toast(doneMsg);
-    return { total, cached: done, newlyCached };
+    return { total, cached, newlyCached };
   }
 
   if (typeof window !== 'undefined') {
@@ -829,7 +828,8 @@
     const c = COPY[lang] || COPY.pt;
     const shareUrl = getShareUrl();
     const localMode = isLoopbackOrFile();
-    const qrSvg = makeQRSvg(shareUrl);
+    let qrSvg;
+    try{qrSvg=makeQRSvg(shareUrl)}catch{qrSvg=lang==="pt"?"Link longo. Copie abaixo.":"Long link. Copy it below."}
     const audioCountFmt = formatCount(getAudioFiles().length, lang);
     const audioTitle = c.audioTitle.replace('{N}', audioCountFmt);
     const audioDesc = c.audioDesc.replace('{N}', audioCountFmt);
@@ -933,51 +933,18 @@
       const statusEl = document.getElementById('ul-inst-audio-status');
       if (progWrap) progWrap.style.display = 'block';
 
-      const res = await cacheAllAudio(({ done, total }) => {
+      const res = await cacheAllAudio(({ done, total, cached }) => {
         const pct = Math.round((done / total) * 100);
         if (progBar) progBar.style.width = `${pct}%`;
-        if (statusEl) statusEl.textContent = `${done} / ${total} (${pct}%)`;
+        if (statusEl) statusEl.textContent = `${cached} / ${total}`;
       });
 
       audioBtn.disabled = false;
-      audioBtn.textContent = res && res.unsupported ? audioBtnTxt : audioDoneTxt;
+      audioBtn.textContent = res && (res.unsupported || res.cached<res.total) ? audioBtnTxt : audioDoneTxt;
     };
   }
 
-  // Also enhance Settings (#revisar) with a quick Install & Offline Audio card when visited
-  function maybeEnhanceSettings() {
-    if (typeof document === 'undefined' || typeof location === 'undefined') return;
-    if (location.hash !== '#revisar') return;
-    const app = document.getElementById('app');
-    if (!app || document.getElementById('ul-settings-install-box')) return;
-    const lang = getLang();
-    const audioCountFmt = formatCount(getAudioFiles().length, lang);
-    const box = document.createElement('div');
-    box.id = 'ul-settings-install-box';
-    box.className = 'box';
-    box.style.marginTop = '14px';
-    box.innerHTML = `
-      <b>📱 ${lang === 'pt' ? 'Instalar no Celular & Áudios Offline' : 'Install on Phone & Offline Audios'}</b>
-      <p class="small mut" style="margin:6px 0 10px">${lang === 'pt' ? `Gere o QR Code para iPhone/Android ou baixe todos os ${audioCountFmt} áudios para estudar sem internet.` : `Show the QR code for iPhone/Android or cache all ${audioCountFmt} audios for offline study.`}</p>
-      <div style="display:flex;gap:8px;flex-wrap:wrap">
-        <button type="button" class="btn" id="ul-settings-open-qr">${lang === 'pt' ? 'Abrir QR & Instalar' : 'Open QR & Install'}</button>
-        <button type="button" class="btn o" id="ul-settings-cache-audio">${lang === 'pt' ? `Baixar ${audioCountFmt} Áudios Offline` : `Cache ${audioCountFmt} Audios Offline`}</button>
-      </div>
-    `;
-    app.appendChild(box);
-    document.getElementById('ul-settings-open-qr').onclick = openModal;
-    document.getElementById('ul-settings-cache-audio').onclick = () => cacheAllAudio();
-  }
-
-  if (typeof window !== 'undefined') {
-    window.addEventListener('hashchange', () => setTimeout(maybeEnhanceSettings, 60));
-    if (typeof document !== 'undefined') {
-      if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', () => setTimeout(maybeEnhanceSettings, 60));
-      } else {
-        setTimeout(maybeEnhanceSettings, 60);
-      }
-    }
+  if(typeof window!=="undefined"){
     window.UniLingoInstall = {
       open: openModal,
       close: closeModal,

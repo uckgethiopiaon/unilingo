@@ -130,32 +130,6 @@
     return BIBLIA_THEMES[1];
   }
 
-  function ensureAudioRegistered(U) {
-    if (!U || !U.BY || !U.WAVE2) return;
-    const pb = U.WAVE2.pulpit_bible || [];
-    pb.forEach((p) => {
-      if (!U.BY[p.id]) {
-        U.BY[p.id] = { id: p.id, am: p.am, tts: p.am, tr: p.tr, pt: p.nkjv_pt, en: p.nkjv_en };
-      }
-      if (p.call_response && !U.BY[p.call_response.id]) {
-        const cr = p.call_response;
-        const txt = cr.leader_am + " " + cr.people_am;
-        U.BY[cr.id] = { id: cr.id, am: txt, tts: txt, tr: cr.leader_tr + " " + cr.people_tr, pt: cr.pt, en: cr.en };
-      }
-    });
-    const pareto = U.WAVE2.pareto_80_20 || {};
-    (pareto.patterns || []).forEach((k) => {
-      if (!U.BY[k.id]) {
-        U.BY[k.id] = { id: k.id, am: k.am, tts: k.am, tr: k.tr, pt: k.pt, en: k.en };
-      }
-    });
-    (pareto.root_families || []).forEach((r) => {
-      if (!U.BY[r.id]) {
-        U.BY[r.id] = { id: r.id, am: r.tts, tts: r.tts, tr: r.root, pt: r.meaning_pt, en: r.meaning_en };
-      }
-    });
-  }
-
   /* ── Try-It-Now mini-drills for all 9 Core Grammar patterns ────── */
   const PARETO_DRILLS = {
     k01: {
@@ -274,7 +248,7 @@
   function renderBiblia() {
     injectStyles();
     const U = window.UniLingo;
-    ensureAudioRegistered(U);
+
     const L = U.lang();
     const pt = L === "pt";
     const items = (U.WAVE2 && U.WAVE2.pulpit_bible) || [];
@@ -533,7 +507,7 @@
 
   function initBiblia() {
     const U = window.UniLingo;
-    ensureAudioRegistered(U);
+
     const pt = U.lang() === "pt";
     const items = (U.WAVE2 && U.WAVE2.pulpit_bible) || [];
     const body = document.getElementById("w2-biblia-body");
@@ -607,7 +581,7 @@
   function render8020() {
     injectStyles();
     const U = window.UniLingo;
-    ensureAudioRegistered(U);
+
     const pt = U.lang() === "pt";
     const pareto = (U.WAVE2 && U.WAVE2.pareto_80_20) || { patterns: [], root_families: [] };
     const pCount = (pareto.patterns || []).length;
@@ -740,7 +714,7 @@
 
   function init8020() {
     const U = window.UniLingo;
-    ensureAudioRegistered(U);
+
     const pt = U.lang() === "pt";
     const pareto = (U.WAVE2 && U.WAVE2.pareto_80_20) || { patterns: [], root_families: [] };
     const patterns = pareto.patterns || [];

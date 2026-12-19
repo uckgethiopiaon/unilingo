@@ -1,11 +1,14 @@
 /* UniLingo PWA: versioned app shell; preserve previously downloaded media. */
-const CACHE_NAME = 'unilingo-v17';
+const CACHE_NAME = 'unilingo-v20';
 const APP_SCOPE = self.registration.scope;
 const INDEX_URL = new URL('index.html', APP_SCOPE).href;
 
 const CORE_ASSETS = [
+  "./journey.js","./journey.css",
   './index.html',
   './legal-credits.html',
+  './fidel-trail.js',
+  './phone-music.js',
   './picture-match.js',
   './word-grid.js',
   './scroll-lock.js',
@@ -77,14 +80,14 @@ const SHELL_ASSETS = CORE_ASSETS.filter(asset =>
 );
 // Recovery must never repopulate an evicted cache with a different release.
 const SHELL_INTEGRITY = {
-  "./index.html": "sha256-oTy/FtUvokKjVzJj9J9kizldOK0eYlJE4C9OqIJP/ls=",
-  "./legal-credits.html": "sha256-h18MIRvImEmEOYILJYgffQk9igKyqQlaMIHSfarjHcY=",
+  "./index.html": "sha256-tqNavT+DWzB7PKiTQq0bEkvbYaJ/M8MGJCp1VnM8mlI=",
+  "./legal-credits.html": "sha256-r3FcrB1XhQwex4ZCuNpmn3vMMq432D9Q+3FUZ5Wgdvc=",
   "./picture-match.js": "sha256-7T4seXLjd1kbLHi0AD0XgAr1y5ywaJ0lwDlrozboNag=",
   "./word-grid.js": "sha256-TQK7ciKqYbHVuPOJcfe/Y/Oc+faYjlOeVfvM6c3tPLI=",
   "./scroll-lock.js": "sha256-ty51e9zpsq6hJyDusTE8jbMjD5ZhCII66eDa3udHKi4=",
   "./anbessa-reaction.js": "sha256-wETj9TUCE6Y6d8RP4g107wrB/GomApF0Caiw0jpLyNM=",
   "./cultural-picture-cues.js": "sha256-uXLhVw1fCd2gZKNqqJZDUxo8/XltrNkTnxWpzmN1qwk=",
-  "./puzzle-flow.js": "sha256-VeuvvcOb8y7nFc9B0TvjME7pwApDzd8TJSNWbu5v5bQ=",
+  "./puzzle-flow.js": "sha256-7wQ4teCYxz1Uxmyf4mnXhv3Hpy8PIfk7WuUX839+7IE=",
   "./everyday-context.js": "sha256-qOvejU3siu9M3ez9hdOudHf2S9JuWa57pDCSWlK16/0=",
   "./learning-purpose.js": "sha256-N8GjmJb1cynEXZe1Hpmqo2d9v/kaKIpGI+ov54xYcmQ=",
   "./culture-pictures/adwa.svg": "sha256-M1lx4wrdI3Wi9GtNlvhRyenD5AbJxJ9Oz/zKgFa1p8A=",
@@ -94,38 +97,42 @@ const SHELL_INTEGRITY = {
   "./culture-pictures/dam.svg": "sha256-CvFLw/+mAUfDIuxXrFGa70uaweEfwO4zqAy/f5oed2M=",
   "./culture-pictures/flag.svg": "sha256-TbFHvyH5lqxr7TY1TnJbkMZFyb9rb5nN1uBvKSKcoDc=",
   "./culture-pictures/highlands.svg": "sha256-auq5mV5YlQ2DN5IKk/YfJ+wlXDam1HwaBJ20IYx1giU=",
-  "./manifest.json": "sha256-GKQNwOmS2AeJg0B1/NdSZqWUJ0NQh2Sku9akhck1PzE=",
+  "./manifest.json": "sha256-dlmheLsZEndMv/Dc84PHHJEd2BWfro7b4ni59WEE1SM=",
   "./mascot-anbessa.jpg": "sha256-Zt7wvw6SGRy2q5DccJ7MH5IxMuMKt8+chGRQHAIYPW4=",
   "./icon-192.png": "sha256-MYf811ED/4+9ikkocSxX9+VyypkY5p9FKg97y1+fZg4=",
   "./icon-512.png": "sha256-N9lNF56vI5A7L7Zo7LHktBKJFebb5rHI9bdMi2vsBbQ=",
   "./wave6-rewards-avatars.js": "sha256-CEx8cpOxGAzWoADOwREnu/WFbGsJF2H0mbZUDU57aIQ=",
-  "./wave2-pulpit-8020.js": "sha256-NLKhdyHvs5/4GKt9oBM2pNwu82k2iV+T1SZy48XI1LM=",
-  "./wave2-tradecraft.js": "sha256-9CQ+ui0eMSzll9KZv8hjuSx7/GF/2MfbK7zJJAT4WBE=",
+  "./wave2-pulpit-8020.js": "sha256-FfYZYltB4w9ROu/DlJFxRPLN7Yh/VbE2FPGm53wt8Xc=",
+  "./wave2-tradecraft.js": "sha256-KUzB/sLmarnNztbMjVsYlGW99eFFi8c3mGEOLbRy8i0=",
   "./wave2-fidel-draw.js": "sha256-F+BYsvSzOWOIR8tt3oSwq9q1ZQAAIdoS/1a+1IX1gbY=",
-  "./wave2-team-league.js": "sha256-KfGg/6e6kV/63wTGUB+AK8o8FcP1DXspap78hwZ4Ad0=",
-  "./wave2-install-qr.js": "sha256-wXKVm62PUYzgiSwiZdAooU1ac1PIubj7cbtiqwpSboo=",
-  "./wave3-nlp-gamma.js": "sha256-HSvFM3tUoSi8F7S0sYrect4ggSXpCy0XWlNIQNXf9Ic=",
+  "./wave2-team-league.js": "sha256-4ukCR91x6PENbFmsfB2i9/Vcujsez3Q9lLLTc9HbWQc=",
+  "./wave2-install-qr.js": "sha256-sFZd6jVw8qXd/qVBKLrjzqfxMd1G9xqMecRkE5LIVCY=",
+  "./wave3-nlp-gamma.js": "sha256-26FYVXhuve02jvEwLIAPbZF91FR3kJiuXIqf6eSLWzA=",
   "./wave3-commute-stories.js": "sha256-4jbuIhYef6a79go8pxo8ch9Pk+aginTxmOvMwYbRMZI=",
   "./wave9-local-mic.js": "sha256-W2iwHGFh/m1qw8p9+F9XYpdgqaYbVVsl5PgXHf2uMDA=",
   "./wave3-visuals-mnemonics.js": "sha256-yvlUsAu2fwFCDpf9fcwbTl3sNBuIBaoroUHCO3u56eE=",
-  "./wave3-auth-gate.js": "sha256-0wVKUqehmEe4BSU5uZL2j1eo9qhtQpAk6mI8XnRAhR4=",
+  "./wave3-auth-gate.js": "sha256-O5YnyGdJjJ7AkUaO65yAX+b1o9bXVDzjVTd4h77ylz4=",
   "./wave8-curriculum-context.js": "sha256-ZaukY7k8ATBHTSjps95dstH9eTJNxZ/+mzM/XTHA/Fc=",
-  "./wave4-course33.js": "sha256-sAtLXP/2wC01IbTxfMnZ1mlXv0Z0C9Vgszvwnoxjiso=",
+  "./wave4-course33.js": "sha256-78f3fYLKNy7k0yAXiZImj5DZEKA129LhiCY9Thn9L94=",
   "./wave4-who-is-this.js": "sha256-MUy8scGEo2vZjCnk9Ai1U3Q9A5N8r771FA49jG0uwzk=",
-  "./wave5-vocab500.js": "sha256-84/DlFCXYnG83X566/KSoTBnFceVtwGkpQgp63F4ULg=",
+  "./wave5-vocab500.js": "sha256-7lR3IQyp9XggvJCc6MFVsHINnp8SusjU6nJ6JBde6N4=",
   "./wave8-culture-cards.js": "sha256-y+oxxQaLf+ZxpprDA07TMUnkkEgL9gYJLfXRM1HinXI=",
-  "./wave10-city-arrivals.js": "sha256-XPjbBnkLyhyMnL4M3eHVJg6GQfMk8L/2iHnHQzHsAIs=",
+  "./wave10-city-arrivals.js": "sha256-ezE+jPtZimWKBhH/tJfEXO0Plnjjxfv92l7Hm7kYcjA=",
   "./arrival-photos/harar.jpg": "sha256-ToDrqm9xCfB3JKBNtB25Nl0XLL6+F5yAirt0apFTvrk=",
   "./arrival-photos/dire.jpg": "sha256-+eiYIWy7HqtQalAwfmVMOqZYBV+GgV+FhrtYHU4XUN8=",
   "./arrival-photos/bahir.jpg": "sha256-bhnmyqPZF/iybZ6w55wCsexUKA/DWxBbTmnlLp9vW0Q=",
   "./arrival-photos/lalibela.jpg": "sha256-rD5QIL9NyudWhRIWNU116zRiqFFVvp2cdu/lt82de50=",
-  "./wave5-ethiopia-map.js": "sha256-HbSuYfUNwFpQCAypR4350IdZiS6xiQ5UF8opIN9rr34=",
+  "./wave5-ethiopia-map.js": "sha256-DPl6yOcQALEghH5L7Sl1RiNTI65/T/Z0VrXtVC8e4+M=",
   "./wave7-mechanics.js": "sha256-+IEMgP6dp2/DVU/ReN2KEgKbHIkdi/xlwUwSfvHmffU=",
   "./wave9-mistake-clinic.js": "sha256-HcX9IuffODsDQHacTC8dp7Vph8kpuznmyqV9ij/4XmA=",
   "./wave9-city-missions.js": "sha256-8DPCskgMPSNA8BGTn4hjHPcPqSNNvxEic6rj9s4ivAg=",
   "./wave9-phrasebook.js": "sha256-Zd6g1OoUO+7EiutK1srjW8jk4WJnzeTJYwK6IMfCeFo=",
-  "./wave11-pastor-level3.js": "sha256-HFQJuv2Foa4jEHxafhhDft70jSI44p5ViB/mEHtEusA=",
-  "./wave12-flashquest.js": "sha256-Y0HGlOJdBDKZS8R+I6Qcy5APKINtu1toFtENIGiBRsc="
+  "./wave11-pastor-level3.js": "sha256-G9jXdsqZywfgrys2chKFS0kE9dmnUxOmoXnJpJC3wdY=",
+  "./wave12-flashquest.js": "sha256-Y0HGlOJdBDKZS8R+I6Qcy5APKINtu1toFtENIGiBRsc=",
+  "./phone-music.js": "sha256-oZdgPYeUPUTCFMg939Fwz7gBTyrsw+aMSvWiWA3IEUY=",
+  "./fidel-trail.js": "sha256-vs/7y/ikD/x+HxZvbFMpKIcHrigRoG9Q6nZJYg7pQJg=",
+  "./journey.js": "sha256-XlETrcKXwgd3iqv19AvruzLxWSBMJT3EzqzQAcXnHNQ=",
+  "./journey.css": "sha256-gZrgnwO2Of5mPN2qQKWIjkPJeg3zKRIpqBa09hgLKSY="
 };
 const SHELL_PATHS = new Map(SHELL_ASSETS.map(asset => {
   const url = new URL(asset, APP_SCOPE);
@@ -224,13 +231,14 @@ self.addEventListener('fetch', event => {
     event.respondWith(matchShell(shellKey).then(res => res || offline()));
     return;
   }
+  if (/\/(learning-music|memory|calm)\.mp3$/.test(url.pathname)) return; // Preserve native byte-range streaming.
   if (!MEDIA_PATTERN.test(url.pathname)) return;
   const work = (async () => {
-    const cache = await caches.open(CACHE_NAME);
+    const cache = await caches.open(AUDIO_PATTERN.test(url.pathname)?"unilingo-v13":CACHE_NAME);
     const cached = await matchMedia(cache,req);
     if (cached) return {response:cached};
     const response = await fetch(req);
-    if (response.ok && response.status === 200) {
+    if (response.ok && response.status === 200 && !response.headers.get("content-type")?.includes("text/html")) {
       return {response, stored:cache.put(req,response.clone()).catch(()=>{})};
     }
     return {response};
@@ -249,50 +257,4 @@ self.addEventListener('message', (event) => {
     return;
   }
 
-  if (data.type === 'CACHE_ALL_AUDIO' && Array.isArray(data.urls)) {
-    const urls = [...new Set(data.urls.map(value =>
-      typeof value === 'string' ? scopedURL(value) : null
-    ).filter(url => url && AUDIO_PATTERN.test(url.pathname)).map(url => url.href))];
-    const total = urls.length;
-    event.waitUntil((async () => {
-      const cache = await caches.open(CACHE_NAME);
-      let done = 0;
-      let attempted = 0;
-      const concurrency = 3;
-      let idx = 0;
-
-      const notify = async () => {
-        const clients = await self.clients.matchAll({ includeUncontrolled: true });
-        for (const client of clients) {
-          client.postMessage({ type: 'AUDIO_CACHE_PROGRESS', done, total, failed:attempted-done, complete:attempted===total });
-        }
-      };
-
-      const worker = async () => {
-        while (idx < total) {
-          const current = urls[idx++];
-          try {
-            const existing = await matchMedia(cache,current);
-            if (existing) done++;
-            else {
-              const res = await fetch(current);
-              if (res.ok && res.status === 200) {
-                await cache.put(current, res);
-                done++;
-              }
-            }
-          } catch (_) {
-            // Continue caching remaining audio files
-          }
-          attempted++;
-          if (attempted % 10 === 0 || attempted === total) {
-            await notify();
-          }
-        }
-      };
-
-      if (!total) await notify();
-      else await Promise.all(Array.from({ length: concurrency }, worker));
-    })());
-  }
 });
