@@ -149,7 +149,7 @@
     let context;
     try{
       context=new C();
-      const modelURL=new URL("audio/"+modelId+".mp3",root.location.href);
+      const modelURL=new URL("audio/"+(root.UniLingo?.audioFile?.(modelId)||modelId+".mp3"),root.location.href);
       if(modelURL.origin!==root.location.origin)return null;
       const decode=async url=>{
         const r=await root.fetch(url);

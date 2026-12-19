@@ -1,5 +1,5 @@
 /* UniLingo PWA: versioned app shell; preserve previously downloaded media. */
-const CACHE_NAME = 'unilingo-v24';
+const CACHE_NAME = 'unilingo-v25';
 const PRONUNCIATION_CACHE = 'unilingo-audio-r21-colab';
 const PRONUNCIATION_RELEASE = 'r21-colab';
 const APP_SCOPE = self.registration.scope;
@@ -82,8 +82,8 @@ const SHELL_ASSETS = CORE_ASSETS.filter(asset =>
 );
 // Recovery must never repopulate an evicted cache with a different release.
 const SHELL_INTEGRITY = {
-  "./index.html": "sha256-MRGK2ZoNDD6GG0p8yYJiLKHxdWcN4+fof92cd4eG5cg=",
-  "./legal-credits.html": "sha256-85+uEbyeKlM6x5lKvtqf2RciURjQpjUQHq/zAq3vDdo=",
+  "./index.html": "sha256-pDzCWEhUd7/RSte7fHZzNW9Rg3mMTtdrOcqA0uiRVA8=",
+  "./legal-credits.html": "sha256-PyOqHJMdLVAQbJwKIKDShcbTmtEeAhPahG5q6bFNlb0=",
   "./picture-match.js": "sha256-7T4seXLjd1kbLHi0AD0XgAr1y5ywaJ0lwDlrozboNag=",
   "./word-grid.js": "sha256-TQK7ciKqYbHVuPOJcfe/Y/Oc+faYjlOeVfvM6c3tPLI=",
   "./scroll-lock.js": "sha256-ty51e9zpsq6hJyDusTE8jbMjD5ZhCII66eDa3udHKi4=",
@@ -108,16 +108,16 @@ const SHELL_INTEGRITY = {
   "./wave2-tradecraft.js": "sha256-KUzB/sLmarnNztbMjVsYlGW99eFFi8c3mGEOLbRy8i0=",
   "./wave2-fidel-draw.js": "sha256-F+BYsvSzOWOIR8tt3oSwq9q1ZQAAIdoS/1a+1IX1gbY=",
   "./wave2-team-league.js": "sha256-Amqhk3FvuDfwjh5ma9SmRKyuFHHYLPfPyd9CvGPDws0=",
-  "./wave2-install-qr.js": "sha256-hjfQyBNttAe83Q6heL4VeijBUcXcNhs64C0I4U1Pn3c=",
+  "./wave2-install-qr.js": "sha256-IJ9iKrKXOsxB6x9EAEdVu1ITtLOc2EkNwS3k85zTwdU=",
   "./wave3-nlp-gamma.js": "sha256-+XsAmOloI+Yq4HGx7JO6f1iVEMvhvBOrHxOTB8SNqBw=",
   "./wave3-commute-stories.js": "sha256-4jbuIhYef6a79go8pxo8ch9Pk+aginTxmOvMwYbRMZI=",
-  "./wave9-local-mic.js": "sha256-W2iwHGFh/m1qw8p9+F9XYpdgqaYbVVsl5PgXHf2uMDA=",
+  "./wave9-local-mic.js": "sha256-QKqc5dd6lO+hWCoWbTNSpkFpBVZbs4exKIszpbCh5yQ=",
   "./wave3-visuals-mnemonics.js": "sha256-yvlUsAu2fwFCDpf9fcwbTl3sNBuIBaoroUHCO3u56eE=",
   "./wave3-auth-gate.js": "sha256-O5YnyGdJjJ7AkUaO65yAX+b1o9bXVDzjVTd4h77ylz4=",
   "./wave8-curriculum-context.js": "sha256-ZaukY7k8ATBHTSjps95dstH9eTJNxZ/+mzM/XTHA/Fc=",
-  "./wave4-course33.js": "sha256-0XsnYtYQkVKGgoelzwz5qARcjoS+2G6a/hDn6uvOMm4=",
+  "./wave4-course33.js": "sha256-g+nWjyS/6zyZbgakSwvQFNR0X+jTWGIk4LZEU3J3c/M=",
   "./wave4-who-is-this.js": "sha256-MUy8scGEo2vZjCnk9Ai1U3Q9A5N8r771FA49jG0uwzk=",
-  "./wave5-vocab500.js": "sha256-7lR3IQyp9XggvJCc6MFVsHINnp8SusjU6nJ6JBde6N4=",
+  "./wave5-vocab500.js": "sha256-VVSohf3QakoI48HhEeZoBso5wVdXEkgG1+jpH/IXseA=",
   "./wave8-culture-cards.js": "sha256-y+oxxQaLf+ZxpprDA07TMUnkkEgL9gYJLfXRM1HinXI=",
   "./wave10-city-arrivals.js": "sha256-ezE+jPtZimWKBhH/tJfEXO0Plnjjxfv92l7Hm7kYcjA=",
   "./arrival-photos/harar.jpg": "sha256-ToDrqm9xCfB3JKBNtB25Nl0XLL6+F5yAirt0apFTvrk=",
@@ -128,7 +128,7 @@ const SHELL_INTEGRITY = {
   "./wave7-mechanics.js": "sha256-+IEMgP6dp2/DVU/ReN2KEgKbHIkdi/xlwUwSfvHmffU=",
   "./wave9-mistake-clinic.js": "sha256-HcX9IuffODsDQHacTC8dp7Vph8kpuznmyqV9ij/4XmA=",
   "./wave9-city-missions.js": "sha256-8DPCskgMPSNA8BGTn4hjHPcPqSNNvxEic6rj9s4ivAg=",
-  "./wave9-phrasebook.js": "sha256-Zd6g1OoUO+7EiutK1srjW8jk4WJnzeTJYwK6IMfCeFo=",
+  "./wave9-phrasebook.js": "sha256-onsMqAcUURARuAAy3Q2/0Rc5WQiJfz+y1bSmYtl8nLs=",
   "./wave11-pastor-level3.js": "sha256-G9jXdsqZywfgrys2chKFS0kE9dmnUxOmoXnJpJC3wdY=",
   "./wave12-flashquest.js": "sha256-Y0HGlOJdBDKZS8R+I6Qcy5APKINtu1toFtENIGiBRsc=",
   "./phone-music.js": "sha256-oZdgPYeUPUTCFMg939Fwz7gBTyrsw+aMSvWiWA3IEUY=",
@@ -222,13 +222,32 @@ function offline() {
 }
 
 // Keep old downloads available offline, but never mark them as Colab audio.
+async function cachedPronunciation(req, cached) {
+  const range = req.headers.get('range');
+  if (!range || cached.status !== 200) return cached;
+  const ir = req.headers.get('if-range');
+  if (ir && (ir.startsWith('W/') || (ir !== cached.headers.get('etag') && ir !== cached.headers.get('last-modified')))) return cached;
+  const m = /^bytes=(\d*)-(\d*)$/i.exec(range.trim());
+  const body = await cached.blob(), size = BigInt(body.size), h = new Headers(cached.headers);
+  h.set('Accept-Ranges', 'bytes'); h.delete('Content-Encoding'); h.delete('Transfer-Encoding');
+  let start, end;
+  if (m && size > 0n) {
+    if (m[1]) { start = BigInt(m[1]); end = m[2] ? BigInt(m[2]) : size - 1n; if (end >= size) end = size - 1n; }
+    else if (m[2] && BigInt(m[2]) > 0n) { const suffix = BigInt(m[2]); start = suffix >= size ? 0n : size - suffix; end = size - 1n; }
+  }
+  if (start === undefined || start >= size || start > end) { h.set('Content-Range', 'bytes */' + size); h.set('Content-Length', '0'); return new Response(null, {status:416, headers:h}); }
+  const chunk = body.slice(Number(start), Number(end + 1n), body.type);
+  h.set('Content-Range', 'bytes ' + start + '-' + end + '/' + size); h.set('Content-Length', String(chunk.size));
+  return new Response(chunk, {status:206, headers:h});
+}
+
 async function pronunciation(req, url) {
   const key = new URL(url);
   key.search = '';
   const freshOnly = url.searchParams.get('voice') === PRONUNCIATION_RELEASE;
   const cache = await caches.open(PRONUNCIATION_CACHE);
   const cached = await cache.match(key.href);
-  if (cached) return {response:cached};
+  if (cached) return {response:await cachedPronunciation(req,cached)};
   const network = new URL(key);
   network.searchParams.set('voice', PRONUNCIATION_RELEASE);
   let response;
@@ -240,7 +259,7 @@ async function pronunciation(req, url) {
   } catch (_) {}
   if (!freshOnly) {
     const fallback = await matchMedia(await caches.open(CACHE_NAME), key.href);
-    if (fallback) return {response:fallback};
+    if (fallback) return {response:await cachedPronunciation(req,fallback)};
   }
   return {response:offline()};
 }

@@ -552,7 +552,8 @@
     const selected=ids&&new Set(ids);
     const files=getAudioFiles().filter(f=>!selected||selected.has(f.replace(/(?:_s)?\.mp3$/,'')));
     const total = files.length;
-    const urls = files.map((f) => `./audio/${f}`);
+    const fileFor=window.UniLingo?.audioFile;
+    const urls = files.map((f) => `./audio/${fileFor?fileFor(f.slice(0,-4)):f}`);
     const lang = getLang();
     const fmtTotal = formatCount(total, lang);
 

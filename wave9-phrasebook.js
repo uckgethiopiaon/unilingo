@@ -30,7 +30,10 @@
   function offlineCapable() {
     return typeof caches !== "undefined" && !!navigator.serviceWorker?.controller;
   }
-  const asset = (id, slow) => new URL("./audio/" + encodeURIComponent(id) + (slow ? "_s" : "") + ".mp3", document.baseURI);
+  const asset = (id, slow) => {
+    const key=id+(slow?"_s":"");
+    return new URL("./audio/" + encodeURIComponent(getU()?.audioFile?.(key)||key+".mp3"), document.baseURI);
+  };
   async function isSaved(id, slow = false) {
     if (!offlineCapable()) return false;
     try {
