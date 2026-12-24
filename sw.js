@@ -1,23 +1,33 @@
 /* UniLingo PWA: versioned app shell; preserve previously downloaded media. */
-const CACHE_NAME = 'unilingo-v25';
+const CACHE_NAME = 'unilingo-v26';
 const PRONUNCIATION_CACHE = 'unilingo-audio-r21-colab';
 const PRONUNCIATION_RELEASE = 'r21-colab';
+const PHRASEBOOK_CACHE = 'unilingo-phrasebook-audio-v1';
+const isFullAudio = r => r?.status === 200 && /^(audio\/|application\/octet-stream)/i.test(r.headers.get('content-type') || '');
 const APP_SCOPE = self.registration.scope;
 const INDEX_URL = new URL('index.html', APP_SCOPE).href;
 
 const CORE_ASSETS = [
-  "./journey.js","./journey.css",
+  "./journey.js","./journey.css","./phone.css","./local-scenes-r19.js",
   './index.html',
-  './legal-credits.html',
+  './legal-credits.html','./fidel-fusion.js',
+  './uni-fidel.woff2',
   './fidel-trail.js',
   './phone-music.js',
   './picture-match.js',
   './word-grid.js',
   './scroll-lock.js',
   './anbessa-reaction.js',
+  './anbessa-chime.mp3',
   './cultural-picture-cues.js',
   './puzzle-flow.js',
   './everyday-context.js',
+  './practice-basics.js',
+  './repair-toolkit.js',
+  './spatial-practice.js',
+  './academy-context.js',
+  './r22-private-proverbs.js',
+  './r22-scaffold.js',
   './learning-purpose.js',
   './culture-pictures/adwa.svg',
   './culture-pictures/bajaj.svg',
@@ -72,26 +82,40 @@ const CORE_ASSETS = [
   './icons/c01.jpg','./icons/c02.jpg','./icons/c03.jpg','./icons/c04.jpg',
   './icons/c05.jpg','./icons/c06.jpg','./icons/c07.jpg','./icons/c08.jpg',
   './icons/c09.jpg','./icons/c10.jpg','./icons/c11.jpg','./icons/c12.jpg'
-];
+, './r22-audio-ids.js', './r22-guided.js', './r22-pilot.js'];
 
 // All first-party app code moves together. Do not precache the audio library
 // or city photos on install; these are independently reusable across releases.
 const SHELL_ASSETS = CORE_ASSETS.filter(asset =>
-  /\.(?:html|json|js|css)$/.test(asset) ||
+  /\.(?:html|json|js|css|woff2)$/.test(asset) ||
   asset.startsWith('./culture-pictures/') || /arrival-photos\/(?:lalibela|harar|dire|bahir)\.jpg$/.test(asset) || asset === './mascot-anbessa.jpg' || asset === './icon-192.png' || asset === './icon-512.png'
 );
 // Recovery must never repopulate an evicted cache with a different release.
 const SHELL_INTEGRITY = {
-  "./index.html": "sha256-pDzCWEhUd7/RSte7fHZzNW9Rg3mMTtdrOcqA0uiRVA8=",
-  "./legal-credits.html": "sha256-PyOqHJMdLVAQbJwKIKDShcbTmtEeAhPahG5q6bFNlb0=",
-  "./picture-match.js": "sha256-7T4seXLjd1kbLHi0AD0XgAr1y5ywaJ0lwDlrozboNag=",
-  "./word-grid.js": "sha256-TQK7ciKqYbHVuPOJcfe/Y/Oc+faYjlOeVfvM6c3tPLI=",
-  "./scroll-lock.js": "sha256-ty51e9zpsq6hJyDusTE8jbMjD5ZhCII66eDa3udHKi4=",
-  "./anbessa-reaction.js": "sha256-wETj9TUCE6Y6d8RP4g107wrB/GomApF0Caiw0jpLyNM=",
-  "./cultural-picture-cues.js": "sha256-uXLhVw1fCd2gZKNqqJZDUxo8/XltrNkTnxWpzmN1qwk=",
-  "./puzzle-flow.js": "sha256-7wQ4teCYxz1Uxmyf4mnXhv3Hpy8PIfk7WuUX839+7IE=",
-  "./everyday-context.js": "sha256-qOvejU3siu9M3ez9hdOudHf2S9JuWa57pDCSWlK16/0=",
-  "./learning-purpose.js": "sha256-N8GjmJb1cynEXZe1Hpmqo2d9v/kaKIpGI+ov54xYcmQ=",
+  "./journey.js": "sha256-riWVFwj5spFrp1yRoEgmuGVkNoex6Z7s9r6cYirMBMw=",
+  "./journey.css": "sha256-73xj1gujl7igG4s9Y85MvZ1X9JkQwH9J1Szp1g6sRlI=",
+  "./phone.css": "sha256-M+31tayn/mWyjg5YV0JrggTP8DEBuMf1ZZoZOjiM/O4=",
+  "./local-scenes-r19.js": "sha256-DWXOr7Am1UTl6ZRmrv+CxHC/FcZByBK2tgDXNUMjllo=",
+  "./index.html": "sha256-CwacpLF981Tbn3xb/ks8OIeBNpZY1DpjaLXQkzEwdaw=",
+  "./legal-credits.html": "sha256-imCLKOw94Psgfpm5GprGt/9FmVOrk5CLrnWQULL93Sw=",
+  "./fidel-fusion.js": "sha256-vHhuBDA2Bgfo1q0Rui5TMCozd4EKbiGH67ix+QOsDk8=",
+  "./uni-fidel.woff2": "sha256-iaG5QVJBxk/BS3qdgFUAct8r6d4ko1no95RayF5aRbc=",
+  "./fidel-trail.js": "sha256-XOCKDcvk14J2OYvfh4VmBsdssNCwX0PdIm/KVZyCLmM=",
+  "./phone-music.js": "sha256-dzJjFxPHwJHkv89ZHLzXANGMhCatu4o+14z9gBiy4Xo=",
+  "./picture-match.js": "sha256-X7N3jkmpd0ZMqqwbO/nOAXtqWSnApxYXEc8mRXhiuZI=",
+  "./word-grid.js": "sha256-mtNnTzaEChRxTQCcAhTvML81qaLceAuoJMQt6bK7oYo=",
+  "./scroll-lock.js": "sha256-bwCbwpdgI9r+qIwz4O/8oEhMX0SwT6Wgf9kMTrxZIko=",
+  "./anbessa-reaction.js": "sha256-PyT7Ve5TVkccZ7comAKwOqTBLdEycu1/+3GiUNbiCOI=",
+  "./cultural-picture-cues.js": "sha256-F84WrA6jVTDm1pfe4sB0jCe4BfMX6c30B+U5NZTyarM=",
+  "./puzzle-flow.js": "sha256-aw7MTzfKkq6aJOfSSTH7tzFRPbcoXxlJX83Pqzi8JDQ=",
+  "./everyday-context.js": "sha256-BQ2FjkfuFgFJ7sm42Xh51Yq1Nfq+tY4R+L3Aoczz2Ik=",
+  "./practice-basics.js": "sha256-8XEXMwjUCv7+zAIOi55iPf0qeeDZw5lvloN8KycFymE=",
+  "./repair-toolkit.js": "sha256-tvOKTIcFGT2CT9Dp3snpSod7iB6yXkWGStJ0eZPJ7bM=",
+  "./spatial-practice.js": "sha256-3PivJ0JX3Ao5+XqJEvGk47cJM0agc+FAtUoo4yVgN6s=",
+  "./academy-context.js": "sha256-/mQeggO7z0phMMad4Qo23CzDjYdtz33mE8rIw9gEv/0=",
+  "./r22-private-proverbs.js": "sha256-1PNVHIg0Qe4fRf2G2FkEH/Lw2AXFSTO+FcfqRywkjRU=",
+  "./r22-scaffold.js": "sha256-IUBu4uLVPkN6a2eiCVrKBvz8ULG0WSR5/vqAPmTXrBI=",
+  "./learning-purpose.js": "sha256-vm11ECgaHFHLAEd/fHvk0LeHILiU4pa5vyPsUUAT+3w=",
   "./culture-pictures/adwa.svg": "sha256-M1lx4wrdI3Wi9GtNlvhRyenD5AbJxJ9Oz/zKgFa1p8A=",
   "./culture-pictures/bajaj.svg": "sha256-gDEW+o3EM2bdAPu28A1LjqAYv9mJC1cCHhijX8raW7E=",
   "./culture-pictures/bole.svg": "sha256-bubyWmroCSsIJJ2pVrPlhZRRIfqRlhzKgORCop8Er88=",
@@ -103,38 +127,37 @@ const SHELL_INTEGRITY = {
   "./mascot-anbessa.jpg": "sha256-Zt7wvw6SGRy2q5DccJ7MH5IxMuMKt8+chGRQHAIYPW4=",
   "./icon-192.png": "sha256-MYf811ED/4+9ikkocSxX9+VyypkY5p9FKg97y1+fZg4=",
   "./icon-512.png": "sha256-N9lNF56vI5A7L7Zo7LHktBKJFebb5rHI9bdMi2vsBbQ=",
-  "./wave6-rewards-avatars.js": "sha256-CEx8cpOxGAzWoADOwREnu/WFbGsJF2H0mbZUDU57aIQ=",
-  "./wave2-pulpit-8020.js": "sha256-FfYZYltB4w9ROu/DlJFxRPLN7Yh/VbE2FPGm53wt8Xc=",
-  "./wave2-tradecraft.js": "sha256-KUzB/sLmarnNztbMjVsYlGW99eFFi8c3mGEOLbRy8i0=",
-  "./wave2-fidel-draw.js": "sha256-F+BYsvSzOWOIR8tt3oSwq9q1ZQAAIdoS/1a+1IX1gbY=",
-  "./wave2-team-league.js": "sha256-Amqhk3FvuDfwjh5ma9SmRKyuFHHYLPfPyd9CvGPDws0=",
-  "./wave2-install-qr.js": "sha256-IJ9iKrKXOsxB6x9EAEdVu1ITtLOc2EkNwS3k85zTwdU=",
-  "./wave3-nlp-gamma.js": "sha256-+XsAmOloI+Yq4HGx7JO6f1iVEMvhvBOrHxOTB8SNqBw=",
-  "./wave3-commute-stories.js": "sha256-4jbuIhYef6a79go8pxo8ch9Pk+aginTxmOvMwYbRMZI=",
-  "./wave9-local-mic.js": "sha256-QKqc5dd6lO+hWCoWbTNSpkFpBVZbs4exKIszpbCh5yQ=",
-  "./wave3-visuals-mnemonics.js": "sha256-yvlUsAu2fwFCDpf9fcwbTl3sNBuIBaoroUHCO3u56eE=",
-  "./wave3-auth-gate.js": "sha256-O5YnyGdJjJ7AkUaO65yAX+b1o9bXVDzjVTd4h77ylz4=",
-  "./wave8-curriculum-context.js": "sha256-ZaukY7k8ATBHTSjps95dstH9eTJNxZ/+mzM/XTHA/Fc=",
-  "./wave4-course33.js": "sha256-g+nWjyS/6zyZbgakSwvQFNR0X+jTWGIk4LZEU3J3c/M=",
-  "./wave4-who-is-this.js": "sha256-MUy8scGEo2vZjCnk9Ai1U3Q9A5N8r771FA49jG0uwzk=",
-  "./wave5-vocab500.js": "sha256-VVSohf3QakoI48HhEeZoBso5wVdXEkgG1+jpH/IXseA=",
-  "./wave8-culture-cards.js": "sha256-y+oxxQaLf+ZxpprDA07TMUnkkEgL9gYJLfXRM1HinXI=",
-  "./wave10-city-arrivals.js": "sha256-ezE+jPtZimWKBhH/tJfEXO0Plnjjxfv92l7Hm7kYcjA=",
+  "./wave6-rewards-avatars.js": "sha256-rEk41TOjS5yYfrl7sOWfRdVeINAaSwCFdMEz+DncPR0=",
+  "./wave2-pulpit-8020.js": "sha256-TKz4voI1CFsnYytdKcLGEw1UuOelreOTHlWTt8UheCk=",
+  "./wave2-tradecraft.js": "sha256-bWTlz06a5QQqGO1zyJk4CnyPQeb+8PEmYHwnBMVtcnc=",
+  "./wave2-fidel-draw.js": "sha256-OaCgbPvKiuT3Q0o4FQe2mbTTaSZwHA6qmCzqvlKBCnU=",
+  "./wave2-team-league.js": "sha256-/oGSIhHmX78PV5X2X/StNveZjny03vtFN4hXhr6/pTQ=",
+  "./wave2-install-qr.js": "sha256-4fjUfJ8XyGC/Ir0TZS/zk+nFghD/R0N47W1Q2/GpXuY=",
+  "./wave3-nlp-gamma.js": "sha256-TYISTJ5DQBRjVW3Q4HPnlEKjyJO2SHf9N06HqJUe1TQ=",
+  "./wave3-commute-stories.js": "sha256-jxSu+r7EgWPaWeFunvbJSfDJg/AcgNHcblOijLBkEOo=",
+  "./wave9-local-mic.js": "sha256-YqXl57ymFHR/9l440Hcedrhd0kLleRL5ZMb4u1jn0Bo=",
+  "./wave3-visuals-mnemonics.js": "sha256-OMQeFhtgFE4T8+HuOpc+aug/5QWqtWRw3oV6xzxBTYE=",
+  "./wave3-auth-gate.js": "sha256-Easxic4BGavOyEYeYS9e1Xg7MmJp27oUEmKgs8/Joog=",
+  "./wave8-curriculum-context.js": "sha256-tegDC2GIBjOGxuI3pEn4iNapVGCkiqFJgKykQFPmFmc=",
+  "./wave4-course33.js": "sha256-o2+hAZS/Q7KUEx7+AMRms34r7rldxwg2+Iuyu2yt9rQ=",
+  "./wave4-who-is-this.js": "sha256-R4MotemX/WHHO2eV0/k0NY037DpUX5gd/ETJryhYbs4=",
+  "./wave5-vocab500.js": "sha256-2P5mdckq0hrGDun/mLHSlbe71GuWXSbMIk/Iy9Es1V4=",
+  "./wave8-culture-cards.js": "sha256-pn1jF/7HlGx3ih7FW720OzADkH/DC777zGhV14Hd6WM=",
+  "./wave10-city-arrivals.js": "sha256-rF4cbJX0pua7sxVVgbZ7cj/Y4GHJabXVchMQqAl5w4Y=",
   "./arrival-photos/harar.jpg": "sha256-ToDrqm9xCfB3JKBNtB25Nl0XLL6+F5yAirt0apFTvrk=",
   "./arrival-photos/dire.jpg": "sha256-+eiYIWy7HqtQalAwfmVMOqZYBV+GgV+FhrtYHU4XUN8=",
   "./arrival-photos/bahir.jpg": "sha256-bhnmyqPZF/iybZ6w55wCsexUKA/DWxBbTmnlLp9vW0Q=",
   "./arrival-photos/lalibela.jpg": "sha256-rD5QIL9NyudWhRIWNU116zRiqFFVvp2cdu/lt82de50=",
-  "./wave5-ethiopia-map.js": "sha256-DPl6yOcQALEghH5L7Sl1RiNTI65/T/Z0VrXtVC8e4+M=",
-  "./wave7-mechanics.js": "sha256-+IEMgP6dp2/DVU/ReN2KEgKbHIkdi/xlwUwSfvHmffU=",
-  "./wave9-mistake-clinic.js": "sha256-HcX9IuffODsDQHacTC8dp7Vph8kpuznmyqV9ij/4XmA=",
-  "./wave9-city-missions.js": "sha256-8DPCskgMPSNA8BGTn4hjHPcPqSNNvxEic6rj9s4ivAg=",
-  "./wave9-phrasebook.js": "sha256-onsMqAcUURARuAAy3Q2/0Rc5WQiJfz+y1bSmYtl8nLs=",
-  "./wave11-pastor-level3.js": "sha256-G9jXdsqZywfgrys2chKFS0kE9dmnUxOmoXnJpJC3wdY=",
-  "./wave12-flashquest.js": "sha256-Y0HGlOJdBDKZS8R+I6Qcy5APKINtu1toFtENIGiBRsc=",
-  "./phone-music.js": "sha256-oZdgPYeUPUTCFMg939Fwz7gBTyrsw+aMSvWiWA3IEUY=",
-  "./fidel-trail.js": "sha256-n8y8jc+W5UXF8/jl142rvNxV0QtQucsqvqAXWthHW4I=",
-  "./journey.js": "sha256-XlETrcKXwgd3iqv19AvruzLxWSBMJT3EzqzQAcXnHNQ=",
-  "./journey.css": "sha256-gZrgnwO2Of5mPN2qQKWIjkPJeg3zKRIpqBa09hgLKSY="
+  "./wave5-ethiopia-map.js": "sha256-dIReSkGD6WJ1CXaB2gKHEFDNKvH45uD6lm48OxI7E54=",
+  "./wave7-mechanics.js": "sha256-W29R5m23mnpq5gdq3pG48PoyY54dLG7Sz6pIFgL99m4=",
+  "./wave9-mistake-clinic.js": "sha256-0SFTfoSQlBmexIaCWyhDSG1KvXAX7sfu+IPsGqe4j38=",
+  "./wave9-city-missions.js": "sha256-6Ki8YbG2gNzN5P8/eB9uBazCT9MK1aqgMeb7tmPC5v4=",
+  "./wave9-phrasebook.js": "sha256-ll9tRKrFTizHdDMKTi+IwMHFADMm0xN6VPUfyKJEyrM=",
+  "./wave11-pastor-level3.js": "sha256-Jo1RTl0k7DaNAnkO2lAN4gWikBw/8pTnqgUw8PjCRp0=",
+  "./wave12-flashquest.js": "sha256-FMBjRrW+A7GbguZPvCdWxTyAtg5gY3Mlo4FgJf76F+A=",
+  "./r22-audio-ids.js": "sha256-++TGRggWUyxqfd50Edk2UgM11/aFRKxzD43XwOlHhz8=",
+  "./r22-guided.js": "sha256-XuBb/FotEZ2ugC0P5FcOdrX++kQB5DYxcgnlbXUJAm0=",
+  "./r22-pilot.js": "sha256-cQO+/jhspdMSO4KkS20xVC+fhIVmoqQIKeOqAsldy/0="
 };
 const SHELL_PATHS = new Map(SHELL_ASSETS.map(asset => {
   const url = new URL(asset, APP_SCOPE);
@@ -212,6 +235,7 @@ async function matchShell(key) {
 self.addEventListener('activate', event => {
   // A just-installed first worker can control the page; a waiting update has
   // no remaining clients of the older worker when it activates normally.
+  // Superseded review shells are never read again, so free their storage.
   event.waitUntil(self.clients.claim());
 });
 
@@ -247,7 +271,11 @@ async function pronunciation(req, url) {
   const freshOnly = url.searchParams.get('voice') === PRONUNCIATION_RELEASE;
   const cache = await caches.open(PRONUNCIATION_CACHE);
   const cached = await cache.match(key.href);
-  if (cached) return {response:await cachedPronunciation(req,cached)};
+  const saved = isFullAudio(cached) ? cached : await caches.match(key.href, {cacheName:PHRASEBOOK_CACHE});
+  if (url.searchParams.get('offline-probe') === '1') {
+    return {response:new Response(null, {status:isFullAudio(saved) ? 204 : 404})};
+  }
+  if (isFullAudio(saved)) return {response:await cachedPronunciation(req,saved)};
   const network = new URL(key);
   network.searchParams.set('voice', PRONUNCIATION_RELEASE);
   let response;
@@ -281,7 +309,7 @@ self.addEventListener('fetch', event => {
   const work = AUDIO_PATTERN.test(url.pathname) ? pronunciation(req,url) : (async () => {
     const cache = await caches.open(CACHE_NAME);
     const cached = await matchMedia(cache,req);
-    if (cached) return {response:cached};
+    if (cached) return {response:await cachedPronunciation(req,cached)};
     const response = await fetch(req);
     if (response.ok && response.status === 200 && !response.headers.get("content-type")?.includes("text/html")) {
       return {response, stored:cache.put(req,response.clone()).catch(()=>{})};
