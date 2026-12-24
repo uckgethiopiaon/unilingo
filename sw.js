@@ -1,5 +1,5 @@
 /* UniLingo PWA: versioned app shell; preserve previously downloaded media. */
-const CACHE_NAME = 'unilingo-v26';
+const CACHE_NAME = 'unilingo-v27';
 const PRONUNCIATION_CACHE = 'unilingo-audio-r21-colab';
 const PRONUNCIATION_RELEASE = 'r21-colab';
 const PHRASEBOOK_CACHE = 'unilingo-phrasebook-audio-v1';
@@ -96,7 +96,7 @@ const SHELL_INTEGRITY = {
   "./journey.css": "sha256-73xj1gujl7igG4s9Y85MvZ1X9JkQwH9J1Szp1g6sRlI=",
   "./phone.css": "sha256-M+31tayn/mWyjg5YV0JrggTP8DEBuMf1ZZoZOjiM/O4=",
   "./local-scenes-r19.js": "sha256-DWXOr7Am1UTl6ZRmrv+CxHC/FcZByBK2tgDXNUMjllo=",
-  "./index.html": "sha256-CwacpLF981Tbn3xb/ks8OIeBNpZY1DpjaLXQkzEwdaw=",
+  "./index.html": "sha256-N/pK7lkzLZ+Eb3aju1VMNa7NSwqjXpC5qck4qxdjHUU=",
   "./legal-credits.html": "sha256-imCLKOw94Psgfpm5GprGt/9FmVOrk5CLrnWQULL93Sw=",
   "./fidel-fusion.js": "sha256-vHhuBDA2Bgfo1q0Rui5TMCozd4EKbiGH67ix+QOsDk8=",
   "./uni-fidel.woff2": "sha256-iaG5QVJBxk/BS3qdgFUAct8r6d4ko1no95RayF5aRbc=",
@@ -138,8 +138,8 @@ const SHELL_INTEGRITY = {
   "./wave9-local-mic.js": "sha256-YqXl57ymFHR/9l440Hcedrhd0kLleRL5ZMb4u1jn0Bo=",
   "./wave3-visuals-mnemonics.js": "sha256-OMQeFhtgFE4T8+HuOpc+aug/5QWqtWRw3oV6xzxBTYE=",
   "./wave3-auth-gate.js": "sha256-Easxic4BGavOyEYeYS9e1Xg7MmJp27oUEmKgs8/Joog=",
-  "./wave8-curriculum-context.js": "sha256-tegDC2GIBjOGxuI3pEn4iNapVGCkiqFJgKykQFPmFmc=",
-  "./wave4-course33.js": "sha256-o2+hAZS/Q7KUEx7+AMRms34r7rldxwg2+Iuyu2yt9rQ=",
+  "./wave8-curriculum-context.js": "sha256-CzZEN5h1w6z6nDgGOpIjMnCsbAult47LEpXF4fKGJjo=",
+  "./wave4-course33.js": "sha256-fhWZ+/UiCwM/4rmrJIRnlDFfvkmtzaIBdNFhJ7LBlbU=",
   "./wave4-who-is-this.js": "sha256-R4MotemX/WHHO2eV0/k0NY037DpUX5gd/ETJryhYbs4=",
   "./wave5-vocab500.js": "sha256-2P5mdckq0hrGDun/mLHSlbe71GuWXSbMIk/Iy9Es1V4=",
   "./wave8-culture-cards.js": "sha256-pn1jF/7HlGx3ih7FW720OzADkH/DC777zGhV14Hd6WM=",
