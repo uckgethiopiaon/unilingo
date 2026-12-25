@@ -1,5 +1,5 @@
 /* UniLingo PWA: versioned app shell; preserve previously downloaded media. */
-const CACHE_NAME = 'unilingo-v29';
+const CACHE_NAME = 'unilingo-v30';
 const PRONUNCIATION_CACHE = 'unilingo-audio-r21-colab';
 const PRONUNCIATION_RELEASE = 'r21-colab';
 const PHRASEBOOK_CACHE = 'unilingo-phrasebook-audio-v1';
@@ -96,13 +96,13 @@ const SHELL_ASSETS = CORE_ASSETS.filter(asset =>
 const SHELL_INTEGRITY = {
   "./journey.js": "sha256-riWVFwj5spFrp1yRoEgmuGVkNoex6Z7s9r6cYirMBMw=",
   "./journey.css": "sha256-73xj1gujl7igG4s9Y85MvZ1X9JkQwH9J1Szp1g6sRlI=",
-  "./phone.css": "sha256-M+31tayn/mWyjg5YV0JrggTP8DEBuMf1ZZoZOjiM/O4=",
+  "./phone.css": "sha256-MA9ibBPHluXmudnalwIVgvHTGdjzVra6oikJecfXLOs=",
   "./local-scenes-r19.js": "sha256-DWXOr7Am1UTl6ZRmrv+CxHC/FcZByBK2tgDXNUMjllo=",
-  "./index.html": "sha256-kb7FWT5kBWuUIBpCL6MNz3glOg/sq3YGGu+NhVhKBEU=",
+  "./index.html": "sha256-anYAb/n7JCI/gIbrMDIeb87O/fRzJp4yMJfsIoqECn4=",
   "./legal-credits.html": "sha256-cQnn99YbOxJ7LJ3JUWLjuPdscPfvQ5wJ9jttmCWAULI=",
   "./fidel-fusion.js": "sha256-vHhuBDA2Bgfo1q0Rui5TMCozd4EKbiGH67ix+QOsDk8=",
   "./uni-fidel.woff2": "sha256-iaG5QVJBxk/BS3qdgFUAct8r6d4ko1no95RayF5aRbc=",
-  "./fidel-trail.js": "sha256-DfVg7iXiSZC6U4gswkZ2l4reLk+PXMEQVhK6s+mJwKY=",
+  "./fidel-trail.js": "sha256-fmraV+gVbTa/WhO8a9AYrHyGvabqP9jezKXQ7nw1s1g=",
   "./phone-music.js": "sha256-dzJjFxPHwJHkv89ZHLzXANGMhCatu4o+14z9gBiy4Xo=",
   "./picture-match.js": "sha256-X7N3jkmpd0ZMqqwbO/nOAXtqWSnApxYXEc8mRXhiuZI=",
   "./word-grid.js": "sha256-mtNnTzaEChRxTQCcAhTvML81qaLceAuoJMQt6bK7oYo=",
@@ -131,8 +131,8 @@ const SHELL_INTEGRITY = {
   "./icon-512.png": "sha256-N9lNF56vI5A7L7Zo7LHktBKJFebb5rHI9bdMi2vsBbQ=",
   "./wave6-rewards-avatars.js": "sha256-9jQWD4aGQsh3y/Nwp8+QMyybSzEODuGitCsVFImMADQ=",
   "./wave2-pulpit-8020.js": "sha256-qc2Su0xuXOn4JVbdCml+Bln/QzxrZzzXfnwB5tU6x/k=",
-  "./pastor-tools.js": "sha256-7hNTcbvBjixBnv9o8piFkaUbMrP9FMLGqfGT49I3XJE=",
-  "./meeting-notes.js": "sha256-eLkLSV/OPqG76UQcHhEusafRIsOZod+A1rkjAklWAzY=",
+  "./pastor-tools.js": "sha256-8c4yxfnplQ43Moin8quaTEniuOwlsLisxje9vG8vwWc=",
+  "./meeting-notes.js": "sha256-k8hDV0nlZ0GgaZHE5yujr6oShcizWwt1vGq2ECcyTLY=",
   "./wave2-tradecraft.js": "sha256-g5rSLa6H1X8IVtSkvHXd6Cq5yOBoIDsRro6d3nL5pu4=",
   "./wave2-fidel-draw.js": "sha256-BBuKXZijG9WX9TOjA129Su0gdOKKYU5xPSsionHLOX8=",
   "./wave2-team-league.js": "sha256-oHjQZY7jdv2P+iK7O6jSag/YyiCHDMhgLfK21keLNME=",
