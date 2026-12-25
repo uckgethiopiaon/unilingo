@@ -1,5 +1,5 @@
 /* UniLingo PWA: versioned app shell; preserve previously downloaded media. */
-const CACHE_NAME = 'unilingo-v27';
+const CACHE_NAME = 'unilingo-v28';
 const PRONUNCIATION_CACHE = 'unilingo-audio-r21-colab';
 const PRONUNCIATION_RELEASE = 'r21-colab';
 const PHRASEBOOK_CACHE = 'unilingo-phrasebook-audio-v1';
@@ -96,11 +96,11 @@ const SHELL_INTEGRITY = {
   "./journey.css": "sha256-73xj1gujl7igG4s9Y85MvZ1X9JkQwH9J1Szp1g6sRlI=",
   "./phone.css": "sha256-M+31tayn/mWyjg5YV0JrggTP8DEBuMf1ZZoZOjiM/O4=",
   "./local-scenes-r19.js": "sha256-DWXOr7Am1UTl6ZRmrv+CxHC/FcZByBK2tgDXNUMjllo=",
-  "./index.html": "sha256-N/pK7lkzLZ+Eb3aju1VMNa7NSwqjXpC5qck4qxdjHUU=",
-  "./legal-credits.html": "sha256-imCLKOw94Psgfpm5GprGt/9FmVOrk5CLrnWQULL93Sw=",
+  "./index.html": "sha256-e5EO++FWv+eVcjP3SycjqI0IANLpJZZRTk8rkk43n5M=",
+  "./legal-credits.html": "sha256-QmZUwiaRrvmLUzMOxWSuORRbW24sAyCcflIoK33yvPA=",
   "./fidel-fusion.js": "sha256-vHhuBDA2Bgfo1q0Rui5TMCozd4EKbiGH67ix+QOsDk8=",
   "./uni-fidel.woff2": "sha256-iaG5QVJBxk/BS3qdgFUAct8r6d4ko1no95RayF5aRbc=",
-  "./fidel-trail.js": "sha256-XOCKDcvk14J2OYvfh4VmBsdssNCwX0PdIm/KVZyCLmM=",
+  "./fidel-trail.js": "sha256-DfVg7iXiSZC6U4gswkZ2l4reLk+PXMEQVhK6s+mJwKY=",
   "./phone-music.js": "sha256-dzJjFxPHwJHkv89ZHLzXANGMhCatu4o+14z9gBiy4Xo=",
   "./picture-match.js": "sha256-X7N3jkmpd0ZMqqwbO/nOAXtqWSnApxYXEc8mRXhiuZI=",
   "./word-grid.js": "sha256-mtNnTzaEChRxTQCcAhTvML81qaLceAuoJMQt6bK7oYo=",
@@ -127,37 +127,37 @@ const SHELL_INTEGRITY = {
   "./mascot-anbessa.jpg": "sha256-Zt7wvw6SGRy2q5DccJ7MH5IxMuMKt8+chGRQHAIYPW4=",
   "./icon-192.png": "sha256-MYf811ED/4+9ikkocSxX9+VyypkY5p9FKg97y1+fZg4=",
   "./icon-512.png": "sha256-N9lNF56vI5A7L7Zo7LHktBKJFebb5rHI9bdMi2vsBbQ=",
-  "./wave6-rewards-avatars.js": "sha256-rEk41TOjS5yYfrl7sOWfRdVeINAaSwCFdMEz+DncPR0=",
-  "./wave2-pulpit-8020.js": "sha256-TKz4voI1CFsnYytdKcLGEw1UuOelreOTHlWTt8UheCk=",
-  "./wave2-tradecraft.js": "sha256-bWTlz06a5QQqGO1zyJk4CnyPQeb+8PEmYHwnBMVtcnc=",
-  "./wave2-fidel-draw.js": "sha256-OaCgbPvKiuT3Q0o4FQe2mbTTaSZwHA6qmCzqvlKBCnU=",
-  "./wave2-team-league.js": "sha256-/oGSIhHmX78PV5X2X/StNveZjny03vtFN4hXhr6/pTQ=",
-  "./wave2-install-qr.js": "sha256-4fjUfJ8XyGC/Ir0TZS/zk+nFghD/R0N47W1Q2/GpXuY=",
+  "./wave6-rewards-avatars.js": "sha256-9jQWD4aGQsh3y/Nwp8+QMyybSzEODuGitCsVFImMADQ=",
+  "./wave2-pulpit-8020.js": "sha256-qc2Su0xuXOn4JVbdCml+Bln/QzxrZzzXfnwB5tU6x/k=",
+  "./wave2-tradecraft.js": "sha256-g5rSLa6H1X8IVtSkvHXd6Cq5yOBoIDsRro6d3nL5pu4=",
+  "./wave2-fidel-draw.js": "sha256-BBuKXZijG9WX9TOjA129Su0gdOKKYU5xPSsionHLOX8=",
+  "./wave2-team-league.js": "sha256-oHjQZY7jdv2P+iK7O6jSag/YyiCHDMhgLfK21keLNME=",
+  "./wave2-install-qr.js": "sha256-tJj3QVG2c1QHTv9d4OSGEOhsVDXvkvGpgYmWWJj/j0I=",
   "./wave3-nlp-gamma.js": "sha256-TYISTJ5DQBRjVW3Q4HPnlEKjyJO2SHf9N06HqJUe1TQ=",
-  "./wave3-commute-stories.js": "sha256-jxSu+r7EgWPaWeFunvbJSfDJg/AcgNHcblOijLBkEOo=",
+  "./wave3-commute-stories.js": "sha256-oEAJhYKAGqh0b817VsZPXBqNB9vtBhF39LzAQB47Jv0=",
   "./wave9-local-mic.js": "sha256-YqXl57ymFHR/9l440Hcedrhd0kLleRL5ZMb4u1jn0Bo=",
   "./wave3-visuals-mnemonics.js": "sha256-OMQeFhtgFE4T8+HuOpc+aug/5QWqtWRw3oV6xzxBTYE=",
-  "./wave3-auth-gate.js": "sha256-Easxic4BGavOyEYeYS9e1Xg7MmJp27oUEmKgs8/Joog=",
+  "./wave3-auth-gate.js": "sha256-X37iEebKryBal8o1t6wQVqlJKYedAYZ/IxagYjCKQEc=",
   "./wave8-curriculum-context.js": "sha256-CzZEN5h1w6z6nDgGOpIjMnCsbAult47LEpXF4fKGJjo=",
-  "./wave4-course33.js": "sha256-fhWZ+/UiCwM/4rmrJIRnlDFfvkmtzaIBdNFhJ7LBlbU=",
+  "./wave4-course33.js": "sha256-P3Up5cmu+LDgNpH0D+DnPTiPZAC19t0qRe1fWcicI4E=",
   "./wave4-who-is-this.js": "sha256-R4MotemX/WHHO2eV0/k0NY037DpUX5gd/ETJryhYbs4=",
-  "./wave5-vocab500.js": "sha256-2P5mdckq0hrGDun/mLHSlbe71GuWXSbMIk/Iy9Es1V4=",
+  "./wave5-vocab500.js": "sha256-RgNyhrhw7BkonJoFCqYXfASC6R5WQ+DiYR26cvIeup8=",
   "./wave8-culture-cards.js": "sha256-pn1jF/7HlGx3ih7FW720OzADkH/DC777zGhV14Hd6WM=",
   "./wave10-city-arrivals.js": "sha256-rF4cbJX0pua7sxVVgbZ7cj/Y4GHJabXVchMQqAl5w4Y=",
   "./arrival-photos/harar.jpg": "sha256-ToDrqm9xCfB3JKBNtB25Nl0XLL6+F5yAirt0apFTvrk=",
   "./arrival-photos/dire.jpg": "sha256-+eiYIWy7HqtQalAwfmVMOqZYBV+GgV+FhrtYHU4XUN8=",
   "./arrival-photos/bahir.jpg": "sha256-bhnmyqPZF/iybZ6w55wCsexUKA/DWxBbTmnlLp9vW0Q=",
   "./arrival-photos/lalibela.jpg": "sha256-rD5QIL9NyudWhRIWNU116zRiqFFVvp2cdu/lt82de50=",
-  "./wave5-ethiopia-map.js": "sha256-dIReSkGD6WJ1CXaB2gKHEFDNKvH45uD6lm48OxI7E54=",
-  "./wave7-mechanics.js": "sha256-W29R5m23mnpq5gdq3pG48PoyY54dLG7Sz6pIFgL99m4=",
+  "./wave5-ethiopia-map.js": "sha256-S1i07bhY/70EfrygRCxb3K1jTAojZAREhXIlkXlmy2M=",
+  "./wave7-mechanics.js": "sha256-puNFRa7SMg/8sMfZlic4vTO6N4usplCiyKFryG9ZbkY=",
   "./wave9-mistake-clinic.js": "sha256-0SFTfoSQlBmexIaCWyhDSG1KvXAX7sfu+IPsGqe4j38=",
   "./wave9-city-missions.js": "sha256-6Ki8YbG2gNzN5P8/eB9uBazCT9MK1aqgMeb7tmPC5v4=",
-  "./wave9-phrasebook.js": "sha256-ll9tRKrFTizHdDMKTi+IwMHFADMm0xN6VPUfyKJEyrM=",
+  "./wave9-phrasebook.js": "sha256-0qLtDwbktPWEnT5QsyjFRrkxUmw/ZeuGR/kWCg+hjN8=",
   "./wave11-pastor-level3.js": "sha256-Jo1RTl0k7DaNAnkO2lAN4gWikBw/8pTnqgUw8PjCRp0=",
   "./wave12-flashquest.js": "sha256-FMBjRrW+A7GbguZPvCdWxTyAtg5gY3Mlo4FgJf76F+A=",
-  "./r22-audio-ids.js": "sha256-++TGRggWUyxqfd50Edk2UgM11/aFRKxzD43XwOlHhz8=",
+  "./r22-audio-ids.js": "sha256-UoddQpBG4rt4L+XsmSt78eFc1STb/l/qivt7GwuYLKY=",
   "./r22-guided.js": "sha256-XuBb/FotEZ2ugC0P5FcOdrX++kQB5DYxcgnlbXUJAm0=",
-  "./r22-pilot.js": "sha256-cQO+/jhspdMSO4KkS20xVC+fhIVmoqQIKeOqAsldy/0="
+  "./r22-pilot.js": "sha256-wn80ekCiWmat9X/qBmrjKSgjdTeDOpjId3aYnYOEGNc="
 };
 const SHELL_PATHS = new Map(SHELL_ASSETS.map(asset => {
   const url = new URL(asset, APP_SCOPE);
@@ -232,11 +232,25 @@ async function matchShell(key) {
   } catch (_) { return null; }
 }
 
+// Older learner releases left their whole program behind. This worker reads older caches only for media outside its own
+// shell (matchMedia), so their pages, scripts and shell pictures are dead weight. Recordings and other pictures stay.
+// It runs on activation, when no window of an older release is open any more.
+async function dropOldShells() {
+  const release = Number(/^unilingo-v(\d+)$/.exec(CACHE_NAME)?.[1]);
+  for (const name of await caches.keys()) {
+    if (!(Number(/^unilingo-v(\d+)$/.exec(name)?.[1]) < release)) continue;
+    const cache = await caches.open(name), entries = await cache.keys();
+    const dead = entries.filter(r => scopedURL(r.url) && (SHELL_PATHS.has(new URL(r.url).pathname) || !MEDIA_PATTERN.test(new URL(r.url).pathname)));
+    await Promise.all(dead.map(r => cache.delete(r)));
+    if (dead.length === entries.length) await caches.delete(name);
+  }
+}
+
 self.addEventListener('activate', event => {
   // A just-installed first worker can control the page; a waiting update has
   // no remaining clients of the older worker when it activates normally.
   // Superseded review shells are never read again, so free their storage.
-  event.waitUntil(self.clients.claim());
+  event.waitUntil(Promise.all([self.clients.claim(), dropOldShells().catch(() => {})]));
 });
 
 function offline() {
@@ -269,20 +283,22 @@ async function pronunciation(req, url) {
   const key = new URL(url);
   key.search = '';
   const freshOnly = url.searchParams.get('voice') === PRONUNCIATION_RELEASE;
+  // The offline download checks and saves every file itself: give it the server's file and do not store it twice.
+  const download = url.searchParams.has('download');
   const cache = await caches.open(PRONUNCIATION_CACHE);
   const cached = await cache.match(key.href);
   const saved = isFullAudio(cached) ? cached : await caches.match(key.href, {cacheName:PHRASEBOOK_CACHE});
   if (url.searchParams.get('offline-probe') === '1') {
     return {response:new Response(null, {status:isFullAudio(saved) ? 204 : 404})};
   }
-  if (isFullAudio(saved)) return {response:await cachedPronunciation(req,saved)};
+  if (!download && isFullAudio(saved)) return {response:await cachedPronunciation(req,saved)};
   const network = new URL(key);
   network.searchParams.set('voice', PRONUNCIATION_RELEASE);
   let response;
   try {
     response = await fetch(network.href, {cache:'reload',headers:req.headers});
     if (response.ok && !response.headers.get('content-type')?.includes('text/html')) {
-      return {response,stored:response.status===200?cache.put(key.href,response.clone()).catch(()=>{}):undefined};
+      return {response,stored:response.status===200&&!download?cache.put(key.href,response.clone()).catch(()=>{}):undefined};
     }
   } catch (_) {}
   if (!freshOnly) {

@@ -5,7 +5,7 @@
 <div style="flex:1">
 <div class="lhero-meta">
 <a class="back-lnk" href="#inicio">${t?"← Início":"← Home"}</a>
-<span class="done-pill">${s.length} ${t?"versículos · 28 áudios":"verses · 28 clips"}</span>
+<span class="done-pill">${s.length} ${t?"versículos · 56 áudios":"verses · 56 clips"}</span>
 </div>
 <h1>${e.esc(r)}</h1>
 <p>${e.esc(p)}</p>
